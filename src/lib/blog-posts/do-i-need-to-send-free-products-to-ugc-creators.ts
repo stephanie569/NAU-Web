@@ -9,7 +9,7 @@ const post: BlogPost = {
   category: "Content",
   image: "/images/blog/blog-84-ugc-product-samples.jpg",
   metaDescription:
-    "Do I need to send free products to UGC creators? Physical vs digital, how many units, shipping and customs, and budgeting samples separately.",
+    "Do I need to send free products to UGC creators? Physical vs digital, units and shipping, budgeting samples separately, plus sources on why real product footage matters.",
   relatedSlugs: [
     "how-much-does-ugc-video-series-cost",
     "how-much-does-ugc-video-cost",
@@ -19,11 +19,28 @@ const post: BlogPost = {
   content: [
     {
       type: "p",
-      text: "Yes — if the product is physical, you almost always need to send free product samples to UGC creators so they can film real use, unboxing and demos. Digital products are different: access, accounts or promo codes usually replace a parcel. Samples are typically excluded from creative fees; at nau the Full cycle · UGC package (€1,000 excl. VAT, 10 videos, 4–6 weeks) does not include product cost or shipping.",
+      text: "Yes — if the product is physical, you almost always need to send free product samples to UGC creators so they can film real use, unboxing and demos. Digital products are different: access, accounts or promo codes usually replace a parcel. Samples are typically excluded from creative fees whether you hire a freelancer, book through [Insense](https://insense.pro/) or [#paid](https://www.hashtagpaid.com/), or work with a studio. At nau the Full cycle · UGC package (**€1,000 excl. VAT**, 10 videos, 4–6 weeks) does not include product cost or shipping.",
     },
     {
       type: "p",
       text: "This sounds administrative until shoot week arrives and the only unit is stuck in customs. Then it becomes a timeline, quality and relationship problem.",
+    },
+    {
+      type: "h2",
+      text: "Why we say this",
+    },
+    {
+      type: "p",
+      text: "Viewers trust footage that looks like real use — which requires the real product. [MASV's 2024 State of User-Generated Video](https://masv.io/blog/state-of-user-generated-video/) found **85%** of consumers rely on UGC video before purchase and **81%** trust it more than brand or influencer film. [Nosto](https://www.nosto.com/)'s Stackla-era research likewise shows peer-created content reading as more authentic than brand content. Fake demos and stock \"lifestyle\" cuts undercut that trust; samples are how you earn it.",
+    },
+    {
+      type: "ul",
+      items: [
+        "[MASV × Dynata, 2024](https://masv.io/blog/state-of-user-generated-video/) — 85% rely on UGC video before purchase; 81% trust it more than brand/influencer film.",
+        "[Nosto / Stackla on UGC authenticity](https://www.nosto.com/blog/user-generated-content-importance/) — peer content still beats brand polish for credibility.",
+        "[Meta Ads Library](https://www.facebook.com/ads/library/) — notice how many winning ads show real unbox / in-hand product, not CGI.",
+        "[TikTok Creative Center](https://ads.tiktok.com/business/creativecenter) — top product demos almost always show the SKU on camera.",
+      ],
     },
     {
       type: "h2",
@@ -39,7 +56,7 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Map units to roles: unbox, in-use demo, and at least one backup. Confirm SKU, size, shade and packaging language before you ship. Budget shipping and customs as your line items. Ship early enough that tracking clears before creative lock. For digital products, test login or codes before shoot week.",
+      text: "Map units to roles: unbox, in-use demo, and at least one backup. Confirm SKU, size, shade and packaging language before you ship. Budget shipping and customs as your line items. Ship early enough that tracking clears before creative lock. For digital products, test login or codes before shoot week. If you are running many creators through [Billo](https://www.billo.app/) or [Trend](https://www.trend.io/), multiply units by creator count — platforms rarely absorb product cost.",
     },
     {
       type: "h2",
@@ -66,12 +83,11 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Free products are not a substitute for paying creators. Related: [usage rights](/essays/are-usage-rights-included-in-ugc-pricing), [per-video cost](/essays/how-much-does-ugc-video-cost) and [services](/#services).",
+      text: "Free products are not a substitute for paying creators — and rights still need to be written down (MASV also found **47%** of creators reported unauthorized campaign use). Related: [usage rights](/essays/are-usage-rights-included-in-ugc-pricing), [per-video cost](/essays/how-much-does-ugc-video-cost) and [services](/#services). If you only need one creator and already know the brief, a freelancer plus your own sample kit is often enough without a studio.",
     },
-
     {
       type: "cta",
-      lead: "Planning a UGC series and want sample counts, timeline and scope clear before anything ships? Book a free discovery call.",
+      lead: "Planning a UGC series and want sample counts, timeline and scope clear before anything ships — or a check on whether a platform run fits better? Free discovery call is one option.",
       button: "Book a free discovery call",
       href: "/contact",
     },

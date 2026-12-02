@@ -9,7 +9,7 @@ const post: BlogPost = {
   category: "Content",
   image: "/images/blog/blog-74-how-many-videos.jpg",
   metaDescription:
-    "How many videos does a product launch need? Why a series of 10 across 60 days works, what each video does, and what to do with a smaller budget.",
+    "How many videos does a product launch need? Why a series of 10 across 60 days works, what each video does, proof from live ad libraries, and cheaper volume options.",
   relatedSlugs: [
     "how-many-ugc-videos-does-brand-need",
     "launch-product-no-ad-budget-60-day-organic-plan",
@@ -23,6 +23,28 @@ const post: BlogPost = {
     {
       type: "p",
       text: "One hero \"launch video\" is tidy on a budget line. It is also easy to ignore. Recognition comes from repetition with variation, not from a single perfect clip.",
+    },
+    {
+      type: "h2",
+      text: "Why we say this (stats and proof)",
+    },
+    {
+      type: "p",
+      text: "We are not inventing a magic number. Open [Meta Ads Library](https://www.facebook.com/ads/library/) or [TikTok Creative Center](https://ads.tiktok.com/business/creativecenter) for any category that spends on video: the brands that keep running usually ship many creative variants, not one polished hero. [HubSpot's State of Marketing](https://www.hubspot.com/state-of-marketing) also keeps ranking video and short-form among formats teams keep testing — check the current report for your region's split. [MASV's 2024 UGC survey](https://masv.io/blog/state-of-user-generated-video/) adds the trust side: **85%** of consumers said they rely on user-generated video before buying, which rewards a series of peer-style angles over a single brand film.",
+    },
+    {
+      type: "callout",
+      title: "What that means for volume",
+      text: "Ten is a planning unit, not a religion. It is enough to cover the main doubts and still learn winners in ~60 days. Three teaches almost nothing; thirty often collapses into thin scripts. Match volume to how many distinct doubts your buyer has.",
+    },
+    {
+      type: "ul",
+      items: [
+        "[Meta Ads Library](https://www.facebook.com/ads/library/) — count how many live creatives a competitor runs; volume of variants is the observable proof.",
+        "[TikTok Creative Center](https://ads.tiktok.com/business/creativecenter) — top ads by market; notice how many hooks share one product.",
+        "[HubSpot State of Marketing](https://www.hubspot.com/state-of-marketing) — current video / short-form investment priorities.",
+        "[MASV × Dynata, 2024](https://masv.io/blog/state-of-user-generated-video/) — 85% rely on UGC video before purchase.",
+      ],
     },
     {
       type: "h2",
@@ -65,11 +87,11 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Prioritise problem, demo, proof, objection and one soft CTA. Publish them over 3–4 weeks, not in one day. If budget allows later, fill the gaps. At nau, Full cycle · UGC is €1,000 excl. VAT for research, positioning, a 60-day plan and 10 videos in 4–6 weeks — [pricing detail](/essays/how-much-does-ugc-video-series-cost). Related: [UGC vs brand video](/essays/ugc-vs-brand-video-which-builds-trust) and [services](/#services).",
+      text: "Prioritise problem, demo, proof, objection and one soft CTA. Publish them over 3–4 weeks, not in one day. If budget allows later, fill the gaps. For cheap volume once the script is clear, [CapCut](https://www.capcut.com/) plus a freelancer, or marketplaces like [Insense](https://insense.pro/) and [#paid](https://www.hashtagpaid.com/), are often enough. If you want research, positioning and ten videos planned together, nau's Full cycle · UGC (€1,000 excl. VAT, 4–6 weeks) is one package — [pricing detail](/essays/how-much-does-ugc-video-series-cost) — not a requirement. Related: [UGC vs brand video](/essays/ugc-vs-brand-video-which-builds-trust).",
     },
     {
       type: "cta",
-      lead: "Planning a launch and wondering what your 10 videos should be? Book a free discovery call and we'll map your series together.",
+      lead: "Planning a launch and unsure what your series should cover? Map the ten angles yourself from the list above, brief a freelancer or marketplace — or book a free discovery call if you want a second pair of eyes.",
       button: "Book a discovery call",
       href: "/contact",
     },

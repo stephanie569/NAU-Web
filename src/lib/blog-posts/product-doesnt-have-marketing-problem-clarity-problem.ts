@@ -11,6 +11,12 @@ const post: BlogPost = {
   image: "/images/blog/blog-01-clarity.jpg",
   metaDescription:
     "Why stalled startup growth is usually a clarity problem, not a marketing problem, and how to fix positioning and messaging before you spend more.",
+  relatedSlugs: [
+    "audited-50-startup-websites-10-mistakes",
+    "why-startup-websites-fail-first-10-seconds",
+    "product-positioning-framework-five-steps",
+    "best-marketing-feels-like-product-design",
+  ],
   content: [
     {
       type: "p",
@@ -19,6 +25,23 @@ const post: BlogPost = {
     {
       type: "p",
       text: "If a stranger cannot explain what you do, who it is for, and why it matters after thirty seconds on your site, you do not have a distribution problem. You have a clarity problem. Paid media will only make the confusion travel faster.",
+    },
+    {
+      type: "h2",
+      text: "Why we say this (stats and proof)",
+    },
+    {
+      type: "p",
+      text: "This is a comprehension problem before it is a media problem. [Baymard Institute](https://baymard.com/) and [Nielsen Norman Group](https://www.nngroup.com/) keep showing that unclear offers and weak hierarchy kill conversion long before “creative fatigue.” [HubSpot’s State of Marketing](https://www.hubspot.com/state-of-marketing) is useful context on how teams still pour budget into channels while the message stays fuzzy. Before you buy more reach, audit the live field: [Similarweb](https://www.similarweb.com/) and [Semrush](https://www.semrush.com/) for who already earns traffic on clear landing pages; [Google Trends](https://trends.google.com/trends/) for whether the job you name is a real search; [Meta Ads Library](https://www.facebook.com/ads/library/) and [TikTok Creative Center](https://ads.tiktok.com/business/creativecenter) for whether competitor ads can state the offer in one line.",
+    },
+    {
+      type: "ul",
+      items: [
+        "[Baymard Institute](https://baymard.com/) — research on why unclear offers and paths fail.",
+        "[Nielsen Norman Group](https://www.nngroup.com/) — first-impression and comprehension patterns.",
+        "[Similarweb](https://www.similarweb.com/) / [Semrush](https://www.semrush.com/) — see who earns visits with clearer pages.",
+        "[Meta Ads Library](https://www.facebook.com/ads/library/) — free check: can a stranger name the job from the ad alone?",
+      ],
     },
     {
       type: "h2",
@@ -57,16 +80,11 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "**Bad outdoor brand site:** mission poetry (“Adventure awaits”) and a feature grid. Visitors bounce because they cannot place the product. **Good outdoor brand site:** who it is for, the weather or trip problem, proof the gear survives it, one shop path. Same category. Different clarity.",
+      text: "**Bad outdoor brand site:** mission poetry (“Adventure awaits”) and a feature grid. Visitors bounce because they cannot place the product. **Good outdoor brand site:** who it is for, the weather or trip problem, proof the gear survives it, one shop path — closer to how [Patagonia](https://www.patagonia.com/) or [REI](https://www.rei.com/) make the job legible. Same category. Different clarity.",
     },
     {
       type: "p",
-      text: "**Bad SaaS:** “AI-native operating system for modern teams.” **Good SaaS:** “Stop losing decisions in email” (or whatever the real wedge is) with a screenshot of that outcome. Clarity is a constraint. Constraint is what makes marketing cheap.",
-    },
-    {
-      type: "image",
-      src: "/images/blog/blog-01-clarity.jpg",
-      alt: "Clarity stack before marketing spend",
+      text: "**Bad SaaS:** “AI-native operating system for modern teams.” **Good SaaS:** “Stop losing decisions in email” (or whatever the real wedge is) with a screenshot of that outcome — the same discipline [Stripe](https://stripe.com/) uses when the homepage names a job, not a vibe. Clarity is a constraint. Constraint is what makes marketing cheap.",
     },
     {
       type: "h2",
@@ -84,13 +102,13 @@ const post: BlogPost = {
       ],
     },
     {
-      type: "p",
-      text: "Related: [I audited 50 product brand sites](/essays/audited-50-startup-websites-10-mistakes) and [why startup websites fail in the first 10 seconds](/essays/why-startup-websites-fail-first-10-seconds). [Baymard Institute](https://baymard.com/) and [Nielsen Norman Group](https://www.nngroup.com/) remain useful on comprehension and conversion.",
-    },
-    {
       type: "callout",
       title: "Quick test",
       text: "If three teammates write three different one-liners, the market will write a fourth: “I’m not sure.” Fix the sentence before you buy more eyes.",
+    },
+    {
+      type: "p",
+      text: "Related: [I audited 50 product brand sites](/essays/audited-50-startup-websites-10-mistakes), [why startup websites fail in the first 10 seconds](/essays/why-startup-websites-fail-first-10-seconds), and the [5-step positioning framework](/essays/product-positioning-framework-five-steps).",
     },
     {
       type: "takeaway",
@@ -98,9 +116,9 @@ const post: BlogPost = {
     },
     {
       type: "cta",
-      lead: "nau studio starts with research and positioning so your next campaign spends on clarity, not confusion.",
-      button: "Visit nau studio",
-      href: "/",
+      lead: "Want a clarity pass on your homepage and offer before the next media spend — or a second opinion that the message is already sharp enough? Free discovery call first.",
+      button: "Book a free discovery call",
+      href: "/contact",
     },
   ],
 };

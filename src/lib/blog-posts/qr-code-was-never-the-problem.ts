@@ -10,6 +10,12 @@ const post: BlogPost = {
   image: "/images/blog/blog-43-qr-code.jpg",
   metaDescription:
     "The QR code was never the problem. Context, promise, placement, and post-scan design matter far more than the scanning technology.",
+  relatedSlugs: [
+    "good-street-campaign-doesnt-end-on-street",
+    "how-to-create-marketing-people-photograph",
+    "best-marketing-doesnt-always-start-behind-screen",
+    "next-marketing-campaign-should-start-with-walk",
+  ],
   content: [
     {
       type: "p",
@@ -18,6 +24,23 @@ const post: BlogPost = {
     {
       type: "p",
       text: "I have seen QR codes work on a muddy festival fence and fail on a polished tube poster. Same technology. Different context. Different promise. Different aftermath. If your scan rates are embarrassing, do not start with a vendor conversation about dynamic codes. Start with why a busy human should interrupt their day for you.",
+    },
+    {
+      type: "h2",
+      text: "Why we say this (stats and proof)",
+    },
+    {
+      type: "p",
+      text: "Mobile friction is researched; “QR magic” is not. [Nielsen Norman Group](https://www.nngroup.com/) and [Baymard Institute](https://baymard.com/) keep documenting that slow, unclear, or mismatched mobile landings kill action — a scan that dumps to a heavy homepage fails for the same reasons a bad CTA fails. [HubSpot’s State of Marketing](https://www.hubspot.com/state-of-marketing) is useful annual context on offline-to-online campaigns that still measure vanity opens. For creative that already bridges physical and digital in your category, browse the [Meta Ads Library](https://www.facebook.com/ads/library/) and [TikTok Creative Center](https://ads.tiktok.com/business/creativecenter). Check demand language with [Google Trends](https://trends.google.com/trends/), and see who already earns visits from campaign landings on [Similarweb](https://www.similarweb.com/) or [Semrush](https://www.semrush.com/).",
+    },
+    {
+      type: "ul",
+      items: [
+        "[Nielsen Norman Group](https://www.nngroup.com/) — mobile UX and first-impression research.",
+        "[Baymard Institute](https://baymard.com/) — conversion friction on mobile paths.",
+        "[Meta Ads Library](https://www.facebook.com/ads/library/) / [TikTok Creative Center](https://ads.tiktok.com/business/creativecenter) — see how brands promise a scan-worthy reward.",
+        "[Similarweb](https://www.similarweb.com/) / [Semrush](https://www.semrush.com/) — check whether campaign landings earn more than a homepage dump.",
+      ],
     },
     {
       type: "h2",
@@ -56,16 +79,11 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "**Bad street campaign:** QR on a poster that says nothing but “Learn more,” landing on a homepage that forgot the poster existed. **Good street pattern:** the physical line states the reward (“Get the map,” “Claim the sample,” “See today’s setlist”), the code sits where people pause, and the phone experience finishes that sentence in under five seconds.",
+      text: "**Bad street campaign:** QR on a poster that says nothing but “Learn more,” landing on a homepage that forgot the poster existed. **Good street pattern:** the physical line states the reward (“Get the map,” “Claim the sample,” “See today’s setlist”), the code sits where people pause, and the phone experience finishes that sentence in under five seconds. Brands that treat physical as part of product design — think [Patagonia](https://www.patagonia.com/) field stories or [Glossier](https://www.glossier.com/) retail moments — usually write a better promise before the code.",
     },
     {
       type: "p",
-      text: "**Bad hospitality QR:** table tent to a slow PDF menu. **Good hospitality QR:** order, pay, or local tip that removes friction the guest already felt. The code is plumbing. The story is the reason to open the camera.",
-    },
-    {
-      type: "image",
-      src: "/images/blog/blog-43-qr-code.jpg",
-      alt: "QR campaign design focusing on promise and post-scan bridge",
+      text: "**Bad hospitality QR:** table tent to a slow PDF menu. **Good hospitality QR:** order, pay, or local tip that removes friction the guest already felt — closer to how [Airbnb](https://www.airbnb.com/) removes booking anxiety than to a decorative sticker. The code is plumbing. The story is the reason to open the camera. For creator-led follow-up after a physical moment, [Insense](https://insense.pro/) or [#paid](https://www.hashtagpaid.com/) can help when the promise is already clear.",
     },
     {
       type: "h2",
@@ -84,7 +102,7 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Related: [a good street campaign doesn't end on the street](/essays/good-street-campaign-doesnt-end-on-street) and [how to create marketing people photograph](/essays/how-to-create-marketing-people-photograph). For mobile experience baselines, [Nielsen Norman Group](https://www.nngroup.com/) and [Baymard Institute](https://baymard.com/) stay useful.",
+      text: "Related: [a good street campaign doesn't end on the street](/essays/good-street-campaign-doesnt-end-on-street) and [how to create marketing people photograph](/essays/how-to-create-marketing-people-photograph).",
     },
     {
       type: "takeaway",
@@ -92,9 +110,9 @@ const post: BlogPost = {
     },
     {
       type: "cta",
-      lead: "nau studio designs street and QR campaigns around promise, placement, and the bridge after the scan.",
-      button: "Visit nau studio",
-      href: "/",
+      lead: "Planning a street or QR campaign and want the promise, placement and bridge page tight before print — or a second opinion that the story is already clear? Free discovery call first.",
+      button: "Book a free discovery call",
+      href: "/contact",
     },
   ],
 };

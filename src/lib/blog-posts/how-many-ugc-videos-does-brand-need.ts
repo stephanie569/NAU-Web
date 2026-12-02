@@ -9,7 +9,7 @@ const post: BlogPost = {
   category: "Content",
   image: "/images/blog/blog-85-how-many-ugc.jpg",
   metaDescription:
-    "How many UGC videos does a brand need? Why about 10 is a practical start for most product brands, how 3 vs 5 vs 10 vs 20 compare, and when to film more.",
+    "How many UGC videos does a brand need? Why about 10 is a practical start, how 3 vs 5 vs 10 vs 20 compare, when platforms fit, and sources on UGC trust.",
   relatedSlugs: [
     "how-many-videos-does-product-launch-need",
     "how-much-does-ugc-video-series-cost",
@@ -19,11 +19,28 @@ const post: BlogPost = {
   content: [
     {
       type: "p",
-      text: "Most product brands need roughly 10 UGC videos as a practical starting point: enough to test several angles, publish consistently for about 60 days, and learn which messages land before you scale. A single one-off can create a spike; a short series builds recognition. That is the number I plan around at nau.",
+      text: "Most product brands need roughly **10 UGC videos** as a practical starting point: enough to test several angles, publish consistently for about 60 days, and learn which messages land before you scale. A single one-off can create a spike; a short series builds recognition. That is the number I plan around at nau — and the number many [Insense](https://insense.pro/) or [#paid](https://www.hashtagpaid.com/) briefs also orbit when brands want a first learning loop.",
     },
     {
       type: "p",
       text: "Ten is not sacred. It is a working compromise between coverage, repetition and the time a small team can protect. Three usually teaches you nothing. Twenty often collapses into thin scripts.",
+    },
+    {
+      type: "h2",
+      text: "Why we say this",
+    },
+    {
+      type: "p",
+      text: "Volume only helps if the clips earn trust. [MASV's 2024 State of User-Generated Video](https://masv.io/blog/state-of-user-generated-video/) found **85%** of consumers rely on UGC video before purchase and **81%** trust it more than brand or influencer film. That supports a series of distinct angles — not one polished hero repeated until it dies. Benchmark what \"enough\" looks like live: [Meta Ads Library](https://www.facebook.com/ads/library/) and [TikTok Creative Center](https://ads.tiktok.com/business/creativecenter) show how competitors rotate hooks over weeks, not days.",
+    },
+    {
+      type: "ul",
+      items: [
+        "[MASV × Dynata, 2024](https://masv.io/blog/state-of-user-generated-video/) — 85% rely on UGC video before purchase; 81% trust it more than brand/influencer film.",
+        "[Meta Ads Library](https://www.facebook.com/ads/library/) — count how many UGC-style variants a competitor keeps live.",
+        "[TikTok Creative Center](https://ads.tiktok.com/business/creativecenter) — top ads by market; useful for angle coverage, not vanity libraries.",
+        "[HubSpot State of Marketing](https://www.hubspot.com/state-of-marketing) — short-form volume trends in marketing budgets.",
+      ],
     },
     {
       type: "h2",
@@ -73,7 +90,7 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Fewer when budget is tight and the message is already clear — ship problem, demo, proof, objection, CTA. More when you have multiple products, markets or a proven always-on engine. Format choice: [UGC vs brand video](/essays/ugc-vs-brand-video-which-builds-trust).",
+      text: "Fewer when budget is tight and the message is already clear — ship problem, demo, proof, objection, CTA, often via a freelancer or [Billo](https://www.billo.app/). More when you have multiple products, markets or a proven always-on engine — [Trend](https://www.trend.io/) or [#paid](https://www.hashtagpaid.com/) can scale creators faster than a single studio. Format choice: [UGC vs brand video](/essays/ugc-vs-brand-video-which-builds-trust).",
     },
     {
       type: "h2",
@@ -81,11 +98,11 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Start from the learning goal and the publish cadence you can keep, not from a vanity library size. Full cycle · UGC at nau is €1,000 excl. VAT for research, a 60-day plan and 10 videos in 4–6 weeks — [pricing](/essays/how-much-does-ugc-video-series-cost), [timeline](/essays/how-long-does-ugc-video-series-take-to-produce) and [services](/#services).",
+      text: "Start from the learning goal and the publish cadence you can keep, not from a vanity library size. Full cycle · UGC at nau is **€1,000 excl. VAT** for research, a 60-day plan and 10 videos in 4–6 weeks — [pricing](/essays/how-much-does-ugc-video-series-cost), [timeline](/essays/how-long-does-ugc-video-series-take-to-produce) and [services](/#services). If positioning is already sharp, skip the package and buy volume where it is cheapest to manage.",
     },
     {
       type: "cta",
-      lead: "Want a series of 10 UGC videos with research, positioning and a 60-day plan? Book a free discovery call and we'll see if it's the right fit.",
+      lead: "Want a series of 10 UGC videos with research, positioning and a 60-day plan — or an honest read on whether five clips via a platform is enough? Free discovery call is one option.",
       button: "Book a free discovery call",
       href: "/contact",
     },

@@ -9,7 +9,7 @@ const post: BlogPost = {
   category: "Content",
   image: "/images/blog/blog-80-on-location-europe.jpg",
   metaDescription:
-    "How to plan on-location brand content in Europe: positioning, angles, scouting, permits, consent, shot lists and deliverables for a shoot that sells.",
+    "How to plan on-location brand content in Europe: positioning, scouting, permits, consent, shot lists — with official permit/help links and when UGC is enough.",
   relatedSlugs: [
     "ugc-vs-brand-video-which-builds-trust",
     "video-marketing-hospitality-brands-2027",
@@ -23,6 +23,29 @@ const post: BlogPost = {
     {
       type: "p",
       text: "The most common brief I hear starts with a place: Lisbon, Amalfi, a vineyard. Lovely. A location is a backdrop. Backdrops do not sell products. The story you tell in front of them does.",
+    },
+    {
+      type: "h2",
+      text: "Why we say this (stats and proof)",
+    },
+    {
+      type: "p",
+      text: "Pretty locations fail in public when the story is fuzzy — you can watch that happen live. Open [Meta Ads Library](https://www.facebook.com/ads/library/) or [TikTok Creative Center](https://ads.tiktok.com/business/creativecenter) for travel and lifestyle brands: the clips that keep running show a clear job (stay, taste, wear, arrive), not a postcard. Brands that treat place as product — [Patagonia](https://www.patagonia.com/), [Airbnb](https://www.airbnb.com/resources/hosting-homes) hosting guidance on showing the real stay — put story and proof ahead of scenery. For logistics proof, use official sources: [Film London](https://filmlondon.org.uk/) for UK production guidance, city film-office pages where you shoot, and [Apple Support](https://support.apple.com/) if your team films on iPhone (formats, storage, ProRes notes) so gear choices are documented, not guessed.",
+    },
+    {
+      type: "callout",
+      title: "What that means before you book flights",
+      text: "Lock 3–5 angles that sell, then scout places that prove them. Permits and releases are part of the brief — not an afterthought. If the product works without the place, UGC or a studio day is usually cheaper than a European shoot.",
+    },
+    {
+      type: "ul",
+      items: [
+        "[Meta Ads Library](https://www.facebook.com/ads/library/) / [TikTok Creative Center](https://ads.tiktok.com/business/creativecenter) — live travel and lifestyle creative; note story vs. scenery.",
+        "[Patagonia](https://www.patagonia.com/) — place-and-craft storytelling when location is the product.",
+        "[Airbnb hosting resources](https://www.airbnb.com/resources/hosting-homes) — how real stays are shown to build trust.",
+        "[Film London](https://filmlondon.org.uk/) — UK filming guidance; start with the local film office for your city.",
+        "[Apple Support](https://support.apple.com/) — device/format guidance if the team shoots on iPhone.",
+      ],
     },
     {
       type: "h2",
@@ -47,26 +70,25 @@ const post: BlogPost = {
         ["Shot list and schedule", "Every shot mapped to an angle; weather and travel plan"],
       ],
     },
-
     {
       type: "h2",
       text: "UGC or on-location — which should you choose?",
     },
     {
       type: "p",
-      text: "UGC-style content fits products you can show anywhere and when you need to test angles quickly. On-location fits brands where place, craft or team *is* the story — common in hospitality. Compare formats in [UGC vs brand video](/essays/ugc-vs-brand-video-which-builds-trust) and [hospitality video in 2027](/essays/video-marketing-hospitality-brands-2027).",
+      text: "UGC-style content fits products you can show anywhere and when you need to test angles quickly — [Insense](https://insense.pro/), [#paid](https://www.hashtagpaid.com/) or a strong freelancer are often enough. On-location fits brands where place, craft or team *is* the story — common in hospitality. Compare formats in [UGC vs brand video](/essays/ugc-vs-brand-video-which-builds-trust) and [hospitality video in 2027](/essays/video-marketing-hospitality-brands-2027).",
     },
     {
       type: "h2",
-      text: "How does nau's on-location package work?",
+      text: "What does a full-cycle shoot cost — and what else is on the table?",
     },
     {
       type: "p",
-      text: "Full cycle · On-location is custom-scoped on a free discovery call: typically 10 videos filmed in Europe with your team, with research and a plan included. Full cycle · UGC (remote / creator-style) is €1,000 excl. VAT for research, a 60-day plan and 10 videos in 4–6 weeks — [UGC pricing](/essays/how-much-does-ugc-video-series-cost). See [services](/#services) for both.",
+      text: "nau's Full cycle · On-location is custom-scoped on a free discovery call: typically 10 videos filmed in Europe with your team, with research and a plan included. Full cycle · UGC (remote / creator-style) is €1,000 excl. VAT for research, a 60-day plan and 10 videos in 4–6 weeks — [UGC pricing](/essays/how-much-does-ugc-video-series-cost). Local production companies, hospitality-specialist crews, or a producer you hire via [Contra](https://contra.com/) are equally valid if they deliver the checklist above. See [services](/#services) if you want our version — it is one path, not the only one.",
     },
     {
       type: "cta",
-      lead: "Thinking about filming on location in Europe with your team? Book a free discovery call and we will scope the story, the place and the logistics before anyone packs a bag.",
+      lead: "Thinking about filming on location in Europe? Confirm permits and angles first — then book a free discovery call if you want help scoping story and logistics, or hire a local crew with the checklist above.",
       button: "Book a free discovery call",
       href: "/contact",
     },

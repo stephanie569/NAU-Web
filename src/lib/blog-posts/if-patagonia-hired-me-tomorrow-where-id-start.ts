@@ -10,14 +10,36 @@ const post: BlogPost = {
   image: "/images/blog/blog-23-patagonia.jpg",
   metaDescription:
     "If Patagonia hired a product strategist: where to start on digital clarity, customer journeys, and brand-aligned conversion. Lessons for mission-led startups.",
+  relatedSlugs: [
+    "how-id-redesign-brand-customer-journey",
+    "best-marketing-feels-like-product-design",
+    "people-trust-people-before-they-trust-marketing",
+  ],
   content: [
     {
       type: "p",
-      text: "If Patagonia hired me tomorrow, I would not start by inventing a new campaign slogan. That would be like offering the ocean a new name. The brand already has meaning. The job is to make the digital path from inspiration to action as honest as the jacket that survives a decade of weather.",
+      text: "If [Patagonia](https://www.patagonia.com/) hired me tomorrow, I would not start by inventing a new campaign slogan. That would be like offering the ocean a new name. The brand already has meaning — see the [Patagonia homepage](https://www.patagonia.com/) and [Worn Wear](https://wornwear.patagonia.com/). The job is to make the digital path from inspiration to action as honest as the jacket that survives a decade of weather.",
     },
     {
       type: "p",
       text: "Mission-led brands fail online when conversion is treated as a separate personality from the mission. Inspiration without a path is a TED Talk. A path without integrity is a checkout funnel in outdoor clothing. The useful work sits between those poles.",
+    },
+    {
+      type: "h2",
+      text: "Why we say this (stats and proof)",
+    },
+    {
+      type: "p",
+      text: "This is not nostalgia for outdoor branding. [Nielsen’s Trust in Advertising research](https://www.nielsen.com/insights/) has long shown people trust recommendations from people they know more than brand messages — mission brands that contradict themselves at checkout burn that trust twice. [Stackla’s consumer research](https://www.nosto.com/blog/user-generated-content-importance/) (now under [Nosto](https://www.nosto.com/)) found peer-created content feels far more authentic than brand content, which is why repair stories and real use beat urgency timers. You can verify Patagonia’s public footprint yourself on [Similarweb](https://www.similarweb.com/) or [Semrush](https://www.semrush.com/), and watch how mission-led outdoor competitors show up in the [Meta Ads Library](https://www.facebook.com/ads/library/).",
+    },
+    {
+      type: "ul",
+      items: [
+        "[Patagonia](https://www.patagonia.com/) — official site; check mission-to-commerce continuity yourself.",
+        "[Worn Wear](https://wornwear.patagonia.com/) — living reference for repair and longevity as part of commerce.",
+        "[Nielsen Insights](https://www.nielsen.com/insights/) — people trust people more than brand messages.",
+        "[Meta Ads Library](https://www.facebook.com/ads/library/) — free way to see how outdoor brands actually advertise.",
+      ],
     },
     {
       type: "h2",
@@ -56,16 +78,7 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "**Bad:** a beautiful film about wild places that dumps into a cluttered PDP with five competing CTAs and a countdown timer. The film said “care.” The page said “hurry.” Buyers notice the mismatch. **Good:** Worn Wear style continuity, where repair and longevity are not a side quest. They are part of how the brand earns the next purchase.",
-    },
-    {
-      type: "p",
-      text: "This is not only a Patagonia thought experiment. Any mission-led product brand can run the same test: if you removed the manifesto, would the product journey still feel true? If you removed the product, would the manifesto still have a place to land?",
-    },
-    {
-      type: "image",
-      src: "/images/blog/blog-23-patagonia.jpg",
-      alt: "Mission-led brand journey from inspiration to action",
+      text: "**Bad:** a beautiful film about wild places that dumps into a cluttered PDP with five competing CTAs and a countdown timer. The film said “care.” The page said “hurry.” Buyers notice the mismatch. **Good:** [Worn Wear](https://wornwear.patagonia.com/)-style continuity, where repair and longevity are not a side quest. They are part of how the brand earns the next purchase. Other brands worth studying for the same discipline: [REI](https://www.rei.com/) on community and class, or [Arc’teryx](https://arcteryx.com/) on product truth over lifestyle fog.",
     },
     {
       type: "h2",
@@ -84,7 +97,7 @@ const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Related: [redesigning the customer journey](/essays/how-id-redesign-brand-customer-journey), [best marketing feels like product design](/essays/best-marketing-feels-like-product-design), and Patagonia’s own [Worn Wear](https://wornwear.patagonia.com/) as a living reference for integrity in commerce.",
+      text: "Related: [redesigning the customer journey](/essays/how-id-redesign-brand-customer-journey) and [best marketing feels like product design](/essays/best-marketing-feels-like-product-design).",
     },
     {
       type: "takeaway",
@@ -92,9 +105,9 @@ const post: BlogPost = {
     },
     {
       type: "cta",
-      lead: "nau studio helps mission-led product brands keep integrity and conversion on the same path.",
-      button: "Visit nau studio",
-      href: "/",
+      lead: "Running a mission-led brand and want an honest read on whether your site keeps integrity and conversion on the same path? Free discovery call first.",
+      button: "Book a free discovery call",
+      href: "/contact",
     },
   ],
 };
