@@ -22,6 +22,6 @@ export const metadata: Metadata = {
 
 export default function ManagementPage() {
   return (
-    <ComingSoonHero title="Management." kicker="After the series goes live" />
+    <ComingSoonHero title="Management." />
   );
 }

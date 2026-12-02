@@ -8,7 +8,7 @@ const ease = [0.25, 0.1, 0.25, 1] as const;
 
 type ComingSoonHeroProps = {
   title: string;
-  kicker: string;
+  kicker?: string;
 };
 
 export function ComingSoonHero({ title, kicker }: ComingSoonHeroProps) {
@@ -32,9 +32,11 @@ export function ComingSoonHero({ title, kicker }: ComingSoonHeroProps) {
                 <h1 className="m-0 text-[clamp(3.25rem,11vw,9.5rem)] leading-[0.88] font-semibold tracking-[-0.06em] text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
                   {title}
                 </h1>
-                <p className="mt-3 pl-0.5 text-[clamp(1.35rem,2.8vw,2.2rem)] font-medium tracking-[-0.04em] text-white/75">
-                  {kicker}
-                </p>
+                {kicker ? (
+                  <p className="mt-3 pl-0.5 text-[clamp(1.35rem,2.8vw,2.2rem)] font-medium tracking-[-0.04em] text-white/75">
+                    {kicker}
+                  </p>
+                ) : null}
               </motion.div>
 
               <motion.div
