@@ -1,5 +1,4 @@
 import type { BlogPost } from "@/lib/blog-types";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 const post: BlogPost = {
   slug: "where-losing-customers",
@@ -7,7 +6,7 @@ const post: BlogPost = {
   excerpt:
     "Churn has an address. Find the broken promise, then fix that moment instead of blaming the quarter.",
   date: "August 22, 2026",
-  category: QR_STICKER_CATEGORY,
+  category: "Content",
   image: "/images/qr-stickers/where-losing-customers.jpg",
   metaDescription:
     "Where you lose customers: good vs bad retention diagnosis, examples, and a practical recovery plan.",

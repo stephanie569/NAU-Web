@@ -1,5 +1,4 @@
 import type { BlogPost } from "@/lib/blog-types";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 const post: BlogPost = {
   slug: "not-first-choice",
@@ -7,7 +6,7 @@ const post: BlogPost = {
   excerpt:
     "Second choice is a positioning problem. How to stop being comparable and start being obvious.",
   date: "August 22, 2026",
-  category: QR_STICKER_CATEGORY,
+  category: "Content",
   image: "/images/qr-stickers/not-first-choice.jpg",
   metaDescription:
     "Why your product is not first choice: good vs bad positioning, examples, and a practical fix.",

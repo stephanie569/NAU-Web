@@ -21,6 +21,8 @@ export type BlogPost = {
   image: string;
   metaDescription: string;
   content: BlogBlock[];
+  /** When set, "If this was useful, read this next" prefers these slugs in order. */
+  relatedSlugs?: string[];
 };
 
 export type BlogPostListing = Pick<
@@ -135,4 +137,25 @@ export const blogLinks = {
     "/essays/good-marketing-leaves-footprints-before-impressions",
   rememberHowFelt:
     "/essays/people-remember-how-brand-made-them-feel",
+  organicGtm: "/essays/what-is-organic-go-to-market",
+  ugcCost: "/essays/how-much-does-ugc-video-series-cost",
+  ugcVsBrand: "/essays/ugc-vs-brand-video-which-builds-trust",
+  howManyVideos: "/essays/how-many-videos-does-product-launch-need",
+  positioningFramework: "/essays/product-positioning-framework-five-steps",
+  noAdBudget: "/essays/launch-product-no-ad-budget-60-day-organic-plan",
+  agencyChecklist:
+    "/essays/what-should-content-creation-agency-deliver-checklist",
+  organicTimeline: "/essays/how-long-does-organic-marketing-take-to-work",
+  hospitalityVideo: "/essays/video-marketing-hospitality-brands-2027",
+  onLocationEurope: "/essays/on-location-brand-content-europe-plan-shoot",
+  ugcVideoCost: "/essays/how-much-does-ugc-video-cost",
+  ugcPriceDrivers: "/essays/what-affects-ugc-video-series-price",
+  ugcUsageRights: "/essays/are-usage-rights-included-in-ugc-pricing",
+  ugcProductSamples:
+    "/essays/do-i-need-to-send-free-products-to-ugc-creators",
+  howManyUgc: "/essays/how-many-ugc-videos-does-brand-need",
+  ugcProduceTimeline:
+    "/essays/how-long-does-ugc-video-series-take-to-produce",
+  ugcVsTraditional:
+    "/essays/is-ugc-cheaper-than-traditional-video-production",
 } as const;

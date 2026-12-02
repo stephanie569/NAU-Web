@@ -1,5 +1,4 @@
 import type { BlogPost } from "@/lib/blog-types";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 const post: BlogPost = {
   slug: "right-story",
@@ -7,7 +6,7 @@ const post: BlogPost = {
   excerpt:
     "The right story is the one customers repeat without slides. How to spot a wrong story and rebuild a coherent one.",
   date: "August 22, 2026",
-  category: QR_STICKER_CATEGORY,
+  category: "Content",
   image: "/images/qr-stickers/right-story.jpg",
   metaDescription:
     "Is your brand telling the right story? Good vs bad narrative coherence, examples, and a rebuild checklist.",

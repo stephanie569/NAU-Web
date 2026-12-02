@@ -1,5 +1,4 @@
 import type { BlogPost } from "@/lib/blog-types";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 const post: BlogPost = {
   slug: "understand-in-3-sec",
@@ -7,7 +6,7 @@ const post: BlogPost = {
   excerpt:
     "Three seconds is how long strangers give you before classifying you as irrelevant. Pass the test, or fix the sentence.",
   date: "August 22, 2026",
-  category: QR_STICKER_CATEGORY,
+  category: "Content",
   image: "/images/qr-stickers/understand-in-3-sec.jpg",
   metaDescription:
     "Can people understand your product in three seconds? Good vs bad homepage clarity, tests, and fixes.",

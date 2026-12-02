@@ -1,5 +1,4 @@
 import type { BlogPost } from "@/lib/blog-types";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 const post: BlogPost = {
   slug: "solving-right-problem",
@@ -7,7 +6,7 @@ const post: BlogPost = {
   excerpt:
     "Features answer questions nobody asked when the real job stays unnamed. How to tell, and what to do next.",
   date: "August 22, 2026",
-  category: QR_STICKER_CATEGORY,
+  category: "Content",
   image: "/images/qr-stickers/solving-right-problem.jpg",
   metaDescription:
     "How to tell if you are solving the right problem, with good and bad frames and a practical jobs-to-be-done check.",

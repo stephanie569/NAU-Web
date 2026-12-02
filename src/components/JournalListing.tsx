@@ -1,10 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { EssayCard } from "@/components/EssayCard";
 import type { BlogPostListing } from "@/lib/blog-types";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 type SortOption = "newest" | "oldest" | "a-z";
 
@@ -18,33 +16,12 @@ const TOPIC_FILTERS = [
   "Content",
   "Go-to-Market",
   "Research & Positioning",
-  "QR Stickers",
   "All",
 ] as const;
 
 function parsePostDate(date: string) {
   const parsed = Date.parse(date);
   return Number.isNaN(parsed) ? 0 : parsed;
-}
-
-function DotsMenu({ variant = "muted" }: { variant?: "muted" | "mac" }) {
-  if (variant === "mac") {
-    return (
-      <div className="flex items-center gap-1.5 px-1">
-        <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
-        <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
-        <span className="h-2 w-2 rounded-full bg-[#28c840]" />
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex items-center gap-1 px-1">
-      <span className="h-1 w-1 rounded-full bg-[#0a0a0a]" />
-      <span className="h-1 w-1 rounded-full bg-[#0a0a0a]/35" />
-      <span className="h-1 w-1 rounded-full bg-[#0a0a0a]/35" />
-    </div>
-  );
 }
 
 function SearchIcon() {
@@ -76,21 +53,9 @@ function SearchIcon() {
 export function JournalListing({ posts }: { posts: BlogPostListing[] }) {
   const categories = TOPIC_FILTERS;
 
-  const [category, setCategory] = useState<string>("QR Stickers");
+  const [category, setCategory] = useState<string>("All");
   const [sort, setSort] = useState<SortOption>("newest");
   const [query, setQuery] = useState("");
-
-  useEffect(() => {
-    function syncCategoryFromHash() {
-      if (window.location.hash === "#qr-stickers") {
-        setCategory("QR Stickers");
-      }
-    }
-
-    syncCategoryFromHash();
-    window.addEventListener("hashchange", syncCategoryFromHash);
-    return () => window.removeEventListener("hashchange", syncCategoryFromHash);
-  }, []);
 
   const latestSlugByCategory = useMemo(() => {
     const latest = new Map<string, BlogPostListing>();
@@ -120,11 +85,7 @@ export function JournalListing({ posts }: { posts: BlogPostListing[] }) {
 
     const next = posts.filter((post) => {
       const matchesCategory =
-        category === "All"
-          ? true
-          : category === "QR Stickers"
-            ? post.category === QR_STICKER_CATEGORY
-            : post.category === category;
+        category === "All" ? true : post.category === category;
       const matchesQuery =
         q.length === 0 ||
         post.title.toLowerCase().includes(q) ||
@@ -225,68 +186,18 @@ export function JournalListing({ posts }: { posts: BlogPostListing[] }) {
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-        {filtered.map((post) => {
-          const isLatest = banneredSlugs.has(post.slug);
-
-          return (
-          <Link
+        {filtered.map((post) => (
+          <EssayCard
             key={post.slug}
-            href={`/essays/${post.slug}`}
-            className="group block h-full"
-          >
-            <article className="flex h-full flex-col overflow-hidden rounded-[14px] bg-white">
-              <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4">
-                <div className="flex min-w-0 items-baseline gap-1">
-                  <span className="truncate text-[14px] font-medium tracking-[-0.04em] text-[#0a0a0a] sm:text-[15px]">
-                    {post.title}
-                  </span>
-                  <span className="hidden shrink-0 text-[11px] font-medium tabular-nums text-[#090909]/60 sm:inline sm:text-xs">
-                    /{post.category.split(" ")[0]}
-                  </span>
-                </div>
-                <DotsMenu variant="mac" />
-              </div>
-
-              <div className="relative mx-1 aspect-[5/4] overflow-hidden rounded-[12px] sm:aspect-[4/3]">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-                <div className="absolute inset-0 bg-[#0a0a0a]/10" />
-                {isLatest && (
-                  <div className="absolute inset-x-0 top-0 z-[1] flex items-center justify-center bg-[#0a0a0a] px-3 py-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
-                      Latest
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              <div className="flex flex-1 flex-col gap-3 px-4 py-4 sm:px-5 sm:py-5">
-                <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#0a0a0a]/40">
-                  {post.category} · {post.date}
-                </p>
-                <p className="line-clamp-3 text-[14px] leading-relaxed font-medium tracking-[-0.03em] text-[#0a0a0a]/60">
-                  {post.excerpt}
-                </p>
-                <span className="mt-auto inline-flex w-full items-center justify-center rounded-full bg-[#0a0a0a] px-4 py-2.5 text-[13px] font-semibold tracking-[-0.03em] text-white transition-opacity group-hover:opacity-90">
-                  Read essay
-                </span>
-              </div>
-            </article>
-          </Link>
-          );
-        })}
+            post={post}
+            showLatest={banneredSlugs.has(post.slug)}
+          />
+        ))}
       </div>
 
       {filtered.length === 0 && (
         <p className="py-16 text-center text-[15px] font-medium tracking-[-0.04em] text-[#0a0a0a]/60">
-          {category === "QR Stickers"
-            ? "No QR sticker essays match that search yet."
-            : "No essays match that filter. Try another topic, or clear the search."}
+          No essays match that filter. Try another topic, or clear the search.
         </p>
       )}
     </div>

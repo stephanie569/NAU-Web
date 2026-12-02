@@ -72,9 +72,44 @@ import post_next_campaign_begin_conversation_not_camera from "./next-campaign-be
 import post_good_marketing_leaves_footprints_before_impressions from "./good-marketing-leaves-footprints-before-impressions";
 import post_people_remember_how_brand_made_them_feel from "./people-remember-how-brand-made-them-feel";
 
+import post_what_is_organic_go_to_market from "./what-is-organic-go-to-market";
+import post_how_much_does_ugc_video_series_cost from "./how-much-does-ugc-video-series-cost";
+import post_ugc_vs_brand_video_which_builds_trust from "./ugc-vs-brand-video-which-builds-trust";
+import post_how_many_videos_does_product_launch_need from "./how-many-videos-does-product-launch-need";
+import post_product_positioning_framework_five_steps from "./product-positioning-framework-five-steps";
+import post_launch_product_no_ad_budget_60_day_organic_plan from "./launch-product-no-ad-budget-60-day-organic-plan";
+import post_what_should_content_creation_agency_deliver_checklist from "./what-should-content-creation-agency-deliver-checklist";
+import post_how_long_does_organic_marketing_take_to_work from "./how-long-does-organic-marketing-take-to-work";
+import post_video_marketing_hospitality_brands_2027 from "./video-marketing-hospitality-brands-2027";
+import post_on_location_brand_content_europe_plan_shoot from "./on-location-brand-content-europe-plan-shoot";
+import post_how_much_does_ugc_video_cost from "./how-much-does-ugc-video-cost";
+import post_what_affects_ugc_video_series_price from "./what-affects-ugc-video-series-price";
+import post_are_usage_rights_included_in_ugc_pricing from "./are-usage-rights-included-in-ugc-pricing";
+import post_do_i_need_to_send_free_products_to_ugc_creators from "./do-i-need-to-send-free-products-to-ugc-creators";
+import post_how_many_ugc_videos_does_brand_need from "./how-many-ugc-videos-does-brand-need";
+import post_how_long_does_ugc_video_series_take_to_produce from "./how-long-does-ugc-video-series-take-to-produce";
+import post_is_ugc_cheaper_than_traditional_video_production from "./is-ugc-cheaper-than-traditional-video-production";
+
 import { qrStickerBlogPosts } from "./qr-stickers";
 
 export const allBlogPosts: BlogPost[] = [
+  post_what_is_organic_go_to_market,
+  post_how_much_does_ugc_video_series_cost,
+  post_how_much_does_ugc_video_cost,
+  post_what_affects_ugc_video_series_price,
+  post_are_usage_rights_included_in_ugc_pricing,
+  post_do_i_need_to_send_free_products_to_ugc_creators,
+  post_how_many_ugc_videos_does_brand_need,
+  post_how_long_does_ugc_video_series_take_to_produce,
+  post_is_ugc_cheaper_than_traditional_video_production,
+  post_ugc_vs_brand_video_which_builds_trust,
+  post_how_many_videos_does_product_launch_need,
+  post_product_positioning_framework_five_steps,
+  post_launch_product_no_ad_budget_60_day_organic_plan,
+  post_what_should_content_creation_agency_deliver_checklist,
+  post_how_long_does_organic_marketing_take_to_work,
+  post_video_marketing_hospitality_brands_2027,
+  post_on_location_brand_content_europe_plan_shoot,
   ...qrStickerBlogPosts,
   post_best_products_solve_problem_before_sell_solution,
   post_most_product_launches_dont_fail_because_of_marketing,

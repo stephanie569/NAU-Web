@@ -1,5 +1,4 @@
 import type { BlogPost } from "@/lib/blog-types";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 const post: BlogPost = {
   slug: "limiting-growth",
@@ -7,7 +6,7 @@ const post: BlogPost = {
   excerpt:
     "Growth stalls at one bottleneck. Diagnose it before you pour more fuel on the wrong fire.",
   date: "August 22, 2026",
-  category: QR_STICKER_CATEGORY,
+  category: "Content",
   image: "/images/qr-stickers/limiting-growth.jpg",
   metaDescription:
     "What limits product growth: good vs bad diagnosis, four bottleneck types, and a practical fix order.",

@@ -8,12 +8,10 @@ import { RichText } from "@/components/RichText";
 import { BlogContinueReading } from "@/components/BlogContinueReading";
 import {
   blogPosts,
-  getAdjacentPosts,
   getBlogPost,
   getRelatedPosts,
   type BlogBlock,
 } from "@/lib/blog";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -31,6 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} | nau Essays`,
     description: post.metaDescription,
+    alternates: {
+      canonical: `/essays/${post.slug}`,
+    },
     openGraph: {
       title: post.title,
       description: post.metaDescription,
@@ -38,6 +39,55 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
     },
   };
+}
+
+function plainText(text: string) {
+  return text
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1");
+}
+
+function buildJsonLd(post: NonNullable<ReturnType<typeof getBlogPost>>) {
+  const published = new Date(Date.parse(`${post.date} 12:00 UTC`));
+  const datePublished = Number.isNaN(published.getTime())
+    ? undefined
+    : published.toISOString().slice(0, 10);
+
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.metaDescription,
+    image: post.image,
+    datePublished,
+    articleSection: post.category,
+    mainEntityOfPage: `/essays/${post.slug}`,
+    author: {
+      "@type": "Person",
+      name: "Stefani Dimitrova",
+      jobTitle: "Founder at nau studio",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "nau studio",
+    },
+  };
+
+  const faqItems = post.content.flatMap((block) =>
+    block.type === "faq" ? block.items : [],
+  );
+  if (faqItems.length === 0) return [article];
+
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: plainText(item.answer) },
+    })),
+  };
+  return [article, faq];
 }
 
 function BlogContent({ blocks }: { blocks: BlogBlock[] }) {
@@ -118,7 +168,7 @@ function BlogContent({ blocks }: { blocks: BlogBlock[] }) {
                   alt={block.alt}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 768px"
+                  sizes="(max-width: 768px) 100vw, 1024px"
                 />
               </div>
             );
@@ -226,13 +276,16 @@ export default async function BlogPostPage({ params }: Props) {
 
   if (!post) notFound();
 
-  const { previous, next } = getAdjacentPosts(slug);
   const related = getRelatedPosts(slug, 3);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(post)) }}
+      />
       <article className="border-b border-border pt-32 pb-16 md:pt-40">
-        <div className="mx-auto max-w-3xl px-6 md:px-10">
+        <div className="mx-auto max-w-5xl px-6 md:px-10">
           <FadeIn>
             <p className="text-xs uppercase tracking-widest text-muted">
               {post.category} · {post.date}
@@ -240,7 +293,7 @@ export default async function BlogPostPage({ params }: Props) {
             <h1 className="mt-4 text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-tight tracking-tight">
               {post.title}
             </h1>
-            <p className="mt-6 text-lg text-muted leading-relaxed">
+            <p className="mt-6 max-w-3xl text-lg text-muted leading-relaxed">
               {post.excerpt}
             </p>
           </FadeIn>
@@ -259,23 +312,13 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
 
       <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-3xl px-6 md:px-10">
+        <div className="mx-auto max-w-5xl px-6 md:px-10">
           <FadeIn>
-            <BlogContent
-              blocks={
-                post.category === QR_STICKER_CATEGORY
-                  ? post.content.filter((block) => block.type !== "cta")
-                  : post.content
-              }
-            />
+            <BlogContent blocks={post.content} />
           </FadeIn>
 
           <FadeIn>
-            <BlogContinueReading
-              previous={previous}
-              next={next}
-              related={related}
-            />
+            <BlogContinueReading related={related} />
           </FadeIn>
 
           <FadeIn className="mt-12">

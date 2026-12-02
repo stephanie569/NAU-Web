@@ -62,6 +62,17 @@ export function getRelatedPosts(slug: string, limit = 3) {
   const index = ordered.findIndex((post) => post.slug === slug);
   const others = ordered.filter((post) => post.slug !== slug);
 
+  const curated = (current.relatedSlugs ?? [])
+    .map((relatedSlug) => getBlogPost(relatedSlug))
+    .filter((post): post is BlogPost => !!post && post.slug !== slug);
+
+  if (curated.length > 0) {
+    const curatedSlugs = new Set(curated.map((post) => post.slug));
+    const fill = others.filter((post) => !curatedSlugs.has(post.slug));
+    const max = Math.max(limit, curated.length);
+    return [...curated, ...fill].slice(0, max);
+  }
+
   const sameCategory = others.filter(
     (post) => post.category === current.category,
   );

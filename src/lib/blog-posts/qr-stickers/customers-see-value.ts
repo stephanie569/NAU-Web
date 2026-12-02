@@ -1,5 +1,4 @@
 import type { BlogPost } from "@/lib/blog-types";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 const post: BlogPost = {
   slug: "customers-see-value",
@@ -7,7 +6,7 @@ const post: BlogPost = {
   excerpt:
     "Value hidden in features is value that does not sell. How to make outcomes visible, with good and bad examples.",
   date: "August 22, 2026",
-  category: QR_STICKER_CATEGORY,
+  category: "Content",
   image: "/images/qr-stickers/customers-see-value.jpg",
   metaDescription:
     "Can customers see your value? Good vs bad value presentation, examples, and a practical visibility fix.",

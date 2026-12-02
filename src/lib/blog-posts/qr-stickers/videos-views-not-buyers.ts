@@ -1,5 +1,4 @@
 import type { BlogPost } from "@/lib/blog-types";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 const post: BlogPost = {
   slug: "videos-views-not-buyers",
@@ -7,7 +6,7 @@ const post: BlogPost = {
   excerpt:
     "Views measure attention. Revenue measures fit. How to stop confusing the two, with fixes that actually convert.",
   date: "August 22, 2026",
-  category: QR_STICKER_CATEGORY,
+  category: "Content",
   image: "/images/qr-stickers/videos-views-not-buyers.jpg",
   metaDescription:
     "Why videos get views but not buyers: good vs bad creative strategies, metrics, and solutions for product brands.",

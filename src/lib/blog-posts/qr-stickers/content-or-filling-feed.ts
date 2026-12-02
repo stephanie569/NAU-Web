@@ -1,5 +1,4 @@
 import type { BlogPost } from "@/lib/blog-types";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 const post: BlogPost = {
   slug: "content-or-filling-feed",
@@ -7,7 +6,7 @@ const post: BlogPost = {
   excerpt:
     "Cadence is not strategy. How to tell feed-filling from real content, and how to build a series that remembers itself.",
   date: "August 22, 2026",
-  category: QR_STICKER_CATEGORY,
+  category: "Content",
   image: "/images/qr-stickers/content-or-filling-feed.jpg",
   metaDescription:
     "Making content vs filling a feed: good vs bad planning, examples, and a series system that works.",

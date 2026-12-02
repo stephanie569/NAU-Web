@@ -1,5 +1,4 @@
 import type { BlogPost } from "@/lib/blog-types";
-import { QR_STICKER_CATEGORY } from "@/lib/qr-stickers";
 
 const post: BlogPost = {
   slug: "where-users-getting-stuck",
@@ -7,7 +6,7 @@ const post: BlogPost = {
   excerpt:
     "Most drop-off is not a bug. It is a story that stopped making sense. How to find the stuck step and fix it.",
   date: "August 22, 2026",
-  category: QR_STICKER_CATEGORY,
+  category: "Content",
   image: "/images/qr-stickers/where-users-getting-stuck.jpg",
   metaDescription:
     "Where users get stuck in product journeys: good vs bad diagnosis, funnel examples, and practical fixes.",
