@@ -1,13 +1,14 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useSpring } from "framer-motion";
 import { NauButton } from "@/components/NauButton";
 import { NauLogoMark } from "@/components/NauLogoMark";
-import { YouTubeBackgroundVideo } from "@/components/YouTubeBackgroundVideo";
-import { heroBackgroundVideoId } from "@/lib/hero";
+import { CURSOR_TAG_CAUGHT_EVENT, CursorTag } from "@/components/CursorTag";
+import { SpaceBackground } from "@/components/SpaceBackground";
 
-function PlusIcon() {
+export function PlusIcon() {
   return (
     <span className="relative block h-3 w-3" aria-hidden>
       <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-white/70" />
@@ -16,11 +17,11 @@ function PlusIcon() {
   );
 }
 
-function NoiseOverlay() {
+export function NoiseOverlay() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-0 z-[1] opacity-[0.22] mix-blend-soft-light"
+      className="pointer-events-none absolute inset-0 z-[1] opacity-[0.08] mix-blend-soft-light"
       style={{
         backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
       }}
@@ -28,7 +29,7 @@ function NoiseOverlay() {
   );
 }
 
-function ReadabilityGradient() {
+export function ReadabilityGradient() {
   return (
     <div
       aria-hidden
@@ -37,14 +38,14 @@ function ReadabilityGradient() {
         background: `
           linear-gradient(
             115deg,
-            rgba(10, 10, 10, 0.55) 0%,
-            rgba(10, 10, 10, 0.2) 45%,
-            rgba(10, 10, 10, 0.35) 100%
+            rgba(0, 0, 0, 0.28) 0%,
+            rgba(0, 0, 0, 0.05) 50%,
+            rgba(0, 0, 0, 0.18) 100%
           ),
           linear-gradient(
             to top,
-            rgba(10, 10, 10, 0.5) 0%,
-            rgba(10, 10, 10, 0) 38%
+            rgba(0, 0, 0, 0.4) 0%,
+            rgba(0, 0, 0, 0) 40%
           )
         `,
       }}
@@ -80,20 +81,94 @@ function HeroProfileCard() {
   );
 }
 
+const DODGE_MS = 2000;
+const DODGE_RANGE = 140;
+const DODGE_MAX = 90;
+const DODGE_EDGE = 12;
+
+function DodgingProfileCard() {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useSpring(0, { stiffness: 260, damping: 22 });
+  const y = useSpring(0, { stiffness: 260, damping: 22 });
+
+  useEffect(() => {
+    const card = ref.current;
+    const host = card?.closest<HTMLElement>("[data-hero-card]");
+    if (!card || !host) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let chasedMs = 0;
+    let lastNearAt = 0;
+    let done = false;
+
+    const onMove = (event: PointerEvent) => {
+      if (done) return;
+      const ox = x.get();
+      const oy = y.get();
+      const r = card.getBoundingClientRect();
+      const left = r.left - ox;
+      const top = r.top - oy;
+      const right = left + r.width;
+      const bottom = top + r.height;
+
+      const nearestX = Math.max(left, Math.min(event.clientX, right));
+      const nearestY = Math.max(top, Math.min(event.clientY, bottom));
+      const gap = Math.hypot(event.clientX - nearestX, event.clientY - nearestY);
+
+      const now = performance.now();
+      if (gap > DODGE_RANGE) {
+        lastNearAt = 0;
+        x.set(0);
+        y.set(0);
+        return;
+      }
+
+      if (lastNearAt) chasedMs += Math.min(now - lastNearAt, 120);
+      lastNearAt = now;
+      if (chasedMs > DODGE_MS) {
+        done = true;
+        x.set(0);
+        y.set(0);
+        window.dispatchEvent(new Event(CURSOR_TAG_CAUGHT_EVENT));
+        return;
+      }
+
+      const cx = left + r.width / 2;
+      const cy = top + r.height / 2;
+      const dx = cx - event.clientX;
+      const dy = cy - event.clientY;
+      const len = Math.hypot(dx, dy) || 1;
+      const push = DODGE_MAX * (1 - gap / DODGE_RANGE);
+
+      const h = host.getBoundingClientRect();
+      const nx = Math.max(h.left + DODGE_EDGE - left, Math.min(h.right - DODGE_EDGE - right, (dx / len) * push));
+      const ny = Math.max(h.top + DODGE_EDGE - top, Math.min(h.bottom - DODGE_EDGE - bottom, (dy / len) * push));
+      x.set(nx);
+      y.set(ny);
+    };
+
+    window.addEventListener("pointermove", onMove);
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [x, y]);
+
+  return (
+    <motion.div ref={ref} style={{ x, y }}>
+      <HeroProfileCard />
+    </motion.div>
+  );
+}
+
 export function HeroCard() {
   return (
     <div className="h-full pb-1">
-      <div className="relative h-full overflow-hidden rounded-[25px] bg-[#0a0a0a]">
-        <div className="absolute inset-0 overflow-hidden bg-[#0a0a0a]">
-          <div className="absolute inset-0 grayscale opacity-70 [transform:translateZ(0)]">
-            <YouTubeBackgroundVideo
-              key={heroBackgroundVideoId}
-              videoId={heroBackgroundVideoId}
-            />
-          </div>
+      <div data-hero-card className="relative h-full overflow-hidden rounded-[25px] bg-[#0a0a0a]">
+        <div className="absolute inset-0 overflow-hidden bg-black">
+          <SpaceBackground />
           <NoiseOverlay />
           <ReadabilityGradient />
         </div>
+        <CursorTag />
 
         <div className="relative z-10 flex h-full flex-col justify-between px-5 py-6 sm:px-6 sm:py-10 md:px-9 md:py-14 lg:py-[72px]">
           {/* Top: brand */}
@@ -152,7 +227,7 @@ export function HeroCard() {
               }}
               className="justify-self-start lg:justify-self-end"
             >
-              <HeroProfileCard />
+              <DodgingProfileCard />
             </motion.div>
           </div>
         </div>

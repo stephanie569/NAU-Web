@@ -11,6 +11,8 @@ export function SiteCloseout() {
     pathname === "/" ||
     pathname === "/contact" ||
     pathname === "/studio" ||
+    pathname === "/films" ||
+    pathname === "/management" ||
     pathname.startsWith("/legal");
 
   return (
