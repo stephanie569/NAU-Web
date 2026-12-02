@@ -7,7 +7,7 @@ const post: BlogPost = {
     "When marketing sits on top of the product, it underperforms. The brands that win design belief as part of the product experience: message, UX, and proof as one system.",
   date: "July 6, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-34-marketing-product.png",
+  image: "/images/blog/blog-34-marketing-product.jpg",
   metaDescription:
     "Why the best marketing feels like product design, and how to align messaging, UX, and strategy so acquisition compounds instead of competing with the product.",
   content: [
@@ -59,7 +59,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-34-marketing-product.png",
+      src: "/images/blog/blog-34-marketing-product.jpg",
       alt: "Marketing that feels like product design, not a bolt-on ad",
     },
     {

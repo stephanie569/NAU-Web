@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Usually yes for physical products — and the samples belong in your budget, not buried inside the creative fee.",
   date: "November 19, 2026",
   category: "Content",
-  image: "/images/blog/blog-84-ugc-product-samples.png",
+  image: "/images/blog/blog-84-ugc-product-samples.jpg",
   metaDescription:
     "Do I need to send free products to UGC creators? Physical vs digital, how many units, shipping and customs, and budgeting samples separately.",
   relatedSlugs: [

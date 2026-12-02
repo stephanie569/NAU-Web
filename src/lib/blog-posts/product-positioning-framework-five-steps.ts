@@ -7,7 +7,7 @@ const post: BlogPost = {
     "If you can't say who it's for and what it beats, your website can't either.",
   date: "November 28, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-75-positioning-framework.png",
+  image: "/images/blog/blog-75-positioning-framework.jpg",
   metaDescription:
     "A practical product positioning framework in 5 steps: best-fit customer, alternatives, unique value, proof and messaging — with a before/after example.",
   relatedSlugs: [

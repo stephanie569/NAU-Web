@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Apple sets the bar and still leaves room: first-run clarity, setup anxiety, progressive disclosure, and time to delight startups can copy at smaller scale.",
   date: "July 1, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-24-apple-onboarding.png",
+  image: "/images/blog/blog-24-apple-onboarding.jpg",
   metaDescription:
     "How I'd improve Apple-style onboarding: reduce setup anxiety, accelerate time to delight, and apply progressive disclosure startups can reuse.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-24-apple-onboarding.png",
+      src: "/images/blog/blog-24-apple-onboarding.jpg",
       alt: "Illustration of improving onboarding experience",
     },
     {

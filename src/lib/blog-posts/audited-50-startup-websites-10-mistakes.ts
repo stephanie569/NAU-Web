@@ -8,7 +8,7 @@ const post: BlogPost = {
     "Fifty brand sites across outdoor, travel and consumer goods. Same conversion habits: vague headlines, weak proof, cluttered heroes.",
   date: "July 18, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-32-50-websites.png",
+  image: "/images/blog/blog-32-50-websites.jpg",
   metaDescription:
     "Ten recurring mistakes on product brand websites, and how to fix hero clarity, proof and conversion paths before you spend on traffic.",
   content: [
@@ -65,7 +65,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-32-50-websites.png",
+      src: "/images/blog/blog-32-50-websites.jpg",
       alt: "Common startup website mistakes from fifty brand audits",
     },
     {

@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A practical method from strategy to launch: clarify the offer, design the decision path, ship focused first value, then learn with discipline.",
   date: "July 11, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-15-strategy-launch.png",
+  image: "/images/blog/blog-15-strategy-launch.jpg",
   metaDescription:
     "How to take a product from strategy to launch: ICP, narrative, experience, proof, and learning loops, with bad vs good launch habits.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-15-strategy-launch.png",
+      src: "/images/blog/blog-15-strategy-launch.jpg",
       alt: "Illustration of a strategy-to-launch playbook",
     },
     {

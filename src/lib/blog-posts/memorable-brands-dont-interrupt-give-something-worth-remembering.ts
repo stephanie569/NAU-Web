@@ -8,7 +8,7 @@ const post: BlogPost = {
     "Interruption fades. Design moments people keep without being asked. Bad vs good brand memory, and how to build it.",
   date: "July 29, 2026",
   category: "Content",
-  image: "/images/blog/blog-45-memorable-brands.png",
+  image: "/images/blog/blog-45-memorable-brands.jpg",
   metaDescription:
     "The most memorable brands do not interrupt, they give something worth remembering. Why interruption fades and how to design value-first brand moments that last.",
   content: [
@@ -65,7 +65,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-45-memorable-brands.png",
+      src: "/images/blog/blog-45-memorable-brands.jpg",
       alt: "Brand moment worth remembering",
     },
     {

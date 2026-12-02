@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Redesign journeys around belief stages, not more touchpoints. Bad vs good maps, and a fix you can run this week.",
   date: "June 26, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-28-customer-journey.png",
+  image: "/images/blog/blog-28-customer-journey.jpg",
   metaDescription:
     "How to redesign a brand customer journey around belief stages: awareness, understanding, trust, activation, expansion. Bad vs good maps and a practical fix sequence.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-28-customer-journey.png",
+      src: "/images/blog/blog-28-customer-journey.jpg",
       alt: "Customer journey belief stages diagram",
     },
     {

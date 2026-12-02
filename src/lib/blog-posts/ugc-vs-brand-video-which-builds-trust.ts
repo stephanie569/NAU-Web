@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Polish earns credibility. People earn belief. The trick is knowing which one your buyer is missing.",
   date: "November 30, 2026",
   category: "Content",
-  image: "/images/blog/blog-73-ugc-vs-brand.png",
+  image: "/images/blog/blog-73-ugc-vs-brand.jpg",
   metaDescription:
     "UGC vs. brand video: which builds more trust? When each wins, how to combine them, common mistakes, and a simple way to decide for your launch.",
   relatedSlugs: [

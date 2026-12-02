@@ -7,7 +7,7 @@ const post: BlogPost = {
     "One launch video is a hope. Ten, planned properly, is a system.",
   date: "November 29, 2026",
   category: "Content",
-  image: "/images/blog/blog-74-how-many-videos.png",
+  image: "/images/blog/blog-74-how-many-videos.jpg",
   metaDescription:
     "How many videos does a product launch need? Why a series of 10 across 60 days works, what each video does, and what to do with a smaller budget.",
   relatedSlugs: [

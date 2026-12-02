@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Organic go-to-market isn't a cheaper version of paid. It's a different way of being found, and believed.",
   date: "December 2, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-71-organic-gtm.png",
+  image: "/images/blog/blog-71-organic-gtm.jpg",
   metaDescription:
     "What is organic go-to-market? Positioning, content, channels and measurement — plus when organic GTM beats paid for early-stage product brands.",
   relatedSlugs: [

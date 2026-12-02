@@ -7,7 +7,7 @@ const post: BlogPost = {
     "If you have to beg for shares, the moment was never worth sharing.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/blog/blog-66-dont-ask-share.png",
+  image: "/images/blog/blog-66-dont-ask-share.jpg",
   metaDescription:
     "The best marketing does not ask people to share it. Design moments worth retelling, with practical good and bad examples for product brands.",
   content: [
@@ -59,7 +59,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-66-dont-ask-share.png",
+      src: "/images/blog/blog-66-dont-ask-share.jpg",
       alt: "Design moments worth sharing instead of asking for shares",
     },
     {

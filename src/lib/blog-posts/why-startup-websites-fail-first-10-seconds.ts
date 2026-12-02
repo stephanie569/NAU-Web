@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Why outdoor, travel and tech brand websites lose shoppers before the scroll, and how to fix it.",
   date: "July 26, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-03-ten-seconds.png",
+  image: "/images/blog/blog-03-ten-seconds.jpg",
   metaDescription:
     "Why product brand websites lose visitors in the first 10 seconds, and how to fix hero clarity, proof and CTAs.",
   content: [
@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-03-ten-seconds.png",
+      src: "/images/blog/blog-03-ten-seconds.jpg",
       alt: "Homepage clarity in the first ten seconds",
     },
     {

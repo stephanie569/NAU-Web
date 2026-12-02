@@ -69,7 +69,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-28-customer-journey.png",
+      src: "/images/blog/blog-28-customer-journey.jpg",
       alt: "Customer journey stages where users drop off",
     },
     {

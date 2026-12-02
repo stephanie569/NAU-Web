@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Sell the progress, not the packing list. Buyers hire you for who they become after the purchase.",
   date: "August 27, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-61-better-tomorrow.png",
+  image: "/images/blog/blog-61-better-tomorrow.jpg",
   metaDescription:
     "People don't buy products, they buy a better version of tomorrow. How to sell progress, not features, with bad vs good frames and a practical rewrite.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-61-better-tomorrow.png",
+      src: "/images/blog/blog-61-better-tomorrow.jpg",
       alt: "Progress-led messaging versus feature packing lists",
     },
     {

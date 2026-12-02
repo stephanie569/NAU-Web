@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Tools can draft paragraphs. They cannot decide what you uniquely see, and that is still the scarce advantage.",
   date: "August 17, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-51-ai-perspective.png",
+  image: "/images/blog/blog-51-ai-perspective.jpg",
   metaDescription:
     "AI can draft content at speed, but perspective remains the scarce advantage. How to use generation tools without losing the point of view that makes work worth reading.",
   content: [
@@ -59,7 +59,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-51-ai-perspective.png",
+      src: "/images/blog/blog-51-ai-perspective.jpg",
       alt: "AI can draft content; perspective remains the scarce advantage",
     },
     {

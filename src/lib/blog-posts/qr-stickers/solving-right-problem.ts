@@ -59,7 +59,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-04-framework.png",
+      src: "/images/blog/blog-04-framework.jpg",
       alt: "Product strategy framework diagram",
     },
     {

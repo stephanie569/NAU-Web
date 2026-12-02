@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Scaling noise before the product has a clear reason to matter. Bad vs good spend, and how to stop amplifying fog.",
   date: "July 24, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-05-mistake.png",
+  image: "/images/blog/blog-05-mistake.jpg",
   metaDescription:
     "The costly habit product brands repeat: amplifying an unclear offer. Fix positioning before you scale spend, with bad vs good patterns and a practical fix sequence.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-05-mistake.png",
+      src: "/images/blog/blog-05-mistake.jpg",
       alt: "Amplifying an unclear offer versus fixing positioning first",
     },
     {

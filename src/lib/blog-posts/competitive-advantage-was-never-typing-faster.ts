@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Why thinking is becoming more valuable as writing becomes easier.",
   date: "August 16, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-52-thinking-advantage.png",
+  image: "/images/blog/blog-52-thinking-advantage.jpg",
   metaDescription:
     "As AI makes writing cheaper, competitive advantage shifts further towards thinking, judgement, and strategy, not typing speed or output volume.",
   content: [
@@ -59,7 +59,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-52-thinking-advantage.png",
+      src: "/images/blog/blog-52-thinking-advantage.jpg",
       alt: "Competitive advantage shifts from typing speed to taste",
     },
     {

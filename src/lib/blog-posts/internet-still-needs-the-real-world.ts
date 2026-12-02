@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Digital belief is cheaper when something physical made it true first. Bad vs good online/offline loops.",
   date: "August 21, 2026",
   category: "Content",
-  image: "/images/blog/blog-67-real-world-needs.png",
+  image: "/images/blog/blog-67-real-world-needs.jpg",
   metaDescription:
     "The internet still needs the real world. Why digital belief is cheaper when physical proof comes first, and how brands use place and presence as trust infrastructure.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-67-real-world-needs.png",
+      src: "/images/blog/blog-67-real-world-needs.jpg",
       alt: "Real-world proof feeding digital belief",
     },
     {

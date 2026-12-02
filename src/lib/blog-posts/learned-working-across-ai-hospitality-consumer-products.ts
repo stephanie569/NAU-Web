@@ -8,7 +8,7 @@ const post: BlogPost = {
     "Cross-category lessons that transfer when you build physical products, and what does not. Bad vs good habits.",
   date: "July 10, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-16-ai-hospitality.png",
+  image: "/images/blog/blog-16-ai-hospitality.jpg",
   metaDescription:
     "What working across outdoor, travel and consumer product categories taught me about positioning, launches and storytelling that transfers, with practical next steps.",
   content: [
@@ -65,7 +65,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-16-ai-hospitality.png",
+      src: "/images/blog/blog-16-ai-hospitality.jpg",
       alt: "Cross-category product brand lessons",
     },
     {

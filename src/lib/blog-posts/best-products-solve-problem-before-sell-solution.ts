@@ -6,7 +6,7 @@ const post: BlogPost = {
   excerpt: "Features are answers. Problems are the reason anyone listens.",
   date: "September 1, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-56-solve-problem.png",
+  image: "/images/blog/blog-56-solve-problem.jpg",
   metaDescription:
     "The best products earn attention by naming the problem clearly before selling features. A product strategy guide to problem-first positioning, proof, and roadmaps.",
   content: [
@@ -58,7 +58,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-56-solve-problem.png",
+      src: "/images/blog/blog-56-solve-problem.jpg",
       alt: "Sell the problem first, then the solution",
     },
     {

@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A beautiful location won't sell anything on its own. A clear story filmed there will.",
   date: "November 23, 2026",
   category: "Content",
-  image: "/images/blog/blog-80-on-location-europe.png",
+  image: "/images/blog/blog-80-on-location-europe.jpg",
   metaDescription:
     "How to plan on-location brand content in Europe: positioning, angles, scouting, permits, consent, shot lists and deliverables for a shoot that sells.",
   relatedSlugs: [

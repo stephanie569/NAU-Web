@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A practical build filter: urgency, willingness to pay, differentiation, time to first outcome, and kill criteria so curiosity does not become a roadmap.",
   date: "July 13, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-14-worth-building.png",
+  image: "/images/blog/blog-14-worth-building.jpg",
   metaDescription:
     "How to decide if a product is worth building using urgency, willingness to pay, differentiation, time to value, and early kill criteria.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-14-worth-building.png",
+      src: "/images/blog/blog-14-worth-building.jpg",
       alt: "Illustration of deciding whether a product is worth building",
     },
     {

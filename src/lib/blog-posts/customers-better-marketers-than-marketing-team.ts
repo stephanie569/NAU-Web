@@ -6,7 +6,7 @@ const post: BlogPost = {
   excerpt: "If you build something worth talking about.",
   date: "August 9, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-49-customer-marketers.png",
+  image: "/images/blog/blog-49-customer-marketers.jpg",
   metaDescription:
     "Your customers are better marketers than your team, if you build something worth talking about. Word-of-mouth design, referral loops, and customer stories.",
   content: [
@@ -58,7 +58,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-49-customer-marketers.png",
+      src: "/images/blog/blog-49-customer-marketers.jpg",
       alt: "Customers as better marketers when the product is talkable",
     },
     {

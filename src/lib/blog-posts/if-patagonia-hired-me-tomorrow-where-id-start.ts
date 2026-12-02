@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A speculative memo: protect meaning, clarify the digital path from inspiration to action. Bad vs good mission-led journeys.",
   date: "July 2, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-23-patagonia.png",
+  image: "/images/blog/blog-23-patagonia.jpg",
   metaDescription:
     "If Patagonia hired a product strategist: where to start on digital clarity, customer journeys, and brand-aligned conversion. Lessons for mission-led startups.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-23-patagonia.png",
+      src: "/images/blog/blog-23-patagonia.jpg",
       alt: "Mission-led brand journey from inspiration to action",
     },
     {

@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Guests don't book the room. They book the evening they can picture. Film that.",
   date: "November 24, 2026",
   category: "Content",
-  image: "/images/blog/blog-79-hospitality-video.png",
+  image: "/images/blog/blog-79-hospitality-video.jpg",
   metaDescription:
     "Video marketing for hospitality brands in 2027: formats that drive bookings for hotels and restaurants, where to post them, and a 10-video series plan.",
   relatedSlugs: [

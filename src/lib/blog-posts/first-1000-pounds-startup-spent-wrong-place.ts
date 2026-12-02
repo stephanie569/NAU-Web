@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Where early product brands waste budget, and what to fund before ads, logos, or tool stacks.",
   date: "June 28, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-35-first-1000.png",
+  image: "/images/blog/blog-35-first-1000.jpg",
   metaDescription:
     "Where to spend a startup’s first £1,000: clarity and proof before ads, logos, and unused tools, with a bad vs good allocation.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-35-first-1000.png",
+      src: "/images/blog/blog-35-first-1000.jpg",
       alt: "Illustration about spending the first thousand pounds wisely",
     },
     {

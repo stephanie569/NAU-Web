@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A four-week reset for brands launching gear, travel goods or consumer tech with a muddy story.",
   date: "July 12, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-33-30-days.png",
+  image: "/images/blog/blog-33-30-days.jpg",
   metaDescription:
     "A 30-day plan to clarify positioning, go-to-market and product storytelling for premium consumer product brands.",
   content: [
@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-33-30-days.png",
+      src: "/images/blog/blog-33-30-days.jpg",
       alt: "Thirty day product brand reset plan",
     },
     {

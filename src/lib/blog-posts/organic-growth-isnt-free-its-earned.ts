@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Organic growth is not a free lunch. It is paid in consistency, reputation, and product decisions worth talking about.",
   date: "August 12, 2026",
   category: "Content",
-  image: "/images/blog/blog-46-organic-earned.png",
+  image: "/images/blog/blog-46-organic-earned.jpg",
   metaDescription:
     "Organic growth isn't free. It is earned through systems, reputation, and patience. Why paid shortcuts fail when attention must be built, not rented.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-46-organic-earned.png",
+      src: "/images/blog/blog-46-organic-earned.jpg",
       alt: "Earned growth loop versus rented attention",
     },
     {

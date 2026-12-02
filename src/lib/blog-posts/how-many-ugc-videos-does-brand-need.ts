@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Most brands don't need a library. They need enough angles to learn something in 60 days.",
   date: "November 18, 2026",
   category: "Content",
-  image: "/images/blog/blog-85-how-many-ugc.png",
+  image: "/images/blog/blog-85-how-many-ugc.jpg",
   metaDescription:
     "How many UGC videos does a brand need? Why about 10 is a practical start for most product brands, how 3 vs 5 vs 10 vs 20 compare, and when to film more.",
   relatedSlugs: [

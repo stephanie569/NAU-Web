@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Usually yes on production cost. Not always on total cost — and never when the message is wrong.",
   date: "November 16, 2026",
   category: "Content",
-  image: "/images/blog/blog-87-ugc-vs-traditional.png",
+  image: "/images/blog/blog-87-ugc-vs-traditional.jpg",
   metaDescription:
     "Is UGC cheaper than traditional video production? Yes on typical production cost — with trade-offs on crew, trust and when on-location still wins.",
   relatedSlugs: [

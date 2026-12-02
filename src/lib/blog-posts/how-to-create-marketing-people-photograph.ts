@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Design moments people choose to photograph. Bad vs good campaign cues, and a practical way to earn voluntary social proof.",
   date: "August 2, 2026",
   category: "Content",
-  image: "/images/blog/blog-41-photograph.png",
+  image: "/images/blog/blog-41-photograph.jpg",
   metaDescription:
     "How to design marketing people want to photograph: photogenic moments, voluntary social proof, and a practical sequence that spreads without begging anyone to go viral.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-41-photograph.png",
+      src: "/images/blog/blog-41-photograph.jpg",
       alt: "Photographable street marketing moment",
     },
     {

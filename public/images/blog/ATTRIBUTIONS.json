@@ -1,632 +1,674 @@
 [
   {
-    "file": "blog-01-clarity.png",
+    "file": "blog-01-clarity.jpg",
     "source": "pexels",
-    "id": "10772349",
-    "url": "https://www.pexels.com/photo/10772349/",
-    "cdn": "https://images.pexels.com/photos/10772349/pexels-photo-10772349.jpeg"
+    "id": "6700826",
+    "url": "https://www.pexels.com/photo/6700826/",
+    "cdn": "https://images.pexels.com/photos/6700826/pexels-photo-6700826.jpeg"
   },
   {
-    "file": "blog-02-budget.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u007.jpg"
-  },
-  {
-    "file": "blog-03-ten-seconds.png",
+    "file": "blog-02-budget.jpg",
     "source": "pexels",
-    "id": "12165143",
-    "url": "https://www.pexels.com/photo/12165143/",
-    "cdn": "https://images.pexels.com/photos/12165143/pexels-photo-12165143.jpeg"
+    "id": "9830455",
+    "url": "https://www.pexels.com/photo/9830455/",
+    "cdn": "https://images.pexels.com/photos/9830455/pexels-photo-9830455.jpeg"
   },
   {
-    "file": "blog-04-framework.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1789758612468-85e85fc55e26",
-    "local_src": "u100.jpg"
-  },
-  {
-    "file": "blog-05-mistake.png",
+    "file": "blog-03-ten-seconds.jpg",
     "source": "pexels",
-    "id": "1271619",
-    "url": "https://www.pexels.com/photo/1271619/",
-    "cdn": "https://images.pexels.com/photos/1271619/pexels-photo-1271619.jpeg"
+    "id": "19880821",
+    "url": "https://www.pexels.com/photo/19880821/",
+    "cdn": "https://images.pexels.com/photos/19880821/pexels-photo-19880821.jpeg"
   },
   {
-    "file": "blog-06-reposition.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1526342122811-2a9c8512023d",
-    "local_src": "u102.jpg"
-  },
-  {
-    "file": "blog-07-pmf-wrong.png",
+    "file": "blog-04-framework.jpg",
     "source": "pexels",
-    "id": "12985963",
-    "url": "https://www.pexels.com/photo/12985963/",
-    "cdn": "https://images.pexels.com/photos/12985963/pexels-photo-12985963.jpeg"
+    "id": "6700631",
+    "url": "https://www.pexels.com/photo/6700631/",
+    "cdn": "https://images.pexels.com/photos/6700631/pexels-photo-6700631.jpeg"
   },
   {
-    "file": "blog-08-features.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u017.jpg"
-  },
-  {
-    "file": "blog-09-beautiful.png",
+    "file": "blog-05-mistake.jpg",
     "source": "pexels",
-    "id": "13894718",
-    "url": "https://www.pexels.com/photo/13894718/",
-    "cdn": "https://images.pexels.com/photos/13894718/pexels-photo-13894718.jpeg"
+    "id": "13869250",
+    "url": "https://www.pexels.com/photo/13869250/",
+    "cdn": "https://images.pexels.com/photos/13869250/pexels-photo-13869250.jpeg"
   },
   {
-    "file": "blog-10-joined.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u023.jpg"
-  },
-  {
-    "file": "blog-11-ten-years.png",
+    "file": "blog-06-reposition.jpg",
     "source": "pexels",
-    "id": "14025667",
-    "url": "https://www.pexels.com/photo/14025667/",
-    "cdn": "https://images.pexels.com/photos/14025667/pexels-photo-14025667.jpeg"
+    "id": "41118986",
+    "url": "https://www.pexels.com/photo/41118986/",
+    "cdn": "https://images.pexels.com/photos/41118986/pexels-photo-41118986.jpeg"
   },
   {
-    "file": "blog-12-dig-deeper.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u012.jpg"
-  },
-  {
-    "file": "blog-13-no-figma.png",
+    "file": "blog-07-pmf-wrong.jpg",
     "source": "pexels",
-    "id": "14099470",
-    "url": "https://www.pexels.com/photo/14099470/",
-    "cdn": "https://images.pexels.com/photos/14099470/pexels-photo-14099470.jpeg"
+    "id": "32713633",
+    "url": "https://www.pexels.com/photo/32713633/",
+    "cdn": "https://images.pexels.com/photos/32713633/pexels-photo-32713633.jpeg"
   },
   {
-    "file": "blog-14-worth-building.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u021.jpg"
-  },
-  {
-    "file": "blog-15-strategy-launch.png",
+    "file": "blog-08-features.jpg",
     "source": "pexels",
-    "id": "14220693",
-    "url": "https://www.pexels.com/photo/14220693/",
-    "cdn": "https://images.pexels.com/photos/14220693/pexels-photo-14220693.jpeg"
+    "id": "30884511",
+    "url": "https://www.pexels.com/photo/30884511/",
+    "cdn": "https://images.pexels.com/photos/30884511/pexels-photo-30884511.jpeg"
   },
   {
-    "file": "blog-16-ai-hospitality.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u010.jpg"
-  },
-  {
-    "file": "blog-17-client-questions.png",
+    "file": "blog-09-beautiful.jpg",
     "source": "pexels",
-    "id": "14897550",
-    "url": "https://www.pexels.com/photo/14897550/",
-    "cdn": "https://images.pexels.com/photos/14897550/pexels-photo-14897550.jpeg"
+    "id": "17270017",
+    "url": "https://www.pexels.com/photo/17270017/",
+    "cdn": "https://images.pexels.com/photos/17270017/pexels-photo-17270017.jpeg"
   },
   {
-    "file": "blog-18-systems.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u011.jpg"
-  },
-  {
-    "file": "blog-19-not-marketing.png",
+    "file": "blog-10-joined.jpg",
     "source": "pexels",
-    "id": "1525041",
-    "url": "https://www.pexels.com/photo/1525041/",
-    "cdn": "https://images.pexels.com/photos/1525041/pexels-photo-1525041.jpeg"
+    "id": "37080042",
+    "url": "https://www.pexels.com/photo/37080042/",
+    "cdn": "https://images.pexels.com/photos/37080042/pexels-photo-37080042.jpeg"
   },
   {
-    "file": "blog-20-product-business.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u029.jpg"
-  },
-  {
-    "file": "blog-21-airbnb.png",
+    "file": "blog-11-ten-years.jpg",
     "source": "pexels",
-    "id": "15605681",
-    "url": "https://www.pexels.com/photo/15605681/",
-    "cdn": "https://images.pexels.com/photos/15605681/pexels-photo-15605681.jpeg"
+    "id": "32005993",
+    "url": "https://www.pexels.com/photo/32005993/",
+    "cdn": "https://images.pexels.com/photos/32005993/pexels-photo-32005993.jpeg"
   },
   {
-    "file": "blog-22-double-conversion.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1530870110042-98b2cb110834",
-    "local_src": "u107.jpg"
-  },
-  {
-    "file": "blog-23-patagonia.png",
+    "file": "blog-12-dig-deeper.jpg",
     "source": "pexels",
-    "id": "1578750",
-    "url": "https://www.pexels.com/photo/1578750/",
-    "cdn": "https://images.pexels.com/photos/1578750/pexels-photo-1578750.jpeg"
+    "id": "8874355",
+    "url": "https://www.pexels.com/photo/8874355/",
+    "cdn": "https://images.pexels.com/photos/8874355/pexels-photo-8874355.jpeg"
   },
   {
-    "file": "blog-24-apple-onboarding.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u026.jpg"
-  },
-  {
-    "file": "blog-25-five-minutes.png",
+    "file": "blog-13-no-figma.jpg",
     "source": "pexels",
-    "id": "15875334",
-    "url": "https://www.pexels.com/photo/15875334/",
-    "cdn": "https://images.pexels.com/photos/15875334/pexels-photo-15875334.jpeg"
+    "id": "34277478",
+    "url": "https://www.pexels.com/photo/34277478/",
+    "cdn": "https://images.pexels.com/photos/34277478/pexels-photo-34277478.jpeg"
   },
   {
-    "file": "blog-26-growing-faster.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u025.jpg"
-  },
-  {
-    "file": "blog-27-landing-review.png",
+    "file": "blog-14-worth-building.jpg",
     "source": "pexels",
-    "id": "16836352",
-    "url": "https://www.pexels.com/photo/16836352/",
-    "cdn": "https://images.pexels.com/photos/16836352/pexels-photo-16836352.jpeg"
+    "id": "31589110",
+    "url": "https://www.pexels.com/photo/31589110/",
+    "cdn": "https://images.pexels.com/photos/31589110/pexels-photo-31589110.jpeg"
   },
   {
-    "file": "blog-28-customer-journey.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u022.jpg"
-  },
-  {
-    "file": "blog-29-cost-millions.png",
+    "file": "blog-15-strategy-launch.jpg",
     "source": "pexels",
-    "id": "1687845",
-    "url": "https://www.pexels.com/photo/1687845/",
-    "cdn": "https://images.pexels.com/photos/1687845/pexels-photo-1687845.jpeg"
+    "id": "5383772",
+    "url": "https://www.pexels.com/photo/5383772/",
+    "cdn": "https://images.pexels.com/photos/5383772/pexels-photo-5383772.jpeg"
   },
   {
-    "file": "blog-30-start-here.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1535182463927-440364075d9c",
-    "local_src": "u104.jpg"
-  },
-  {
-    "file": "blog-31-great-products-fail.png",
+    "file": "blog-16-ai-hospitality.jpg",
     "source": "pexels",
-    "id": "1761279",
-    "url": "https://www.pexels.com/photo/1761279/",
-    "cdn": "https://images.pexels.com/photos/1761279/pexels-photo-1761279.jpeg"
+    "id": "5384636",
+    "url": "https://www.pexels.com/photo/5384636/",
+    "cdn": "https://images.pexels.com/photos/5384636/pexels-photo-5384636.jpeg"
   },
   {
-    "file": "blog-32-50-websites.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u014.jpg"
-  },
-  {
-    "file": "blog-33-30-days.png",
+    "file": "blog-17-client-questions.jpg",
     "source": "pexels",
-    "id": "18097113",
-    "url": "https://www.pexels.com/photo/18097113/",
-    "cdn": "https://images.pexels.com/photos/18097113/pexels-photo-18097113.jpeg"
+    "id": "6701732",
+    "url": "https://www.pexels.com/photo/6701732/",
+    "cdn": "https://images.pexels.com/photos/6701732/pexels-photo-6701732.jpeg"
   },
   {
-    "file": "blog-34-marketing-product.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u020.jpg"
-  },
-  {
-    "file": "blog-35-first-1000.png",
+    "file": "blog-18-systems.jpg",
     "source": "pexels",
-    "id": "18542283",
-    "url": "https://www.pexels.com/photo/18542283/",
-    "cdn": "https://images.pexels.com/photos/18542283/pexels-photo-18542283.jpeg"
+    "id": "5383733",
+    "url": "https://www.pexels.com/photo/5383733/",
+    "cdn": "https://images.pexels.com/photos/5383733/pexels-photo-5383733.jpeg"
   },
   {
-    "file": "blog-36-offline-marketing.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1609870025624-98b62826e80a",
-    "local_src": "u113.jpg"
-  },
-  {
-    "file": "blog-37-share-stories.png",
+    "file": "blog-19-not-marketing.jpg",
     "source": "pexels",
-    "id": "19059880",
-    "url": "https://www.pexels.com/photo/19059880/",
-    "cdn": "https://images.pexels.com/photos/19059880/pexels-photo-19059880.jpeg"
+    "id": "5384407",
+    "url": "https://www.pexels.com/photo/5384407/",
+    "cdn": "https://images.pexels.com/photos/5384407/pexels-photo-5384407.jpeg"
   },
   {
-    "file": "blog-38-city-channel.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u019.jpg"
-  },
-  {
-    "file": "blog-39-real-world.png",
+    "file": "blog-20-product-business.jpg",
     "source": "pexels",
-    "id": "19774477",
-    "url": "https://www.pexels.com/photo/19774477/",
-    "cdn": "https://images.pexels.com/photos/19774477/pexels-photo-19774477.jpeg"
+    "id": "6675610",
+    "url": "https://www.pexels.com/photo/6675610/",
+    "cdn": "https://images.pexels.com/photos/6675610/pexels-photo-6675610.jpeg"
   },
   {
-    "file": "blog-40-street-to-phone.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u005.jpg"
-  },
-  {
-    "file": "blog-41-photograph.png",
+    "file": "blog-21-airbnb.jpg",
     "source": "pexels",
-    "id": "21550537",
-    "url": "https://www.pexels.com/photo/21550537/",
-    "cdn": "https://images.pexels.com/photos/21550537/pexels-photo-21550537.jpeg"
+    "id": "6677389",
+    "url": "https://www.pexels.com/photo/6677389/",
+    "cdn": "https://images.pexels.com/photos/6677389/pexels-photo-6677389.jpeg"
   },
   {
-    "file": "blog-42-small-budgets.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u008.jpg"
-  },
-  {
-    "file": "blog-43-qr-code.png",
+    "file": "blog-22-double-conversion.jpg",
     "source": "pexels",
-    "id": "21765137",
-    "url": "https://www.pexels.com/photo/21765137/",
-    "cdn": "https://images.pexels.com/photos/21765137/pexels-photo-21765137.jpeg"
+    "id": "5383560",
+    "url": "https://www.pexels.com/photo/5383560/",
+    "cdn": "https://images.pexels.com/photos/5383560/pexels-photo-5383560.jpeg"
   },
   {
-    "file": "blog-44-start-with-walk.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u015.jpg"
-  },
-  {
-    "file": "blog-45-memorable-brands.png",
+    "file": "blog-23-patagonia.jpg",
     "source": "pexels",
-    "id": "2398220",
-    "url": "https://www.pexels.com/photo/2398220/",
-    "cdn": "https://images.pexels.com/photos/2398220/pexels-photo-2398220.jpeg"
+    "id": "23875469",
+    "url": "https://www.pexels.com/photo/23875469/",
+    "cdn": "https://images.pexels.com/photos/23875469/pexels-photo-23875469.jpeg"
   },
   {
-    "file": "blog-46-organic-earned.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u027.jpg"
-  },
-  {
-    "file": "blog-47-trust-people.png",
+    "file": "blog-24-apple-onboarding.jpg",
     "source": "pexels",
-    "id": "2422265",
-    "url": "https://www.pexels.com/photo/2422265/",
-    "cdn": "https://images.pexels.com/photos/2422265/pexels-photo-2422265.jpeg"
+    "id": "7590980",
+    "url": "https://www.pexels.com/photo/7590980/",
+    "cdn": "https://images.pexels.com/photos/7590980/pexels-photo-7590980.jpeg"
   },
   {
-    "file": "blog-48-consistency.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1771197265637-3ed8f0039e20",
-    "local_src": "u103.jpg"
-  },
-  {
-    "file": "blog-49-customer-marketers.png",
+    "file": "blog-25-five-minutes.jpg",
     "source": "pexels",
-    "id": "2444403",
-    "url": "https://www.pexels.com/photo/2444403/",
-    "cdn": "https://images.pexels.com/photos/2444403/pexels-photo-2444403.jpeg"
+    "id": "5383554",
+    "url": "https://www.pexels.com/photo/5383554/",
+    "cdn": "https://images.pexels.com/photos/5383554/pexels-photo-5383554.jpeg"
   },
   {
-    "file": "blog-50-emotion-memory.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u016.jpg"
-  },
-  {
-    "file": "blog-51-ai-perspective.png",
+    "file": "blog-26-growing-faster.jpg",
     "source": "pexels",
-    "id": "2559941",
-    "url": "https://www.pexels.com/photo/2559941/",
-    "cdn": "https://images.pexels.com/photos/2559941/pexels-photo-2559941.jpeg"
+    "id": "6676169",
+    "url": "https://www.pexels.com/photo/6676169/",
+    "cdn": "https://images.pexels.com/photos/6676169/pexels-photo-6676169.jpeg"
   },
   {
-    "file": "blog-52-thinking-advantage.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1790274742518-92755f07c8b8",
-    "local_src": "u105.jpg"
-  },
-  {
-    "file": "blog-53-ai-personality.png",
+    "file": "blog-27-landing-review.jpg",
     "source": "pexels",
-    "id": "25791782",
-    "url": "https://www.pexels.com/photo/25791782/",
-    "cdn": "https://images.pexels.com/photos/25791782/pexels-photo-25791782.jpeg"
+    "id": "6700627",
+    "url": "https://www.pexels.com/photo/6700627/",
+    "cdn": "https://images.pexels.com/photos/6700627/pexels-photo-6700627.jpeg"
   },
   {
-    "file": "blog-54-good-question.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u001.jpg"
-  },
-  {
-    "file": "blog-55-repetition-judgement.png",
+    "file": "blog-28-customer-journey.jpg",
     "source": "pexels",
-    "id": "27524811",
-    "url": "https://www.pexels.com/photo/27524811/",
-    "cdn": "https://images.pexels.com/photos/27524811/pexels-photo-27524811.jpeg"
+    "id": "7590963",
+    "url": "https://www.pexels.com/photo/7590963/",
+    "cdn": "https://images.pexels.com/photos/7590963/pexels-photo-7590963.jpeg"
   },
   {
-    "file": "blog-56-solve-problem.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u004.jpg"
+    "file": "blog-29-cost-millions.jpg",
+    "source": "pexels",
+    "id": "5384160",
+    "url": "https://www.pexels.com/photo/5384160/",
+    "cdn": "https://images.pexels.com/photos/5384160/pexels-photo-5384160.jpeg"
   },
   {
-    "file": "blog-57-launch-fail.png",
+    "file": "blog-30-start-here.jpg",
+    "source": "pexels",
+    "id": "5384642",
+    "url": "https://www.pexels.com/photo/5384642/",
+    "cdn": "https://images.pexels.com/photos/5384642/pexels-photo-5384642.jpeg"
+  },
+  {
+    "file": "blog-31-great-products-fail.jpg",
+    "source": "pexels",
+    "id": "5383480",
+    "url": "https://www.pexels.com/photo/5383480/",
+    "cdn": "https://images.pexels.com/photos/5383480/pexels-photo-5383480.jpeg"
+  },
+  {
+    "file": "blog-32-50-websites.jpg",
+    "source": "pexels",
+    "id": "6700280",
+    "url": "https://www.pexels.com/photo/6700280/",
+    "cdn": "https://images.pexels.com/photos/6700280/pexels-photo-6700280.jpeg"
+  },
+  {
+    "file": "blog-33-30-days.jpg",
+    "source": "pexels",
+    "id": "40542253",
+    "url": "https://www.pexels.com/photo/40542253/",
+    "cdn": "https://images.pexels.com/photos/40542253/pexels-photo-40542253.jpeg"
+  },
+  {
+    "file": "blog-34-marketing-product.jpg",
+    "source": "pexels",
+    "id": "5383479",
+    "url": "https://www.pexels.com/photo/5383479/",
+    "cdn": "https://images.pexels.com/photos/5383479/pexels-photo-5383479.jpeg"
+  },
+  {
+    "file": "blog-35-first-1000.jpg",
+    "source": "pexels",
+    "id": "6676164",
+    "url": "https://www.pexels.com/photo/6676164/",
+    "cdn": "https://images.pexels.com/photos/6676164/pexels-photo-6676164.jpeg"
+  },
+  {
+    "file": "blog-36-offline-marketing.jpg",
+    "source": "pexels",
+    "id": "5384038",
+    "url": "https://www.pexels.com/photo/5384038/",
+    "cdn": "https://images.pexels.com/photos/5384038/pexels-photo-5384038.jpeg"
+  },
+  {
+    "file": "blog-37-share-stories.jpg",
+    "source": "pexels",
+    "id": "28848532",
+    "url": "https://www.pexels.com/photo/28848532/",
+    "cdn": "https://images.pexels.com/photos/28848532/pexels-photo-28848532.jpeg"
+  },
+  {
+    "file": "blog-38-city-channel.jpg",
+    "source": "pexels",
+    "id": "9037087",
+    "url": "https://www.pexels.com/photo/9037087/",
+    "cdn": "https://images.pexels.com/photos/9037087/pexels-photo-9037087.jpeg"
+  },
+  {
+    "file": "blog-39-real-world.jpg",
+    "source": "pexels",
+    "id": "34606622",
+    "url": "https://www.pexels.com/photo/34606622/",
+    "cdn": "https://images.pexels.com/photos/34606622/pexels-photo-34606622.jpeg"
+  },
+  {
+    "file": "blog-40-street-to-phone.jpg",
+    "source": "pexels",
+    "id": "3098647",
+    "url": "https://www.pexels.com/photo/3098647/",
+    "cdn": "https://images.pexels.com/photos/3098647/pexels-photo-3098647.jpeg"
+  },
+  {
+    "file": "blog-41-photograph.jpg",
+    "source": "pexels",
+    "id": "9507450",
+    "url": "https://www.pexels.com/photo/9507450/",
+    "cdn": "https://images.pexels.com/photos/9507450/pexels-photo-9507450.jpeg"
+  },
+  {
+    "file": "blog-42-small-budgets.jpg",
+    "source": "pexels",
+    "id": "8869296",
+    "url": "https://www.pexels.com/photo/8869296/",
+    "cdn": "https://images.pexels.com/photos/8869296/pexels-photo-8869296.jpeg"
+  },
+  {
+    "file": "blog-43-qr-code.jpg",
+    "source": "pexels",
+    "id": "8659357",
+    "url": "https://www.pexels.com/photo/8659357/",
+    "cdn": "https://images.pexels.com/photos/8659357/pexels-photo-8659357.jpeg"
+  },
+  {
+    "file": "blog-44-start-with-walk.jpg",
+    "source": "pexels",
+    "id": "8774089",
+    "url": "https://www.pexels.com/photo/8774089/",
+    "cdn": "https://images.pexels.com/photos/8774089/pexels-photo-8774089.jpeg"
+  },
+  {
+    "file": "blog-45-memorable-brands.jpg",
+    "source": "pexels",
+    "id": "5574045",
+    "url": "https://www.pexels.com/photo/5574045/",
+    "cdn": "https://images.pexels.com/photos/5574045/pexels-photo-5574045.jpeg"
+  },
+  {
+    "file": "blog-46-organic-earned.jpg",
+    "source": "pexels",
+    "id": "37526059",
+    "url": "https://www.pexels.com/photo/37526059/",
+    "cdn": "https://images.pexels.com/photos/37526059/pexels-photo-37526059.jpeg"
+  },
+  {
+    "file": "blog-47-trust-people.jpg",
+    "source": "pexels",
+    "id": "35845688",
+    "url": "https://www.pexels.com/photo/35845688/",
+    "cdn": "https://images.pexels.com/photos/35845688/pexels-photo-35845688.jpeg"
+  },
+  {
+    "file": "blog-48-consistency.jpg",
+    "source": "pexels",
+    "id": "8985295",
+    "url": "https://www.pexels.com/photo/8985295/",
+    "cdn": "https://images.pexels.com/photos/8985295/pexels-photo-8985295.jpeg"
+  },
+  {
+    "file": "blog-49-customer-marketers.jpg",
+    "source": "pexels",
+    "id": "40794128",
+    "url": "https://www.pexels.com/photo/40794128/",
+    "cdn": "https://images.pexels.com/photos/40794128/pexels-photo-40794128.jpeg"
+  },
+  {
+    "file": "blog-50-emotion-memory.jpg",
+    "source": "pexels",
+    "id": "11749474",
+    "url": "https://www.pexels.com/photo/11749474/",
+    "cdn": "https://images.pexels.com/photos/11749474/pexels-photo-11749474.jpeg"
+  },
+  {
+    "file": "blog-51-ai-perspective.jpg",
     "source": "pexels",
     "id": "27769600",
     "url": "https://www.pexels.com/photo/27769600/",
     "cdn": "https://images.pexels.com/photos/27769600/pexels-photo-27769600.jpeg"
   },
   {
-    "file": "blog-58-first-customer.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1513569143478-b38b2c0ef97f",
-    "local_src": "u114.jpg"
-  },
-  {
-    "file": "blog-59-five-questions-feature.png",
+    "file": "blog-52-thinking-advantage.jpg",
     "source": "pexels",
-    "id": "10807615",
-    "url": "https://www.pexels.com/photo/10807615/",
-    "cdn": "https://images.pexels.com/photos/10807615/pexels-photo-10807615.jpeg"
+    "id": "2828471",
+    "url": "https://www.pexels.com/photo/2828471/",
+    "cdn": "https://images.pexels.com/photos/2828471/pexels-photo-2828471.jpeg"
   },
   {
-    "file": "blog-60-pmf-moving.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u018.jpg"
-  },
-  {
-    "file": "blog-61-better-tomorrow.png",
+    "file": "blog-53-ai-personality.jpg",
     "source": "pexels",
-    "id": "30065394",
-    "url": "https://www.pexels.com/photo/30065394/",
-    "cdn": "https://images.pexels.com/photos/30065394/pexels-photo-30065394.jpeg"
+    "id": "29890798",
+    "url": "https://www.pexels.com/photo/29890798/",
+    "cdn": "https://images.pexels.com/photos/29890798/pexels-photo-29890798.jpeg"
   },
   {
-    "file": "blog-62-before-launch.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u000.jpg"
-  },
-  {
-    "file": "blog-63-marketing-product-problems.png",
+    "file": "blog-54-good-question.jpg",
     "source": "pexels",
-    "id": "30482810",
-    "url": "https://www.pexels.com/photo/30482810/",
-    "cdn": "https://images.pexels.com/photos/30482810/pexels-photo-30482810.jpeg"
+    "id": "2577274",
+    "url": "https://www.pexels.com/photo/2577274/",
+    "cdn": "https://images.pexels.com/photos/2577274/pexels-photo-2577274.jpeg"
   },
   {
-    "file": "blog-64-earn-attention.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1771200478899-85601be7224c",
-    "local_src": "u112.jpg"
-  },
-  {
-    "file": "blog-65-story-before-logo.png",
+    "file": "blog-55-repetition-judgement.jpg",
     "source": "pexels",
-    "id": "12165143",
-    "url": "https://www.pexels.com/photo/12165143/",
-    "cdn": "https://images.pexels.com/photos/12165143/pexels-photo-12165143.jpeg"
+    "id": "8474013",
+    "url": "https://www.pexels.com/photo/8474013/",
+    "cdn": "https://images.pexels.com/photos/8474013/pexels-photo-8474013.jpeg"
   },
   {
-    "file": "blog-66-dont-ask-share.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u006.jpg"
-  },
-  {
-    "file": "blog-67-real-world-needs.png",
+    "file": "blog-56-solve-problem.jpg",
     "source": "pexels",
-    "id": "12985963",
-    "url": "https://www.pexels.com/photo/12985963/",
-    "cdn": "https://images.pexels.com/photos/12985963/pexels-photo-12985963.jpeg"
+    "id": "11183447",
+    "url": "https://www.pexels.com/photo/11183447/",
+    "cdn": "https://images.pexels.com/photos/11183447/pexels-photo-11183447.jpeg"
   },
   {
-    "file": "blog-68-conversation-first.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1527731149372-fae504a1185f",
-    "local_src": "u106.jpg"
+    "file": "blog-57-launch-fail.jpg",
+    "source": "pexels",
+    "id": "28367842",
+    "url": "https://www.pexels.com/photo/28367842/",
+    "cdn": "https://images.pexels.com/photos/28367842/pexels-photo-28367842.jpeg"
   },
   {
-    "file": "blog-69-footprints.png",
+    "file": "blog-58-first-customer.jpg",
+    "source": "pexels",
+    "id": "30804552",
+    "url": "https://www.pexels.com/photo/30804552/",
+    "cdn": "https://images.pexels.com/photos/30804552/pexels-photo-30804552.jpeg"
+  },
+  {
+    "file": "blog-59-five-questions-feature.jpg",
+    "source": "pexels",
+    "id": "5937304",
+    "url": "https://www.pexels.com/photo/5937304/",
+    "cdn": "https://images.pexels.com/photos/5937304/pexels-photo-5937304.jpeg"
+  },
+  {
+    "file": "blog-60-pmf-moving.jpg",
+    "source": "pexels",
+    "id": "39609013",
+    "url": "https://www.pexels.com/photo/39609013/",
+    "cdn": "https://images.pexels.com/photos/39609013/pexels-photo-39609013.jpeg"
+  },
+  {
+    "file": "blog-61-better-tomorrow.jpg",
+    "source": "pexels",
+    "id": "28367467",
+    "url": "https://www.pexels.com/photo/28367467/",
+    "cdn": "https://images.pexels.com/photos/28367467/pexels-photo-28367467.jpeg"
+  },
+  {
+    "file": "blog-62-before-launch.jpg",
+    "source": "pexels",
+    "id": "5865415",
+    "url": "https://www.pexels.com/photo/5865415/",
+    "cdn": "https://images.pexels.com/photos/5865415/pexels-photo-5865415.jpeg"
+  },
+  {
+    "file": "blog-63-marketing-product-problems.jpg",
+    "source": "pexels",
+    "id": "9789940",
+    "url": "https://www.pexels.com/photo/9789940/",
+    "cdn": "https://images.pexels.com/photos/9789940/pexels-photo-9789940.jpeg"
+  },
+  {
+    "file": "blog-64-earn-attention.jpg",
+    "source": "pexels",
+    "id": "3791466",
+    "url": "https://www.pexels.com/photo/3791466/",
+    "cdn": "https://images.pexels.com/photos/3791466/pexels-photo-3791466.jpeg"
+  },
+  {
+    "file": "blog-65-story-before-logo.jpg",
+    "source": "pexels",
+    "id": "30804578",
+    "url": "https://www.pexels.com/photo/30804578/",
+    "cdn": "https://images.pexels.com/photos/30804578/pexels-photo-30804578.jpeg"
+  },
+  {
+    "file": "blog-66-dont-ask-share.jpg",
+    "source": "pexels",
+    "id": "9275535",
+    "url": "https://www.pexels.com/photo/9275535/",
+    "cdn": "https://images.pexels.com/photos/9275535/pexels-photo-9275535.jpeg"
+  },
+  {
+    "file": "blog-67-real-world-needs.jpg",
+    "source": "pexels",
+    "id": "28367840",
+    "url": "https://www.pexels.com/photo/28367840/",
+    "cdn": "https://images.pexels.com/photos/28367840/pexels-photo-28367840.jpeg"
+  },
+  {
+    "file": "blog-68-conversation-first.jpg",
+    "source": "pexels",
+    "id": "10771706",
+    "url": "https://www.pexels.com/photo/10771706/",
+    "cdn": "https://images.pexels.com/photos/10771706/pexels-photo-10771706.jpeg"
+  },
+  {
+    "file": "blog-69-footprints.jpg",
+    "source": "pexels",
+    "id": "33236327",
+    "url": "https://www.pexels.com/photo/33236327/",
+    "cdn": "https://images.pexels.com/photos/33236327/pexels-photo-33236327.jpeg"
+  },
+  {
+    "file": "blog-70-how-brand-felt.jpg",
+    "source": "pexels",
+    "id": "27501720",
+    "url": "https://www.pexels.com/photo/27501720/",
+    "cdn": "https://images.pexels.com/photos/27501720/pexels-photo-27501720.jpeg"
+  },
+  {
+    "file": "blog-71-organic-gtm.jpg",
     "source": "pexels",
     "id": "33310482",
     "url": "https://www.pexels.com/photo/33310482/",
     "cdn": "https://images.pexels.com/photos/33310482/pexels-photo-33310482.jpeg"
   },
   {
-    "file": "blog-70-how-brand-felt.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1790274742430-767e13ed1c23",
-    "local_src": "u109.jpg"
-  },
-  {
-    "file": "blog-71-organic-gtm.png",
+    "file": "blog-72-ugc-cost.jpg",
     "source": "pexels",
-    "id": "1365425",
-    "url": "https://www.pexels.com/photo/1365425/",
-    "cdn": "https://images.pexels.com/photos/1365425/pexels-photo-1365425.jpeg"
+    "id": "5937277",
+    "url": "https://www.pexels.com/photo/5937277/",
+    "cdn": "https://images.pexels.com/photos/5937277/pexels-photo-5937277.jpeg"
   },
   {
-    "file": "blog-72-ugc-cost.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1773820681050-0a836221436a",
-    "local_src": "u108.jpg"
-  },
-  {
-    "file": "blog-73-ugc-vs-brand.png",
+    "file": "blog-73-ugc-vs-brand.jpg",
     "source": "pexels",
-    "id": "34207625",
-    "url": "https://www.pexels.com/photo/34207625/",
-    "cdn": "https://images.pexels.com/photos/34207625/pexels-photo-34207625.jpeg"
+    "id": "2354863",
+    "url": "https://www.pexels.com/photo/2354863/",
+    "cdn": "https://images.pexels.com/photos/2354863/pexels-photo-2354863.jpeg"
   },
   {
-    "file": "blog-74-how-many-videos.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u024.jpg"
-  },
-  {
-    "file": "blog-75-positioning-framework.png",
+    "file": "blog-74-how-many-videos.jpg",
     "source": "pexels",
-    "id": "35244228",
-    "url": "https://www.pexels.com/photo/35244228/",
-    "cdn": "https://images.pexels.com/photos/35244228/pexels-photo-35244228.jpeg"
+    "id": "13993660",
+    "url": "https://www.pexels.com/photo/13993660/",
+    "cdn": "https://images.pexels.com/photos/13993660/pexels-photo-13993660.jpeg"
   },
   {
-    "file": "blog-76-no-ad-budget.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u003.jpg"
-  },
-  {
-    "file": "blog-77-agency-checklist.png",
+    "file": "blog-75-positioning-framework.jpg",
     "source": "pexels",
-    "id": "35814339",
-    "url": "https://www.pexels.com/photo/35814339/",
-    "cdn": "https://images.pexels.com/photos/35814339/pexels-photo-35814339.jpeg"
+    "id": "15782528",
+    "url": "https://www.pexels.com/photo/15782528/",
+    "cdn": "https://images.pexels.com/photos/15782528/pexels-photo-15782528.jpeg"
   },
   {
-    "file": "blog-78-organic-timeline.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1559627755-42212e5c5fdf",
-    "local_src": "u110.jpg"
-  },
-  {
-    "file": "blog-79-hospitality-video.png",
+    "file": "blog-76-no-ad-budget.jpg",
     "source": "pexels",
-    "id": "14583017",
-    "url": "https://www.pexels.com/photo/14583017/",
-    "cdn": "https://images.pexels.com/photos/14583017/pexels-photo-14583017.jpeg"
+    "id": "28367221",
+    "url": "https://www.pexels.com/photo/28367221/",
+    "cdn": "https://images.pexels.com/photos/28367221/pexels-photo-28367221.jpeg"
   },
   {
-    "file": "blog-80-on-location-europe.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1787669425336-10233aefab08",
-    "local_src": "u111.jpg"
-  },
-  {
-    "file": "blog-81-ugc-video-cost.png",
+    "file": "blog-77-agency-checklist.jpg",
     "source": "pexels",
-    "id": "37105723",
-    "url": "https://www.pexels.com/photo/37105723/",
-    "cdn": "https://images.pexels.com/photos/37105723/pexels-photo-37105723.jpeg"
+    "id": "18292228",
+    "url": "https://www.pexels.com/photo/18292228/",
+    "cdn": "https://images.pexels.com/photos/18292228/pexels-photo-18292228.jpeg"
   },
   {
-    "file": "blog-82-ugc-price-drivers.png",
-    "source": "unsplash",
-    "url": "https://images.unsplash.com/photo-1787894653068-bf1eeb927af4",
-    "local_src": "u101.jpg"
-  },
-  {
-    "file": "blog-83-ugc-usage-rights.png",
+    "file": "blog-78-organic-timeline.jpg",
     "source": "pexels",
-    "id": "14897550",
-    "url": "https://www.pexels.com/photo/14897550/",
-    "cdn": "https://images.pexels.com/photos/14897550/pexels-photo-14897550.jpeg"
+    "id": "28848530",
+    "url": "https://www.pexels.com/photo/28848530/",
+    "cdn": "https://images.pexels.com/photos/28848530/pexels-photo-28848530.jpeg"
   },
   {
-    "file": "blog-84-ugc-product-samples.png",
-    "source": "unsplash",
-    "url": "https://unsplash.com",
-    "local_src": "u002.jpg"
-  },
-  {
-    "file": "blog-85-how-many-ugc.png",
+    "file": "blog-79-hospitality-video.jpg",
     "source": "pexels",
-    "id": "39985719",
-    "url": "https://www.pexels.com/photo/39985719/",
-    "cdn": "https://images.pexels.com/photos/39985719/pexels-photo-39985719.jpeg"
+    "id": "3889764",
+    "url": "https://www.pexels.com/photo/3889764/",
+    "cdn": "https://images.pexels.com/photos/3889764/pexels-photo-3889764.jpeg"
   },
   {
-    "file": "blog-86-ugc-timeline.png",
+    "file": "blog-80-on-location-europe.jpg",
     "source": "pexels",
-    "id": "39985730",
-    "url": "https://www.pexels.com/photo/39985730/",
-    "cdn": "https://images.pexels.com/photos/39985730/pexels-photo-39985730.jpeg"
+    "id": "19252446",
+    "url": "https://www.pexels.com/photo/19252446/",
+    "cdn": "https://images.pexels.com/photos/19252446/pexels-photo-19252446.jpeg"
   },
   {
-    "file": "blog-87-ugc-vs-traditional.png",
+    "file": "blog-81-ugc-video-cost.jpg",
     "source": "pexels",
-    "id": "15605681",
-    "url": "https://www.pexels.com/photo/15605681/",
-    "cdn": "https://images.pexels.com/photos/15605681/pexels-photo-15605681.jpeg"
+    "id": "6395044",
+    "url": "https://www.pexels.com/photo/6395044/",
+    "cdn": "https://images.pexels.com/photos/6395044/pexels-photo-6395044.jpeg"
   },
   {
-    "file": "blog-mid-01.png",
+    "file": "blog-82-ugc-price-drivers.jpg",
     "source": "pexels",
-    "id": "15847939",
-    "url": "https://www.pexels.com/photo/15847939/",
-    "cdn": "https://images.pexels.com/photos/15847939/pexels-photo-15847939.jpeg"
+    "id": "5007332",
+    "url": "https://www.pexels.com/photo/5007332/",
+    "cdn": "https://images.pexels.com/photos/5007332/pexels-photo-5007332.jpeg"
   },
   {
-    "file": "blog-mid-02.png",
+    "file": "blog-83-ugc-usage-rights.jpg",
     "source": "pexels",
-    "id": "16857629",
-    "url": "https://www.pexels.com/photo/16857629/",
-    "cdn": "https://images.pexels.com/photos/16857629/pexels-photo-16857629.jpeg"
+    "id": "37606687",
+    "url": "https://www.pexels.com/photo/37606687/",
+    "cdn": "https://images.pexels.com/photos/37606687/pexels-photo-37606687.jpeg"
   },
   {
-    "file": "blog-mid-03.png",
+    "file": "blog-84-ugc-product-samples.jpg",
     "source": "pexels",
-    "id": "17448020",
-    "url": "https://www.pexels.com/photo/17448020/",
-    "cdn": "https://images.pexels.com/photos/17448020/pexels-photo-17448020.jpeg"
+    "id": "16571068",
+    "url": "https://www.pexels.com/photo/16571068/",
+    "cdn": "https://images.pexels.com/photos/16571068/pexels-photo-16571068.jpeg"
   },
   {
-    "file": "blog-mid-04.png",
+    "file": "blog-85-how-many-ugc.jpg",
     "source": "pexels",
-    "id": "4321928",
-    "url": "https://www.pexels.com/photo/4321928/",
-    "cdn": "https://images.pexels.com/photos/4321928/pexels-photo-4321928.jpeg"
+    "id": "7762128",
+    "url": "https://www.pexels.com/photo/7762128/",
+    "cdn": "https://images.pexels.com/photos/7762128/pexels-photo-7762128.jpeg"
   },
   {
-    "file": "blog-mid-05.png",
+    "file": "blog-86-ugc-timeline.jpg",
     "source": "pexels",
-    "id": "4381184",
-    "url": "https://www.pexels.com/photo/4381184/",
-    "cdn": "https://images.pexels.com/photos/4381184/pexels-photo-4381184.jpeg"
+    "id": "23948466",
+    "url": "https://www.pexels.com/photo/23948466/",
+    "cdn": "https://images.pexels.com/photos/23948466/pexels-photo-23948466.jpeg"
   },
   {
-    "file": "blog-mid-06.png",
+    "file": "blog-87-ugc-vs-traditional.jpg",
     "source": "pexels",
-    "id": "4381236",
-    "url": "https://www.pexels.com/photo/4381236/",
-    "cdn": "https://images.pexels.com/photos/4381236/pexels-photo-4381236.jpeg"
+    "id": "6638792",
+    "url": "https://www.pexels.com/photo/6638792/",
+    "cdn": "https://images.pexels.com/photos/6638792/pexels-photo-6638792.jpeg"
   },
   {
-    "file": "blog-mid-07.png",
+    "file": "blog-mid-01.jpg",
     "source": "pexels",
-    "id": "4591899",
-    "url": "https://www.pexels.com/photo/4591899/",
-    "cdn": "https://images.pexels.com/photos/4591899/pexels-photo-4591899.jpeg"
+    "id": "39669097",
+    "url": "https://www.pexels.com/photo/39669097/",
+    "cdn": "https://images.pexels.com/photos/39669097/pexels-photo-39669097.jpeg"
   },
   {
-    "file": "blog-mid-08.png",
+    "file": "blog-mid-02.jpg",
     "source": "pexels",
-    "id": "4600770",
-    "url": "https://www.pexels.com/photo/4600770/",
-    "cdn": "https://images.pexels.com/photos/4600770/pexels-photo-4600770.jpeg"
+    "id": "12196859",
+    "url": "https://www.pexels.com/photo/12196859/",
+    "cdn": "https://images.pexels.com/photos/12196859/pexels-photo-12196859.jpeg"
   },
   {
-    "file": "blog-mid-09.png",
+    "file": "blog-mid-03.jpg",
     "source": "pexels",
-    "id": "17766609",
-    "url": "https://www.pexels.com/photo/17766609/",
-    "cdn": "https://images.pexels.com/photos/17766609/pexels-photo-17766609.jpeg"
+    "id": "31008983",
+    "url": "https://www.pexels.com/photo/31008983/",
+    "cdn": "https://images.pexels.com/photos/31008983/pexels-photo-31008983.jpeg"
+  },
+  {
+    "file": "blog-mid-04.jpg",
+    "source": "pexels",
+    "id": "40059176",
+    "url": "https://www.pexels.com/photo/40059176/",
+    "cdn": "https://images.pexels.com/photos/40059176/pexels-photo-40059176.jpeg"
+  },
+  {
+    "file": "blog-mid-05.jpg",
+    "source": "pexels",
+    "id": "29352724",
+    "url": "https://www.pexels.com/photo/29352724/",
+    "cdn": "https://images.pexels.com/photos/29352724/pexels-photo-29352724.jpeg"
+  },
+  {
+    "file": "blog-mid-06.jpg",
+    "source": "pexels",
+    "id": "9341932",
+    "url": "https://www.pexels.com/photo/9341932/",
+    "cdn": "https://images.pexels.com/photos/9341932/pexels-photo-9341932.jpeg"
+  },
+  {
+    "file": "blog-mid-07.jpg",
+    "source": "pexels",
+    "id": "4611992",
+    "url": "https://www.pexels.com/photo/4611992/",
+    "cdn": "https://images.pexels.com/photos/4611992/pexels-photo-4611992.jpeg"
+  },
+  {
+    "file": "blog-mid-08.jpg",
+    "source": "pexels",
+    "id": "19262884",
+    "url": "https://www.pexels.com/photo/19262884/",
+    "cdn": "https://images.pexels.com/photos/19262884/pexels-photo-19262884.jpeg"
+  },
+  {
+    "file": "blog-mid-09.jpg",
+    "source": "pexels",
+    "id": "9314030",
+    "url": "https://www.pexels.com/photo/9314030/",
+    "cdn": "https://images.pexels.com/photos/9314030/pexels-photo-9314030.jpeg"
   }
 ]

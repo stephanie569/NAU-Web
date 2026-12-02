@@ -7,7 +7,7 @@ const post: BlogPost = {
     "What founders overlook when every strategy starts with social media.",
   date: "August 5, 2026",
   category: "Content",
-  image: "/images/blog/blog-38-city-channel.png",
+  image: "/images/blog/blog-38-city-channel.jpg",
   metaDescription:
     "Your city is an underrated marketing channel: local presence, neighbourhood distribution, and why a local strategy beats another generic social-first plan.",
   content: [
@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-38-city-channel.png",
+      src: "/images/blog/blog-38-city-channel.jpg",
       alt: "Using your city as an underrated marketing channel",
     },
     {

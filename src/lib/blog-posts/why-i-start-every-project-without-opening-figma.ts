@@ -7,7 +7,7 @@ const post: BlogPost = {
     "I delay design tools on purpose. Strategy, customer language, and decision mapping come first so pixels serve a real argument.",
   date: "July 14, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-13-no-figma.png",
+  image: "/images/blog/blog-13-no-figma.jpg",
   metaDescription:
     "Why starting product and website projects without Figma leads to clearer strategy, better messaging, stronger conversion design, and fewer pretty wrong answers.",
   content: [
@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-13-no-figma.png",
+      src: "/images/blog/blog-13-no-figma.jpg",
       alt: "Starting projects with strategy before opening Figma",
     },
     {

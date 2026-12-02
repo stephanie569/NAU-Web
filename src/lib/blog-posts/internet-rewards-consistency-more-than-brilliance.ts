@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Cadence beats one viral hit. Bad vs good publishing habits, and a system for showing up without burning out.",
   date: "August 10, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-48-consistency.png",
+  image: "/images/blog/blog-48-consistency.jpg",
   metaDescription:
     "The internet rewards consistency more than brilliance. Why cadence beats virality, how compounding publishing works, and a practical system for showing up often.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-48-consistency.png",
+      src: "/images/blog/blog-48-consistency.jpg",
       alt: "Consistency versus one-hit publishing",
     },
     {

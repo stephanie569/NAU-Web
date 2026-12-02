@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A 60-minute repositioning workout: audience, category, promise, proof. Bad vs good frames and the steps to ship a sharper story.",
   date: "July 23, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-06-reposition.png",
+  image: "/images/blog/blog-06-reposition.jpg",
   metaDescription:
     "A 60-minute repositioning method for product brands. Clarify audience, category and message before the next launch, with bad vs good frames and a practical sequence.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-06-reposition.png",
+      src: "/images/blog/blog-06-reposition.jpg",
       alt: "Repositioning workout diagram",
     },
     {

@@ -530,7 +530,7 @@ export const blogPreviewPosts = [
     title: "If Patagonia hired me tomorrow, I'd start here",
     excerpt:
       "How I'd approach research, positioning and launch storytelling for a premium outdoor brand.",
-    authorImage: "/images/blog/blog-23-patagonia.png",
+    authorImage: "/images/blog/blog-23-patagonia.jpg",
   },
   {
     slug: "best-marketing-feels-like-product-design",
@@ -538,14 +538,14 @@ export const blogPreviewPosts = [
     title: "If it feels like an ad, you've already lost them",
     excerpt:
       "When marketing sits on top of the product, it underperforms. Belief belongs in the product experience.",
-    authorImage: "/images/blog/blog-34-marketing-product.png",
+    authorImage: "/images/blog/blog-34-marketing-product.jpg",
   },
 ];
 
 export const blogFeaturedPost = {
   slug: "why-great-products-fail-before-product-market-fit",
   title: "Great products still fail before PMF. Here's why.",
-  image: "/images/blog/blog-31-great-products-fail.png",
+  image: "/images/blog/blog-31-great-products-fail.jpg",
 };
 
 export const contactSectionCopy = {

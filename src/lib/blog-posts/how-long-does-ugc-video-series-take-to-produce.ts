@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A UGC series is not filmed in a weekend. The calendar is mostly research, samples and decisions — not camera time.",
   date: "November 17, 2026",
   category: "Content",
-  image: "/images/blog/blog-86-ugc-timeline.png",
+  image: "/images/blog/blog-86-ugc-timeline.jpg",
   metaDescription:
     "How long does a UGC video series take to produce? nau's full-cycle reference is 4–6 weeks for research plus 10 videos, with a phase timeline.",
   relatedSlugs: [

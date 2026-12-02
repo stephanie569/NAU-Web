@@ -7,7 +7,7 @@ const post: BlogPost = {
     "AI makes average fluency cheap. Brand voice still needs opinions, texture, and a human who will say no.",
   date: "August 15, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-53-ai-personality.png",
+  image: "/images/blog/blog-53-ai-personality.jpg",
   metaDescription:
     "How to use AI for marketing without diluting brand voice: bad vs good habits, industry examples, and a practical editorial checklist.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-53-ai-personality.png",
+      src: "/images/blog/blog-53-ai-personality.jpg",
       alt: "Illustration about keeping human personality when using AI",
     },
     {

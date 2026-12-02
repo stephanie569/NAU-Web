@@ -8,7 +8,7 @@ const post: BlogPost = {
     "Organic marketing works. Just not on the schedule your board deck promised.",
   date: "November 25, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-78-organic-timeline.png",
+  image: "/images/blog/blog-78-organic-timeline.jpg",
   metaDescription:
     "How long does organic marketing take to work? Realistic timelines for short-form video, SEO, LinkedIn, community and email — plus what to do in months 1–6.",
   relatedSlugs: [

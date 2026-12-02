@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Campaigns spike. Systems compound. Build positioning, experience, proof, and learning so marketing stops reinventing belief every month.",
   date: "July 8, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-18-systems.png",
+  image: "/images/blog/blog-18-systems.jpg",
   metaDescription:
     "Why product and brand systems outperform one-off marketing campaigns, and how to build compounding clarity into your startup.",
   content: [
@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-18-systems.png",
+      src: "/images/blog/blog-18-systems.jpg",
       alt: "Systems that compound versus one-hit campaigns",
     },
     {

@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Video count is the obvious line item. Strategy, rights, samples and revisions are the ones that move the real number.",
   date: "November 21, 2026",
   category: "Content",
-  image: "/images/blog/blog-82-ugc-price-drivers.png",
+  image: "/images/blog/blog-82-ugc-price-drivers.jpg",
   metaDescription:
     "What affects the price of a UGC video series? Cost drivers: volume, strategy, usage rights, samples, revisions and location — plus what to ask on a quote.",
   relatedSlugs: [

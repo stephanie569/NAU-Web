@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Feeds forget. Feelings don't. Design the memory system, not only the publishing calendar.",
   date: "August 18, 2026",
   category: "Content",
-  image: "/images/blog/blog-70-how-brand-felt.png",
+  image: "/images/blog/blog-70-how-brand-felt.jpg",
   metaDescription:
     "People remember how your brand made them feel, not what it posted. Why emotion outlasts feeds, and how to design feeling as a marketing system.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-70-how-brand-felt.png",
+      src: "/images/blog/blog-70-how-brand-felt.jpg",
       alt: "Brand memory built from feeling, not post volume",
     },
     {

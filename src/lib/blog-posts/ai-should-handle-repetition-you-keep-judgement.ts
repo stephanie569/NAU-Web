@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Scale the busywork. Protect the decisions that define the work.",
   date: "August 13, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-55-repetition-judgement.png",
+  image: "/images/blog/blog-55-repetition-judgement.jpg",
   metaDescription:
     "A practical division of labour with AI: automate repetition and protect judgement, what to delegate to tools and what founders must still own.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-55-repetition-judgement.png",
+      src: "/images/blog/blog-55-repetition-judgement.jpg",
       alt: "Divide AI work: automate repetition, protect judgement",
     },
     {

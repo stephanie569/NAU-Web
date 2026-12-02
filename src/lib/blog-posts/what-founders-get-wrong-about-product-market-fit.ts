@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Product-market fit is not a slide. It is whether real customers keep choosing the thing you make.",
   date: "July 21, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-07-pmf-wrong.png",
+  image: "/images/blog/blog-07-pmf-wrong.jpg",
   metaDescription:
     "What product brands get wrong about product-market fit, and how to treat it as a moving target, not a milestone.",
   content: [
@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-07-pmf-wrong.png",
+      src: "/images/blog/blog-07-pmf-wrong.jpg",
       alt: "What product brands get wrong about product-market fit",
     },
     {

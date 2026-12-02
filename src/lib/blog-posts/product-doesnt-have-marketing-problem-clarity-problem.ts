@@ -8,7 +8,7 @@ const post: BlogPost = {
     "When growth stalls, founders buy ads. More often, customers still cannot explain what you do in one clear sentence.",
   date: "July 28, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-01-clarity.png",
+  image: "/images/blog/blog-01-clarity.jpg",
   metaDescription:
     "Why stalled startup growth is usually a clarity problem, not a marketing problem, and how to fix positioning and messaging before you spend more.",
   content: [
@@ -65,7 +65,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-01-clarity.png",
+      src: "/images/blog/blog-01-clarity.jpg",
       alt: "Clarity stack before marketing spend",
     },
     {

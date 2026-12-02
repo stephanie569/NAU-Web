@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Traces in the world beat vanity metrics on a dashboard. Design proof people can follow back to your brand.",
   date: "August 19, 2026",
   category: "Content",
-  image: "/images/blog/blog-69-footprints.png",
+  image: "/images/blog/blog-69-footprints.jpg",
   metaDescription:
     "Why good marketing leaves footprints before impressions: bad vs good proof, examples, and practical steps for memorable brand traces.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-69-footprints.png",
+      src: "/images/blog/blog-69-footprints.jpg",
       alt: "Illustration of marketing footprints versus impressions",
     },
     {

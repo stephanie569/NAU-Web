@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A £10,000 marketing budget can create traction, or burn runway. These five questions decide which, and how to turn spend into a learning system instead of a hope ritual.",
   date: "July 27, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-02-budget.png",
+  image: "/images/blog/blog-02-budget.jpg",
   metaDescription:
     "Five questions to answer before spending £10,000 on startup marketing, so budget goes to conversion and clarity, not wasted traffic and vague brand awareness.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-02-budget.png",
+      src: "/images/blog/blog-02-budget.jpg",
       alt: "Five questions before spending a £10k marketing budget",
     },
     {

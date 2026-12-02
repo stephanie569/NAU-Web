@@ -8,7 +8,7 @@ const post: BlogPost = {
     "Before Figma, before pixels: a short strategy framework that keeps design attached to real customer decisions.",
   date: "July 25, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-04-framework.png",
+  image: "/images/blog/blog-04-framework.jpg",
   metaDescription:
     "A practical product strategy framework before UI design: ICP, jobs-to-be-done, alternatives, outcomes, belief gaps, and conversion paths.",
   content: [
@@ -65,7 +65,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-04-framework.png",
+      src: "/images/blog/blog-04-framework.jpg",
       alt: "Product strategy framework before designing screens",
     },
     {

@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Design marketing that moves from pavement to phone: capture paths, follow-up, and systems that convert attention into action.",
   date: "August 3, 2026",
   category: "Content",
-  image: "/images/blog/blog-40-street-to-phone.png",
+  image: "/images/blog/blog-40-street-to-phone.jpg",
   metaDescription:
     "How to design street campaigns that continue on the phone: bad vs good offline-to-online bridges, examples, and a practical checklist.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-40-street-to-phone.png",
+      src: "/images/blog/blog-40-street-to-phone.jpg",
       alt: "Illustration of a street campaign bridging to phone",
     },
     {

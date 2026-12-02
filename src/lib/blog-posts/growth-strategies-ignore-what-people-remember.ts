@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Emotion, not optimisation. Most growth strategies ignore what sticks in memory, and then wonder why retention is soft.",
   date: "August 8, 2026",
   category: "Content",
-  image: "/images/blog/blog-50-emotion-memory.png",
+  image: "/images/blog/blog-50-emotion-memory.jpg",
   metaDescription:
     "Why growth strategies fail when they ignore emotion and memory: bad vs good tactics, examples, and practical memorable-moment design.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-50-emotion-memory.png",
+      src: "/images/blog/blog-50-emotion-memory.jpg",
       alt: "Illustration of emotion and memory in growth",
     },
     {

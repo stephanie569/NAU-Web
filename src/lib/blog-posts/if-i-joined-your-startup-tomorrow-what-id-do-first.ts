@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Day-one moves for a product brand: diagnose the story, fix clarity, then choose what to launch. Bad vs good first weeks.",
   date: "July 17, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-10-joined.png",
+  image: "/images/blog/blog-10-joined.jpg",
   metaDescription:
     "What I'd do first if I joined a product brand tomorrow: research, positioning and launch clarity before more content. Bad vs good first moves and a practical sequence.",
   content: [
@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-10-joined.png",
+      src: "/images/blog/blog-10-joined.jpg",
       alt: "Day-one product brand diagnostic checklist",
     },
     {

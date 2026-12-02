@@ -8,7 +8,7 @@ const post: BlogPost = {
     "Faster growth usually traces to clarity, first win, and proof, not a louder media plan.",
   date: "June 29, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-26-growing-faster.png",
+  image: "/images/blog/blog-26-growing-faster.jpg",
   metaDescription:
     "Product breakdown: why some consumer brands grow faster through positioning, first win, and proof, not ad spend alone.",
   content: [
@@ -65,7 +65,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-26-growing-faster.png",
+      src: "/images/blog/blog-26-growing-faster.jpg",
       alt: "Product growth breakdown: clarity, first win, and proof",
     },
     {
