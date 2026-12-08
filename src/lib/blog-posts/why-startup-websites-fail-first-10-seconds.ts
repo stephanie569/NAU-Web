@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-03-ten-seconds.jpg",
+      src: "/images/blog/blog-mid-59.jpg",
       alt: "Homepage clarity in the first ten seconds",
     },
     {

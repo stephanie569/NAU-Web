@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-06-reposition.jpg",
+      src: "/images/blog/blog-mid-71.jpg",
       alt: "Brand repositioning workshop notes",
     },
     {

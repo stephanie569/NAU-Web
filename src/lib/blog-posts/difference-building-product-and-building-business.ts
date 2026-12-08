@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-20-product-business.jpg",
+      src: "/images/blog/blog-mid-11.jpg",
       alt: "Gap between building a product and building a business",
     },
     {

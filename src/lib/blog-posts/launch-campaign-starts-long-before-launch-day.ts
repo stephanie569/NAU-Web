@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-62-before-launch.jpg",
+      src: "/images/blog/blog-mid-34.jpg",
       alt: "Pre-launch campaign timeline",
     },
     {

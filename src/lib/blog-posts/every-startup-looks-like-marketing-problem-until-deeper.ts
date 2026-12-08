@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-12-dig-deeper.jpg",
+      src: "/images/blog/blog-mid-15.jpg",
       alt: "Diagram suggesting digging past marketing symptoms",
     },
     {

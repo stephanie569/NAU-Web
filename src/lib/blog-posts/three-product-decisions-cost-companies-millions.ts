@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-29-cost-millions.jpg",
+      src: "/images/blog/blog-mid-51.jpg",
       alt: "Three product decisions that quietly cost companies millions",
     },
     {

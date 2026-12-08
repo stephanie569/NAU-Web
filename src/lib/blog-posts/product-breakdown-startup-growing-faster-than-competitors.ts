@@ -65,7 +65,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-26-growing-faster.jpg",
+      src: "/images/blog/blog-mid-45.jpg",
       alt: "Product growth breakdown: clarity, first win, and proof",
     },
     {

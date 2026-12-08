@@ -59,7 +59,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-52-thinking-advantage.jpg",
+      src: "/images/blog/blog-mid-09.jpg",
       alt: "Competitive advantage shifts from typing speed to taste",
     },
     {

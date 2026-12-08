@@ -60,7 +60,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-17-client-questions.jpg",
+      src: "/images/blog/blog-mid-48.jpg",
       alt: "Client fit questions before starting product brand work",
     },
     {

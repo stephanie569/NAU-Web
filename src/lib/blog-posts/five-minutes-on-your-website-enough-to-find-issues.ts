@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-25-five-minutes.jpg",
+      src: "/images/blog/blog-mid-18.jpg",
       alt: "Illustration of a five-minute website audit",
     },
     {

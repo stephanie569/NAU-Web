@@ -59,7 +59,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-01-clarity.jpg",
+      src: "/images/blog/blog-mid-70.jpg",
       alt: "Clarity and value proposition diagram",
     },
     {

@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-35-first-1000.jpg",
+      src: "/images/blog/blog-mid-16.jpg",
       alt: "Illustration about spending the first thousand pounds wisely",
     },
     {

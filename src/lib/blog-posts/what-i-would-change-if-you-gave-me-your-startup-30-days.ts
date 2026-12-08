@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-33-30-days.jpg",
+      src: "/images/blog/blog-mid-54.jpg",
       alt: "Thirty day product brand reset plan",
     },
     {

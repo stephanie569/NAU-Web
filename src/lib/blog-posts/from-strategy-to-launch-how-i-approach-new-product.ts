@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-15-strategy-launch.jpg",
+      src: "/images/blog/blog-mid-20.jpg",
       alt: "Illustration of a strategy-to-launch playbook",
     },
     {

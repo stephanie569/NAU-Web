@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-41-photograph.jpg",
+      src: "/images/blog/blog-mid-28.jpg",
       alt: "Photographable street marketing moment",
     },
     {

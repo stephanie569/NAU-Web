@@ -65,7 +65,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-37-share-stories.jpg",
+      src: "/images/blog/blog-mid-43.jpg",
       alt: "Campaign designed for participation and retelling",
     },
     {

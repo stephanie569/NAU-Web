@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-50-emotion-memory.jpg",
+      src: "/images/blog/blog-mid-23.jpg",
       alt: "Illustration of emotion and memory in growth",
     },
     {

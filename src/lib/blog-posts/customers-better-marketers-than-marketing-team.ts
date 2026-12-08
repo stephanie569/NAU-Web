@@ -58,7 +58,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-49-customer-marketers.jpg",
+      src: "/images/blog/blog-mid-10.jpg",
       alt: "Customers as better marketers when the product is talkable",
     },
     {

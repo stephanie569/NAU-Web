@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-09-beautiful.jpg",
+      src: "/images/blog/blog-mid-55.jpg",
       alt: "Why beautiful websites fail to convert without clarity",
     },
     {

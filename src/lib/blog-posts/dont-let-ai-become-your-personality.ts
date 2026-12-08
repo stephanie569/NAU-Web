@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-53-ai-personality.jpg",
+      src: "/images/blog/blog-mid-13.jpg",
       alt: "Illustration about keeping human personality when using AI",
     },
     {

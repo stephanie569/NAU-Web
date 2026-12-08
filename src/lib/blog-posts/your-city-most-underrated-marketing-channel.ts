@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-38-city-channel.jpg",
+      src: "/images/blog/blog-mid-60.jpg",
       alt: "Using your city as an underrated marketing channel",
     },
     {

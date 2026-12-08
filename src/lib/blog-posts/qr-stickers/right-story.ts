@@ -59,7 +59,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-65-story-before-logo.jpg",
+      src: "/images/blog/blog-mid-72.jpg",
       alt: "Brand story framework before visual identity",
     },
     {

@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-57-launch-fail.jpg",
+      src: "/images/blog/blog-mid-39.jpg",
       alt: "Launch post-mortem notes focusing on offer clarity before channels",
     },
     {

@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-28-customer-journey.jpg",
+      src: "/images/blog/blog-mid-26.jpg",
       alt: "Customer journey belief stages diagram",
     },
     {

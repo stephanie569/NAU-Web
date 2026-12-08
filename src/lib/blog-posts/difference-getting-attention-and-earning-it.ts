@@ -58,7 +58,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-64-earn-attention.jpg",
+      src: "/images/blog/blog-mid-12.jpg",
       alt: "Getting attention vs earning durable belief",
     },
     {

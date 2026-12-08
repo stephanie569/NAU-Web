@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-27-landing-review.jpg",
+      src: "/images/blog/blog-mid-33.jpg",
       alt: "Landing page helping versus hurting review",
     },
     {

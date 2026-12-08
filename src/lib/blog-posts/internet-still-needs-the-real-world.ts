@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-67-real-world-needs.jpg",
+      src: "/images/blog/blog-mid-32.jpg",
       alt: "Real-world proof feeding digital belief",
     },
     {

@@ -63,7 +63,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-59-five-questions-feature.jpg",
+      src: "/images/blog/blog-mid-03.jpg",
       alt: "Five questions to ask before building another feature",
     },
     {

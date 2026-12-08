@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-44-start-with-walk.jpg",
+      src: "/images/blog/blog-mid-41.jpg",
       alt: "Field notes from a walk used to brief a campaign",
     },
     {

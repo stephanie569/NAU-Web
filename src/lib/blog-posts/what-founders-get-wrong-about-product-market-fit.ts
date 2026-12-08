@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-07-pmf-wrong.jpg",
+      src: "/images/blog/blog-mid-53.jpg",
       alt: "What product brands get wrong about product-market fit",
     },
     {

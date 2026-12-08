@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-69-footprints.jpg",
+      src: "/images/blog/blog-mid-21.jpg",
       alt: "Illustration of marketing footprints versus impressions",
     },
     {

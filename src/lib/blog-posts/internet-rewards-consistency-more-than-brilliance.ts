@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-48-consistency.jpg",
+      src: "/images/blog/blog-mid-31.jpg",
       alt: "Consistency versus one-hit publishing",
     },
     {

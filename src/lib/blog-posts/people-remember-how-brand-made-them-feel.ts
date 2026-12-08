@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-70-how-brand-felt.jpg",
+      src: "/images/blog/blog-mid-44.jpg",
       alt: "Brand memory built from feeling, not post volume",
     },
     {

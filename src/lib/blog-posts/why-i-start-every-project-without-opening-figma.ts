@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-13-no-figma.jpg",
+      src: "/images/blog/blog-mid-57.jpg",
       alt: "Starting projects with strategy before opening Figma",
     },
     {

@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-42-small-budgets.jpg",
+      src: "/images/blog/blog-mid-49.jpg",
       alt: "Small budget creative marketing framework illustration",
     },
     {

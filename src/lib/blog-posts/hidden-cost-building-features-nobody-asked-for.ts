@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-08-features.jpg",
+      src: "/images/blog/blog-mid-24.jpg",
       alt: "Illustration of the hidden cost of unused features",
     },
     {

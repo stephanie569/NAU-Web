@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-58-first-customer.jpg",
+      src: "/images/blog/blog-mid-17.jpg",
       alt: "Illustration of learning from a first customer",
     },
     {

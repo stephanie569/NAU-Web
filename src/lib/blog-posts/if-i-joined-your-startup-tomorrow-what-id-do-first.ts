@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-10-joined.jpg",
+      src: "/images/blog/blog-mid-29.jpg",
       alt: "Day-one product brand diagnostic checklist",
     },
     {

@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-68-conversation-first.jpg",
+      src: "/images/blog/blog-mid-40.jpg",
       alt: "Campaign planning that starts with customer conversations",
     },
     {

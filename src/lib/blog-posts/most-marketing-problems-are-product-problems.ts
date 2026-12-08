@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-63-marketing-product-problems.jpg",
+      src: "/images/blog/blog-mid-38.jpg",
       alt: "Marketing symptoms mapped to product causes",
     },
     {

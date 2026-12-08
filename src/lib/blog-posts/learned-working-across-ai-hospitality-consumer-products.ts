@@ -65,7 +65,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-16-ai-hospitality.jpg",
+      src: "/images/blog/blog-mid-35.jpg",
       alt: "Cross-category product brand lessons",
     },
     {

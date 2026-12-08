@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-06-reposition.jpg",
+      src: "/images/blog/blog-mid-27.jpg",
       alt: "Repositioning workout diagram",
     },
     {

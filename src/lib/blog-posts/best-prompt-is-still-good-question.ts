@@ -58,7 +58,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-54-good-question.jpg",
+      src: "/images/blog/blog-mid-08.jpg",
       alt: "Better questions beat prompt engineering tricks",
     },
     {

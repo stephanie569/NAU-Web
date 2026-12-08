@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-22-double-conversion.jpg",
+      src: "/images/blog/blog-mid-52.jpg",
       alt: "Three website changes that lift conversion without a redesign",
     },
     {

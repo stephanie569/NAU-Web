@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-11-ten-years.jpg",
+      src: "/images/blog/blog-mid-50.jpg",
       alt: "Lessons from ten years building and launching products",
     },
     {

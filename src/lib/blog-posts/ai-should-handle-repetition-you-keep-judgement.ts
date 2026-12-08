@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-55-repetition-judgement.jpg",
+      src: "/images/blog/blog-mid-02.jpg",
       alt: "Divide AI work: automate repetition, protect judgement",
     },
     {

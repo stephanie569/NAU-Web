@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-02-budget.jpg",
+      src: "/images/blog/blog-mid-04.jpg",
       alt: "Five questions before spending a £10k marketing budget",
     },
     {

@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-39-real-world.jpg",
+      src: "/images/blog/blog-mid-58.jpg",
       alt: "Why digital marketing still needs real-world experiences",
     },
     {

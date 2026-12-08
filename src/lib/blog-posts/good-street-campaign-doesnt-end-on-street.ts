@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-40-street-to-phone.jpg",
+      src: "/images/blog/blog-mid-22.jpg",
       alt: "Illustration of a street campaign bridging to phone",
     },
     {

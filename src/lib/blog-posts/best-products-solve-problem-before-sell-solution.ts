@@ -58,7 +58,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-56-solve-problem.jpg",
+      src: "/images/blog/blog-mid-07.jpg",
       alt: "Sell the problem first, then the solution",
     },
     {

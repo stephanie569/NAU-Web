@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-05-mistake.jpg",
+      src: "/images/blog/blog-mid-37.jpg",
       alt: "Amplifying an unclear offer versus fixing positioning first",
     },
     {

@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-19-not-marketing.jpg",
+      src: "/images/blog/blog-mid-19.jpg",
       alt: "Illustration about needing clarity instead of more marketing",
     },
     {

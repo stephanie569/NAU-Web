@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-30-start-here.jpg",
+      src: "/images/blog/blog-mid-30.jpg",
       alt: "Growth diagnostic sequence diagram",
     },
     {

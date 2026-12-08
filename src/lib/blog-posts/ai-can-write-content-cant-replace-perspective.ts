@@ -59,7 +59,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-51-ai-perspective.jpg",
+      src: "/images/blog/blog-mid-01.jpg",
       alt: "AI can draft content; perspective remains the scarce advantage",
     },
     {

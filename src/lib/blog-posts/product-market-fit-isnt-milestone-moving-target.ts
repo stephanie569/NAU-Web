@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-60-pmf-moving.jpg",
+      src: "/images/blog/blog-mid-46.jpg",
       alt: "Product-market fit as a moving target, not a certificate",
     },
     {

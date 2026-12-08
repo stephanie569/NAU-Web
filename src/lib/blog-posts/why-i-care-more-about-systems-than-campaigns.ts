@@ -55,7 +55,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-18-systems.jpg",
+      src: "/images/blog/blog-mid-56.jpg",
       alt: "Systems that compound versus one-hit campaigns",
     },
     {

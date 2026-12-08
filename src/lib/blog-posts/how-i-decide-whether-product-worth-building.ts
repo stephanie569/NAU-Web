@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-14-worth-building.jpg",
+      src: "/images/blog/blog-mid-25.jpg",
       alt: "Illustration of deciding whether a product is worth building",
     },
     {

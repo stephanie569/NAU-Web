@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-65-story-before-logo.jpg",
+      src: "/images/blog/blog-mid-14.jpg",
       alt: "Illustration of product story coming before logo design",
     },
     {

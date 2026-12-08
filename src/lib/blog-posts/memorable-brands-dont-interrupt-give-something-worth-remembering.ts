@@ -65,7 +65,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-45-memorable-brands.jpg",
+      src: "/images/blog/blog-mid-36.jpg",
       alt: "Brand moment worth remembering",
     },
     {

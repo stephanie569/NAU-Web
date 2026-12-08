@@ -59,7 +59,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-66-dont-ask-share.jpg",
+      src: "/images/blog/blog-mid-06.jpg",
       alt: "Design moments worth sharing instead of asking for shares",
     },
     {

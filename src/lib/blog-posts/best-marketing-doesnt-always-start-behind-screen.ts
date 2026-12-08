@@ -59,7 +59,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-36-offline-marketing.jpg",
+      src: "/images/blog/blog-mid-05.jpg",
       alt: "Marketing campaigns that start offline before the screen",
     },
     {

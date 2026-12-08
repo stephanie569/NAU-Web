@@ -64,7 +64,7 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/blog/blog-61-better-tomorrow.jpg",
+      src: "/images/blog/blog-mid-42.jpg",
       alt: "Progress-led messaging versus feature packing lists",
     },
     {
