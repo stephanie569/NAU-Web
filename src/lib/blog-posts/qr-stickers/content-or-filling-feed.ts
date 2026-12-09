@@ -59,8 +59,8 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/qr-stickers/content-or-filling-feed.jpg",
-      alt: "NAU sticker asking if you are making content or filling a feed",
+      src: "/images/blog/blog-mid-77.jpg",
+      alt: "Founder planning a content series in a notebook with the phone face-down",
     },
     {
       type: "h2",

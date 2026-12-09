@@ -69,8 +69,8 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/qr-stickers/where-losing-customers.jpg",
-      alt: "NAU sticker asking where customers are being lost",
+      src: "/images/blog/blog-mid-80.jpg",
+      alt: "Empty outdoor checkout path with an abandoned basket, a metaphor for drop-off",
     },
     {
       type: "h2",

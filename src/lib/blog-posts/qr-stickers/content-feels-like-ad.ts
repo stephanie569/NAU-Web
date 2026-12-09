@@ -63,8 +63,8 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/qr-stickers/content-feels-like-ad.jpg",
-      alt: "NAU sticker asking why content feels like an ad",
+      src: "/images/blog/blog-mid-76.jpg",
+      alt: "Creator filming a candid outdoor conversation instead of a hard-sell product ad",
     },
     {
       type: "h2",

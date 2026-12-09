@@ -59,8 +59,8 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/qr-stickers/videos-views-not-buyers.jpg",
-      alt: "NAU sticker about videos getting views but not buyers",
+      src: "/images/blog/blog-mid-79.jpg",
+      alt: "Person watching a video on their phone beside an unused product at an outdoor stall",
     },
     {
       type: "h2",

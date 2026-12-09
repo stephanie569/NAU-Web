@@ -59,8 +59,8 @@ const post: BlogPost = {
     },
     {
       type: "image",
-      src: "/images/qr-stickers/limiting-growth.jpg",
-      alt: "NAU sticker asking what limits product growth",
+      src: "/images/blog/blog-mid-78.jpg",
+      alt: "Hikers paused at a blocked mountain trail, a metaphor for growth bottlenecks",
     },
     {
       type: "h2",
