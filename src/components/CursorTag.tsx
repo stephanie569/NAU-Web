@@ -5,14 +5,12 @@ import { useEffect, useRef, useState } from "react";
 export const CURSOR_TAG_CAUGHT_EVENT = "nau:cursor-caught";
 
 type CursorTagProps = {
-  label?: string;
   caughtLabel?: string;
 };
 
 const CAUGHT_MS = 2800;
 
 export function CursorTag({
-  label = "You",
   caughtLabel = "Ha, ha, I got you!",
 }: CursorTagProps) {
   const tagRef = useRef<HTMLDivElement>(null);
@@ -94,8 +92,6 @@ export function CursorTag({
         caught && inside ? "opacity-100" : "opacity-0"
       }`}
     >
-      <span className="font-semibold">{label}</span>
-      <span className="text-[#0a0a0a]/55"> — </span>
       {caughtLabel}
     </div>
   );
