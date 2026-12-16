@@ -81,15 +81,15 @@ function HeroProfileCard() {
   );
 }
 
-const DODGE_MS = 2000;
+const DODGE_MS = 500;
 const DODGE_RANGE = 140;
 const DODGE_MAX = 90;
 const DODGE_EDGE = 12;
 
 function DodgingProfileCard() {
   const ref = useRef<HTMLDivElement>(null);
-  const x = useSpring(0, { stiffness: 260, damping: 22 });
-  const y = useSpring(0, { stiffness: 260, damping: 22 });
+  const x = useSpring(0, { stiffness: 420, damping: 32 });
+  const y = useSpring(0, { stiffness: 420, damping: 32 });
 
   useEffect(() => {
     const card = ref.current;
@@ -175,7 +175,7 @@ export function HeroCard() {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
           >
             <h1 className="m-0 leading-none">
               <span className="sr-only">nau studio</span>
@@ -190,7 +190,7 @@ export function HeroCard() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.65 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            transition={{ duration: 0.5 }}
             className="hidden w-full items-center justify-between px-2 md:flex lg:px-10"
           >
             {Array.from({ length: 4 }).map((_, i) => (
@@ -204,8 +204,7 @@ export function HeroCard() {
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.8,
-                delay: 0.35,
+                duration: 0.5,
                 ease: [0.25, 0.1, 0.25, 1],
               }}
               className="max-w-md lg:max-w-xl"
@@ -221,8 +220,7 @@ export function HeroCard() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.75,
-                delay: 0.55,
+                duration: 0.5,
                 ease: [0.25, 0.1, 0.25, 1],
               }}
               className="justify-self-start lg:justify-self-end"
