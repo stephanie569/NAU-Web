@@ -7,12 +7,13 @@ import { PageBottomCTA } from "@/components/PageBottomCTA";
 /** CTA + footer as one dark closeout that fills a viewport. */
 export function SiteCloseout() {
   const pathname = usePathname();
+  if (pathname === "/product" || pathname.startsWith("/product/")) return null;
+
   const hideCta =
     pathname === "/" ||
     pathname === "/contact" ||
     pathname === "/studio" ||
     pathname === "/films" ||
-    pathname === "/management" ||
     pathname.startsWith("/legal");
 
   return (

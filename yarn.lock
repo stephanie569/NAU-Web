@@ -107,6 +107,11 @@
   resolved "https://registry.npmjs.org/@fontsource/caveat/-/caveat-5.3.1.tgz"
   integrity sha512-iLWolDy4/kxYfQBOOfiTDNqTCKuGon5sU29GDXPyYJbR3FZABOpjQf+FTnEFhv7yCIY6klQZ1ex6oBi3umnSsQ==
 
+"@fontsource/chewy@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.npmjs.org/@fontsource/chewy/-/chewy-5.3.1.tgz"
+  integrity sha512-F12FV6oefp5jfTgac9rYHjG6e1SvKdUMPNuKoKtCVswYQr1j75Bt56QQ3r3XFzOhuN3YaCRvLq0vLxSzVtQwUQ==
+
 "@fontsource/courier-prime@^5.3.1":
   version "5.3.1"
   resolved "https://registry.npmjs.org/@fontsource/courier-prime/-/courier-prime-5.3.1.tgz"

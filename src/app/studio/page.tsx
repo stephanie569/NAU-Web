@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { BlogPreviewSection } from "@/components/BlogPreviewSection";
+import { ServicesSection } from "@/components/ServicesSection";
 import { ClientsSection } from "@/components/ClientsSection";
 import { NauButton } from "@/components/NauButton";
 import { NauLogoMark } from "@/components/NauLogoMark";
@@ -302,6 +303,8 @@ export default function StudioPage() {
           </div>
         </div>
       </section>
+
+      <ServicesSection />
 
       <BlogPreviewSection />
 

@@ -106,6 +106,8 @@ export function Header() {
   const barDark = menuOpen ? false : isDark;
   const ink = barDark ? "text-white" : "text-[#0a0a0a]";
 
+  if (pathname === "/product" || pathname.startsWith("/product/")) return null;
+
   const menuLinks = showHome
     ? [{ href: "/", label: "Home" }, ...primaryNavLinks]
     : primaryNavLinks;
@@ -185,7 +187,7 @@ export function Header() {
   return (
     <header
       className={`sticky top-0 z-50 transition-colors duration-300 ${
-        barDark ? "bg-[#0a0a0a]" : "bg-[#f5f5f5]"
+        barDark ? "bg-[#0a0a0a]" : pathname === "/product" ? "bg-white" : "bg-[#f5f5f5]"
       }`}
     >
       <div className="px-6 md:px-9">

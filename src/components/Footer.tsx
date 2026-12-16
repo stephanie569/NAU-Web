@@ -148,8 +148,8 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/management" className={navLinkClass}>
-                    Management
+                  <Link href="/product" className={navLinkClass}>
+                    Product
                   </Link>
                 </li>
               </ul>

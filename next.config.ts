@@ -7,6 +7,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/moodboard",
+        destination: "/product",
+        permanent: false,
+      },
+      {
+        source: "/moodboard/:path*",
+        destination: "/product/:path*",
+        permanent: false,
+      },
+      {
         source: "/blog",
         destination: "/essays",
         permanent: true,
@@ -47,6 +57,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "framerusercontent.com",
+      },
+      {
+        protocol: "https",
+        hostname: "image-cdn.hypb.st",
       },
     ],
   },
