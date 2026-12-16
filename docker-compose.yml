@@ -28,6 +28,9 @@ services:
       SMTP_PASS: ${SMTP_PASS:-}
       CONTACT_FROM: ${CONTACT_FROM:-info@naustudio.org}
       CONTACT_TO: ${CONTACT_TO:-info@naustudio.org}
+      # The Instagram stats on /product/health. Empty shows "not connected".
+      INSTAGRAM_ACCESS_TOKEN: ${INSTAGRAM_ACCESS_TOKEN:-}
+      INSTAGRAM_USER_ID: ${INSTAGRAM_USER_ID:-}
     healthcheck:
       test:
         [
