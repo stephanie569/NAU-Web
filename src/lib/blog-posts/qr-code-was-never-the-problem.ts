@@ -7,7 +7,7 @@ const post: BlogPost = {
     "QR codes are doors. Context, promise, and what happens after the scan matter more than the technology.",
   date: "July 31, 2026",
   category: "Content",
-  image: "/images/blog/blog-43-qr-code.jpg",
+  image: "/images/blog/memes/topic.jpg",
   metaDescription:
     "The QR code was never the problem. Context, promise, placement, and post-scan design matter far more than the scanning technology.",
   relatedSlugs: [

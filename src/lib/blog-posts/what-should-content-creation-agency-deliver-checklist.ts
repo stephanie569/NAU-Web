@@ -8,7 +8,7 @@ const post: BlogPost = {
     "Videos are the visible part. The strategy, rights and files underneath are what you are actually paying for.",
   date: "November 26, 2026",
   category: "Content",
-  image: "/images/blog/blog-77-agency-checklist.jpg",
+  image: "/images/blog/memes/nextlist.jpg",
   metaDescription:
     "What should a content creation agency deliver? Checklist: strategy, scripts, files, rights, revisions, plan — plus when platforms or freelancers beat an agency.",
   relatedSlugs: [

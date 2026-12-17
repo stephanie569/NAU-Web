@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Most drop-off is not a bug. It is a story that stopped making sense. How to find the stuck step and fix it.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/qr-stickers/where-users-getting-stuck.jpg",
+  image: "/images/blog/memes/halp.jpg",
   metaDescription:
     "Where users get stuck in product journeys: good vs bad diagnosis, funnel examples, and practical fixes.",
   content: [

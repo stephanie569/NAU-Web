@@ -7,7 +7,7 @@ const post: BlogPost = {
     "No ad budget is not a launch plan. Sixty days of deliberate organic work is.",
   date: "November 27, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-76-no-ad-budget.jpg",
+  image: "/images/blog/memes/monday.jpg",
   metaDescription:
     "How to launch a product with no ad budget: a week-by-week 60-day organic plan, proof tools to check demand, and free/paid alternatives to a studio.",
   relatedSlugs: [

@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Build anticipation, proof and distribution before you hit publish. Bad vs good launch timing and a pre-launch sequence.",
   date: "August 26, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-62-before-launch.jpg",
+  image: "/images/blog/memes/delay.jpg",
   metaDescription:
     "Your launch campaign starts long before launch day. How to build anticipation, proof and distribution before you hit publish, with bad vs good patterns and a practical sequence.",
   content: [

@@ -59,10 +59,10 @@ export function ProductLinkField() {
 
   return (
     <div className="w-full text-left">
-      <p className="max-w-[18rem] text-[1.25rem] leading-snug font-medium tracking-[-0.03em] text-[#1c1c1c] sm:text-[1.4rem]">
+      <p className="max-w-[22rem] text-[1.25rem] leading-snug font-medium tracking-[-0.03em] text-[#1c1c1c] sm:max-w-[26rem] sm:text-[1.4rem]">
         Drop a product link.
         <br />
-        Don’t panic. It’s only a URL.
+        Don’t panic. It’s only ten videos of you that the world will look at.
       </p>
       <form
         className="mt-5 text-left"

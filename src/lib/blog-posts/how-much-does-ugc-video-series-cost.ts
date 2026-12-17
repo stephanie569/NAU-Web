@@ -7,7 +7,7 @@ const post: BlogPost = {
     "The price of a UGC video is easy to find. The cost of one that doesn't sell is harder to see.",
   date: "December 1, 2026",
   category: "Content",
-  image: "/images/blog/blog-72-ugc-cost.jpg",
+  image: "/images/blog/memes/shopping.jpg",
   metaDescription:
     "How much does a UGC video series cost? What drives the price (volume, strategy, rights, samples), where freelancers and platforms fit, and a real €1,000 full-cycle package example — with sources.",
   relatedSlugs: [

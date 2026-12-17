@@ -12,6 +12,7 @@ import {
   getRelatedPosts,
   type BlogBlock,
 } from "@/lib/blog";
+import { memeCredits } from "@/lib/blog-meme-credits";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -300,15 +301,36 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </article>
 
-      <div className="relative aspect-[21/9] w-full bg-surface">
-        <Image
-          src={post.image}
-          alt={post.title}
-          fill
-          className="object-cover"
-          priority
-          sizes="100vw"
-        />
+      <div className="bg-[#f5f5f5]">
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-3xl">
+          <Image
+            src={post.image}
+            alt={post.title}
+            fill
+            className="object-contain"
+            priority
+            sizes="(max-width: 768px) 100vw, 768px"
+          />
+        </div>
+        {memeCredits[post.image] ? (
+          <p className="mx-auto max-w-3xl px-6 py-2 text-[11px] leading-relaxed text-[#0a0a0a]/45">
+            {memeCredits[post.image].title} by {memeCredits[post.image].author}
+            {" · "}
+            <a
+              href={memeCredits[post.image].source}
+              className="underline underline-offset-2"
+            >
+              source
+            </a>
+            {" · "}
+            <a
+              href={memeCredits[post.image].licenseUrl}
+              className="underline underline-offset-2"
+            >
+              {memeCredits[post.image].license}
+            </a>
+          </p>
+        ) : null}
       </div>
 
       <section className="py-20 md:py-28">

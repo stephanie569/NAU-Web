@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A rapid-audit format: the conversion issues that usually appear in the first five minutes, and a prioritised fix order.",
   date: "June 30, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-25-five-minutes.jpg",
+  image: "/images/blog/memes/calm.jpg",
   metaDescription:
     "Five-minute website audit for startups: messaging, CTA, proof, and mobile issues, with bad vs good patterns and a fix checklist.",
   content: [

@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Unused features waste more than sprint time. They slow onboarding, confuse positioning, and make every future decision more expensive.",
   date: "July 20, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-08-features.jpg",
+  image: "/images/blog/memes/notbroken.jpg",
   metaDescription:
     "The hidden costs of unused features: complexity, slower onboarding, weaker positioning, with a bad vs good build filter and action steps.",
   content: [

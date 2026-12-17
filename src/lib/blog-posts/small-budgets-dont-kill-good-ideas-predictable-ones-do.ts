@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Creative marketing frameworks for founders who cannot outspend the competition but can out-think them.",
   date: "August 1, 2026",
   category: "Content",
-  image: "/images/blog/blog-42-small-budgets.jpg",
+  image: "/images/blog/memes/badidea.jpg",
   metaDescription:
     "Small budgets do not kill good ideas. Predictable ones do. Frameworks for founders who cannot outspend competitors but can out-think them.",
   content: [

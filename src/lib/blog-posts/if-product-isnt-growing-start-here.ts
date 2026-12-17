@@ -7,7 +7,7 @@ const post: BlogPost = {
     "When growth stalls, diagnose clarity, activation, proof and retention before you buy more distribution.",
   date: "June 24, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-30-start-here.jpg",
+  image: "/images/blog/memes/halp.jpg",
   metaDescription:
     "If your product is not growing, start with clarity, activation, proof and retention, not more channels. A practical diagnostic with bad vs good responses.",
   content: [

@@ -6,7 +6,7 @@ const post: BlogPost = {
   excerpt: "A checklist for stopping roadmap theatre before it ships.",
   date: "August 29, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-59-five-questions-feature.jpg",
+  image: "/images/blog/memes/notbroken.jpg",
   metaDescription:
     "Five questions to ask before building another feature: pain evidence, who benefits, opportunity cost, first-win path, and kill criteria, to stop roadmap theatre.",
   content: [

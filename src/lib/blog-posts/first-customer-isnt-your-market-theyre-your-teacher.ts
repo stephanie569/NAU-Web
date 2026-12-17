@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Treat early buyers as a curriculum, not a crowd to scale. Extract the lesson before you industrialise the anecdote.",
   date: "August 30, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-58-first-customer.jpg",
+  image: "/images/blog/memes/seeyou.jpg",
   metaDescription:
     "Why your first customer is a teacher not a market: bad vs good early-revenue habits, examples, and a practical interview curriculum.",
   content: [

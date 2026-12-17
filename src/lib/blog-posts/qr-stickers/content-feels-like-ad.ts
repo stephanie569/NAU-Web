@@ -7,7 +7,7 @@ const post: BlogPost = {
     "When every post sells, nothing earns attention. How to spot ad-like content, and what to make instead.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/qr-stickers/content-feels-like-ad.jpg",
+  image: "/images/blog/memes/evul.jpg",
   metaDescription:
     "Why brand content feels like an ad, with good and bad examples, and practical fixes for product brands.",
   content: [

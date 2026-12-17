@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Observing people in the wild beats another analytics dashboard when you need campaign truth.",
   date: "July 30, 2026",
   category: "Content",
-  image: "/images/blog/blog-44-start-with-walk.jpg",
+  image: "/images/blog/memes/house.jpg",
   metaDescription:
     "Why your next marketing campaign should start with a walk. Field observation, real behaviour, and why watching people beats another analytics dashboard.",
   content: [

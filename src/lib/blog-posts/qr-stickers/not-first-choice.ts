@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Second choice is a positioning problem. How to stop being comparable and start being obvious.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/qr-stickers/not-first-choice.jpg",
+  image: "/images/blog/memes/unhappy.jpg",
   metaDescription:
     "Why your product is not first choice: good vs bad positioning, examples, and a practical fix.",
   content: [

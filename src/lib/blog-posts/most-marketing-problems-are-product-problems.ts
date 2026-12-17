@@ -7,7 +7,7 @@ const post: BlogPost = {
     "When growth stalls, check the offer before you check the calendar. Bad vs good diagnoses and a fix sequence.",
   date: "August 25, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-63-marketing-product-problems.jpg",
+  image: "/images/blog/memes/wut.jpg",
   metaDescription:
     "Most marketing problems are product problems in disguise. Diagnose the offer, clarity and experience before you blame the campaign calendar.",
   content: [

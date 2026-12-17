@@ -17,15 +17,6 @@ function CardPlusIcon() {
   );
 }
 
-function FeaturedPlusIcon() {
-  return (
-    <span className="relative block h-3 w-3">
-      <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-white" />
-      <span className="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-white" />
-    </span>
-  );
-}
-
 function BlogCard({
   post,
 }: {
@@ -70,24 +61,20 @@ function FeaturedBlogCard() {
   return (
     <Link
       href={`/essays/${blogFeaturedPost.slug}`}
-      className="group relative block min-h-[340px] overflow-hidden rounded-[14px] border border-white/10 md:col-span-2 md:min-h-[360px] lg:col-span-2"
+      className="group flex min-h-[340px] flex-col overflow-hidden rounded-[14px] border border-white/10 bg-[#f5f5f5] md:col-span-2 md:min-h-[360px] lg:col-span-2"
     >
-      <Image
-        src={blogFeaturedPost.image}
-        alt={featuredTitle}
-        fill
-        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-        sizes="(max-width: 768px) 100vw, 50vw"
-      />
-      <div className="absolute inset-0 bg-[#0a0a0a]/35" />
-
-      <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-7">
-        <div className="flex items-start justify-between gap-4">
-          <NauLogoMark size="xs" className="text-white" />
-          <FeaturedPlusIcon />
-        </div>
-
-        <p className="self-end text-right text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.06em] text-white">
+      <div className="relative min-h-[220px] flex-1">
+        <Image
+          src={blogFeaturedPost.image}
+          alt={featuredTitle}
+          fill
+          className="object-contain"
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+      </div>
+      <div className="flex items-end justify-between gap-4 bg-[#0a0a0a] p-6 md:p-7">
+        <NauLogoMark size="xs" className="text-white" />
+        <p className="text-right text-[clamp(1.35rem,2.2vw,1.85rem)] leading-[1.05] font-semibold tracking-[-0.06em] text-white">
           {featuredTitle}
         </p>
       </div>

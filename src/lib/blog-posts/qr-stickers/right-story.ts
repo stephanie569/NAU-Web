@@ -7,7 +7,7 @@ const post: BlogPost = {
     "The right story is the one customers repeat without slides. How to spot a wrong story and rebuild a coherent one.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/qr-stickers/right-story.jpg",
+  image: "/images/blog/memes/topic.jpg",
   metaDescription:
     "Is your brand telling the right story? Good vs bad narrative coherence, examples, and a rebuild checklist.",
   content: [

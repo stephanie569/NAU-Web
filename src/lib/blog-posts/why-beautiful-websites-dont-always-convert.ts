@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Aesthetics can earn attention. Conversion needs comprehension, trust, and a clear next step. Design for decisions, not decoration.",
   date: "July 19, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-09-beautiful.jpg",
+  image: "/images/blog/memes/unhappy.jpg",
   metaDescription:
     "Why beautiful startup websites fail to convert, and how clarity, proof, CTA design, speed, and accessibility outperform visual polish alone.",
   content: [

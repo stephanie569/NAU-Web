@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Shoot later. Listen first. Capture vernacular and objections, then make creative that already knows what to say.",
   date: "August 20, 2026",
   category: "Content",
-  image: "/images/blog/blog-68-conversation-first.jpg",
+  image: "/images/blog/memes/gimme.jpg",
   metaDescription:
     "Why your next campaign should begin with a conversation, not a camera. Listen in the wild first, then shoot creative that already knows what to say.",
   content: [

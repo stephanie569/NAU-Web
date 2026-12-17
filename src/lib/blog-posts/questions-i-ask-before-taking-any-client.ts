@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Five fit questions that protect both sides from polite failure before research or launch work begins.",
   date: "July 9, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-17-client-questions.jpg",
+  image: "/images/blog/memes/bizness.jpg",
   metaDescription:
     "The questions I ask before taking a product brand client: decision, learning, authority, willingness to cut, and success in 30 and 90 days.",
   content: [

@@ -7,7 +7,7 @@ const post: BlogPost = {
     "When the fix isn't another campaign, it's research, positioning, and a story the product can keep.",
   date: "July 7, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/blog-19-not-marketing.jpg",
+  image: "/images/blog/memes/bizness.jpg",
   metaDescription:
     "What product brands actually need instead of more marketing: clarity, positioning, and go-to-market that matches the product.",
   content: [

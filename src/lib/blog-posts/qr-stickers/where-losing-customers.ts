@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Churn has an address. Find the broken promise, then fix that moment instead of blaming the quarter.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/qr-stickers/where-losing-customers.jpg",
+  image: "/images/blog/memes/sad.jpg",
   metaDescription:
     "Where you lose customers: good vs bad retention diagnosis, examples, and a practical recovery plan.",
   content: [

@@ -30,6 +30,7 @@ export const footerNavLinks = [...primaryNavLinks];
 export const socialLinks = [
   { href: "https://www.linkedin.com/in/stefani-dimitrova", label: "LinkedIn" },
   { href: "https://www.tiktok.com/", label: "TikTok" },
+  { href: "https://www.youtube.com/@nau_studio-m9q", label: "YouTube" },
 ];
 
 export const services = [

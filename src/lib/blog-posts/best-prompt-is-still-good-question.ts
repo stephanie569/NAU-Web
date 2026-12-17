@@ -6,7 +6,7 @@ const post: BlogPost = {
   excerpt: "Why curiosity will outlast prompt engineering.",
   date: "August 14, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/blog-54-good-question.jpg",
+  image: "/images/blog/memes/grammar.jpg",
   metaDescription:
     "Prompt engineering tricks fade. Curiosity and good questions remain the durable skill for research, strategy, and useful AI-assisted work.",
   content: [

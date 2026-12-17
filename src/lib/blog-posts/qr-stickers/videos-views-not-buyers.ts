@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Views measure attention. Revenue measures fit. How to stop confusing the two, with fixes that actually convert.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/qr-stickers/videos-views-not-buyers.jpg",
+  image: "/images/blog/memes/wut.jpg",
   metaDescription:
     "Why videos get views but not buyers: good vs bad creative strategies, metrics, and solutions for product brands.",
   content: [

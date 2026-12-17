@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Value hidden in features is value that does not sell. How to make outcomes visible, with good and bad examples.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/qr-stickers/customers-see-value.jpg",
+  image: "/images/blog/memes/cheez.jpg",
   metaDescription:
     "Can customers see your value? Good vs bad value presentation, examples, and a practical visibility fix.",
   content: [
