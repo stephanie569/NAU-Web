@@ -37,6 +37,20 @@ function ClientsIcon() {
   );
 }
 
+function LockIcon() {
+  return (
+    <svg viewBox="0 0 18 18" aria-hidden className="h-[18px] w-[18px]" fill="none">
+      <rect x="3.5" y="8" width="11" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M6 8V5.8a3 3 0 0 1 6 0V8"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 const pages = [
   {
     href: "/product",
@@ -90,7 +104,7 @@ export function MoodboardNav() {
       >
         <NauLogoMark size="xs" className="text-[1.35rem] text-white" />
       </button>
-      <nav className={`flex flex-col gap-1 ${collapsed ? "items-center" : ""}`}>
+      <nav className={`flex flex-1 flex-col gap-1 ${collapsed ? "items-center" : ""}`}>
         {pages.map((page) => {
           const current = page.active(pathname);
           const Icon = page.icon;
@@ -111,6 +125,23 @@ export function MoodboardNav() {
           );
         })}
       </nav>
+      <form
+        action="/api/product/lock"
+        method="post"
+        className={`mt-auto pt-4 ${collapsed ? "flex justify-center" : ""}`}
+      >
+        <button
+          type="submit"
+          aria-label="Lock product area"
+          title="Lock"
+          className={`flex items-center rounded-xl text-[14px] font-semibold tracking-[-0.03em] text-white/45 hover:bg-white/10 hover:text-white ${
+            collapsed ? "h-10 w-10 justify-center" : "gap-2.5 px-3 py-2.5"
+          }`}
+        >
+          <LockIcon />
+          {collapsed ? null : "Lock"}
+        </button>
+      </form>
     </aside>
   );
 }
