@@ -898,6 +898,7 @@ function AudienceCard({
   onOpen,
 }: {
   person: {
+    id?: string;
     name: string;
     age?: number;
     city: string;
@@ -905,9 +906,14 @@ function AudienceCard({
     pain?: string;
     solves?: string;
     neglected?: boolean;
+    portrait?: string;
   };
   onOpen: () => void;
 }) {
+  const photo = portraitFor(person.name, {
+    portrait: person.portrait,
+    id: person.id || person.name,
+  });
   return (
     <button
       type="button"
@@ -925,13 +931,7 @@ function AudienceCard({
             </span>
           ) : null}
           <span className="flex h-10 w-10 overflow-hidden rounded-full bg-white">
-            {portraitFor(person.name) ? (
-              <img src={portraitFor(person.name)} alt="" className="h-full w-full object-cover object-center" />
-            ) : (
-              <span className="flex h-full w-full items-center justify-center text-[13px] font-semibold">
-                {person.name.slice(0, 1)}
-              </span>
-            )}
+            <img src={photo} alt="" className="h-full w-full object-cover object-center" />
           </span>
         </span>
         <span className="min-w-0">

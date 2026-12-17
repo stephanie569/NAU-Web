@@ -121,6 +121,8 @@ export type SheetPersona = {
   traits?: string[];
   neglected?: boolean;
   watches?: string;
+  portrait?: string;
+  geography?: string;
   references?: PersonaReference[];
 };
 

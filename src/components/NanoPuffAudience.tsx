@@ -33,6 +33,8 @@ type Persona = {
   elseDoes?: string;
   income?: string;
   dreams?: string;
+  geography?: string;
+  portrait?: string;
   watches?: string;
   references?: { title: string; place: string; kind: string; url: string; image: string }[];
 };
@@ -184,12 +186,25 @@ const PORTRAITS: Record<string, string> = {
   "ayo adeyemi": "/images/moodboard/personas/ayo-adeyemi.jpg?v=1",
 };
 
-export function portraitFor(name: string) {
-  return PORTRAITS[name.trim().toLowerCase()];
+/** Prefer a stored portrait, then a known photo, then a unique generated face. */
+export function portraitFor(
+  name: string,
+  options?: { portrait?: string; id?: string },
+) {
+  if (options?.portrait) return options.portrait;
+  const known = PORTRAITS[name.trim().toLowerCase()];
+  if (known) return known;
+  const seed = encodeURIComponent((options?.id || name).trim().toLowerCase() || "persona");
+  return `https://api.dicebear.com/9.x/notionists/png?seed=${seed}&size=256`;
 }
 
-const LIFE: Record<string, Pick<Persona, "work" | "friends" | "elseDoes" | "income" | "dreams">> = {
+const LIFE: Record<
+  string,
+  Pick<Persona, "work" | "friends" | "elseDoes" | "income" | "dreams" | "geography">
+> = {
   "ayo adeyemi": {
+    geography:
+      "Lives in London, United Kingdom. Weekdays stay inside the city. Weekends she leaves town when she can, for a ridge or a short trail within a few hours.",
     work: "Account coordinator at a small studio in Hackney. Four days in the office, one at home.",
     friends: "Three friends from university, still in house shares. One rides with her on Sundays. They send each other things they would actually wear.",
     elseDoes: "Rides to work, climbs indoors on Thursdays, and gets to a crag on Saturday when the forecast holds.",
@@ -197,6 +212,8 @@ const LIFE: Record<string, Pick<Persona, "work" | "friends" | "elseDoes" | "inco
     dreams: "A room of her own, and one trip a year where the kit she already has is enough.",
   },
   "mira kovacs": {
+    geography:
+      "Lives in Sofia, Bulgaria. Works in the city through the week. On good weekends she drives to nearby rocks or further into the mountains with friends from the gym.",
     work: "Junior designer at a small studio in Sofia. The gym is on the way home.",
     friends: "The regulars from her climbing gym. They share a car to the rocks and split petrol.",
     elseDoes: "Boulders after work. Drives out for the weekend when the forecast turns.",
@@ -204,6 +221,8 @@ const LIFE: Record<string, Pick<Persona, "work" | "friends" | "elseDoes" | "inco
     dreams: "A season in the mountains without borrowing anyone’s jacket.",
   },
   "lena berg": {
+    geography:
+      "Based in Innsbruck, Austria. Most of her work sits in the Alps. She moves between valleys and mountain towns more than between big cities.",
     work: "Freelance mountain guide in Innsbruck. Summers on rock, winters on ski days.",
     friends: "Other guides, and a few clients who book her again. They share huts more than group chats.",
     elseDoes: "Guides, skis, and mends her own kit instead of replacing it.",
@@ -240,6 +259,8 @@ export function AudienceDialog({
     elseDoes?: string;
     income?: string;
     dreams?: string;
+    geography?: string;
+    portrait?: string;
     watches?: string;
     references?: { title: string; place: string; kind: string; url: string; image: string }[];
   };
@@ -277,6 +298,8 @@ export function AudienceDialog({
     elseDoes: person.elseDoes || life?.elseDoes,
     income: person.income || life?.income,
     dreams: person.dreams || life?.dreams,
+    geography: person.geography || life?.geography,
+    portrait: person.portrait || base.portrait,
     watches: person.watches || base.watches,
     references: person.references?.length ? person.references : base.references,
   };
@@ -406,6 +429,7 @@ function PersonaCard({
         <p className="mt-3 text-[16px] leading-snug font-medium tracking-[-0.03em]">
           {persona.line}
         </p>
+        {persona.geography ? <ProfileBlock label="Geography" text={persona.geography} /> : null}
         {persona.pain ? <ProfileBlock label="Pain" text={persona.pain} /> : null}
         {persona.solves ? <ProfileBlock label="The problem this solves" text={persona.solves} /> : null}
         {persona.habits?.length ? <ProfileList label="Buying habits" items={persona.habits} /> : null}
@@ -493,97 +517,15 @@ function ProfileList({ label, items }: { label: string; items: string[] }) {
 }
 
 function Portrait({ persona, suffix }: { persona: Persona; suffix: string }) {
-  const photo = portraitFor(persona.name);
-  if (photo) {
-    return (
-      <img
-        src={photo}
-        alt=""
-        className="h-full w-full object-cover object-center"
-      />
-    );
-  }
-  const clip = `face-${persona.id}-${suffix}`;
+  const photo = portraitFor(persona.name, {
+    portrait: persona.portrait,
+    id: persona.id || `${persona.name}-${suffix}`,
+  });
   return (
-    <svg viewBox="0 0 80 80" aria-hidden className="h-full w-full">
-      <defs>
-        <clipPath id={clip}>
-          <circle cx="40" cy="40" r="40" />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${clip})`}>
-        <rect width="80" height="80" fill={persona.bubble} />
-        <ellipse cx="40" cy="98" rx="36" ry="32" fill={persona.jacket} />
-        <path d="M33 50h14v16H33z" fill={persona.skin} />
-        <HairBack style={persona.style} hair={persona.hair} />
-        <circle cx="40" cy="36" r="16.5" fill={persona.skin} />
-        <HairFront style={persona.style} hair={persona.hair} />
-        <circle cx="34.2" cy="36" r="1.35" fill="#1a1a1a" />
-        <circle cx="45.8" cy="36" r="1.35" fill="#1a1a1a" />
-        <path
-          d="M34.5 42.8c1.8 1.8 9.2 1.8 11 0"
-          fill="none"
-          stroke="#1a1a1a"
-          strokeWidth="1.15"
-          strokeLinecap="round"
-        />
-        {persona.style === "bun" ? (
-          <path
-            d="M30 36.2h7.2M42.8 36.2H50"
-            fill="none"
-            stroke="#1a1a1a"
-            strokeWidth="1.1"
-            strokeLinecap="round"
-          />
-        ) : null}
-      </g>
-    </svg>
+    <img
+      src={photo}
+      alt=""
+      className="h-full w-full object-cover object-center"
+    />
   );
-}
-
-function HairBack({ style, hair }: { style: Hair; hair: string }) {
-  if (style === "bob") {
-    return <path d="M22 34c2-16 34-18 38-2 2 18-4 28-8 30H30c-6-4-10-16-8-28z" fill={hair} />;
-  }
-  if (style === "bun") {
-    return (
-      <g fill={hair}>
-        <path d="M24 32c2-14 30-16 34 0 1 8-2 16-6 20H30c-5-4-8-12-6-20z" />
-        <circle cx="54" cy="20" r="8" />
-      </g>
-    );
-  }
-  if (style === "curls") {
-    return (
-      <g fill={hair}>
-        <circle cx="24" cy="34" r="8" />
-        <circle cx="30" cy="22" r="9" />
-        <circle cx="44" cy="16" r="9" />
-        <circle cx="56" cy="24" r="9" />
-        <circle cx="58" cy="38" r="8" />
-        <circle cx="22" cy="46" r="7" />
-        <circle cx="60" cy="48" r="7" />
-      </g>
-    );
-  }
-  if (style === "waves") {
-    return <path d="M18 40c2-22 42-26 46-4 2 14 4 28 2 44H22c-6-12-8-24-4-40z" fill={hair} />;
-  }
-  return <path d="M20 38c0-20 40-24 42-2v36H22c-4-8-4-22-2-34z" fill={hair} />;
-}
-
-function HairFront({ style, hair }: { style: Hair; hair: string }) {
-  if (style === "bob") {
-    return <path d="M24 28c4-10 28-12 34-2-2 6-8 4-12 2-4 4-12 6-16 2-2-1-4-1-6-2z" fill={hair} />;
-  }
-  if (style === "bun") {
-    return <path d="M26 28c6-8 24-10 30-2-6 3-10 1-14 2-4 2-8 2-12 0z" fill={hair} />;
-  }
-  if (style === "curls") {
-    return <circle cx="40" cy="20" r="8" fill={hair} />;
-  }
-  if (style === "waves") {
-    return <path d="M24 30c6-6 26-8 32 0-8 4-12 1-16 2-4 2-8 2-12-1-1 0-3 0-4-1z" fill={hair} />;
-  }
-  return <path d="M24 32c2-8 30-10 34-1-1 5-8 3-12 4-6 2-14 1-18-2-1-1-3-1-4-1z" fill={hair} />;
 }

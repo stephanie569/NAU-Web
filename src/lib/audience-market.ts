@@ -1,4 +1,5 @@
 import type { PersonaReference, SheetPersona } from "@/lib/moodboard-store";
+import { mintPersonaCast } from "@/lib/persona-cast";
 
 const REF = {
   igClimb: {
@@ -352,9 +353,12 @@ export function audiencesForSlug(slug: string) {
 
 export function audiencesForProduct(raw: ProductRead): SheetPersona[] {
   const blob = `${raw.url ?? ""} ${raw.name} ${raw.brand ?? ""} ${raw.description ?? ""}`;
+  const seed = blob.trim() || raw.name || "product";
   const known = KNOWN_URLS.find(([test]) => test.test(blob));
-  if (known) return known[1];
-  return readMarket(raw);
+  // Known catalogue URLs keep the fixed cast. Every new product analysis
+  // gets a fresh name and photo for each persona.
+  if (known) return mintPersonaCast(known[1], seed);
+  return mintPersonaCast(readMarket(raw), seed);
 }
 
 function readMarket(raw: ProductRead): SheetPersona[] {
