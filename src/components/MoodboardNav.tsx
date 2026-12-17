@@ -51,6 +51,21 @@ function LockIcon() {
   );
 }
 
+function WebsiteIcon() {
+  return (
+    <svg viewBox="0 0 18 18" aria-hidden className="h-[18px] w-[18px]" fill="none">
+      <circle cx="9" cy="9" r="6.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M2.5 9h13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path
+        d="M9 2.5c1.7 1.8 2.6 4 2.6 6.5S10.7 13.7 9 15.5C7.3 13.7 6.4 11.5 6.4 9S7.3 4.3 9 2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 const pages = [
   {
     href: "/product",
@@ -125,23 +140,34 @@ export function MoodboardNav() {
           );
         })}
       </nav>
-      <form
-        action="/api/product/lock"
-        method="post"
-        className={`mt-auto pt-4 ${collapsed ? "flex justify-center" : ""}`}
+      <div
+        className={`mt-auto flex flex-col gap-1 pt-4 ${collapsed ? "items-center" : ""}`}
       >
-        <button
-          type="submit"
-          aria-label="Lock product area"
-          title="Lock"
+        <Link
+          href="/"
+          aria-label="Open website"
+          title="Website"
           className={`flex items-center rounded-xl text-[14px] font-semibold tracking-[-0.03em] text-white/45 hover:bg-white/10 hover:text-white ${
             collapsed ? "h-10 w-10 justify-center" : "gap-2.5 px-3 py-2.5"
           }`}
         >
-          <LockIcon />
-          {collapsed ? null : "Lock"}
-        </button>
-      </form>
+          <WebsiteIcon />
+          {collapsed ? null : "Website"}
+        </Link>
+        <form action="/api/product/lock" method="post">
+          <button
+            type="submit"
+            aria-label="Lock product area"
+            title="Lock"
+            className={`flex items-center rounded-xl text-[14px] font-semibold tracking-[-0.03em] text-white/45 hover:bg-white/10 hover:text-white ${
+              collapsed ? "h-10 w-10 justify-center" : "w-full gap-2.5 px-3 py-2.5"
+            }`}
+          >
+            <LockIcon />
+            {collapsed ? null : "Lock"}
+          </button>
+        </form>
+      </div>
     </aside>
   );
 }
