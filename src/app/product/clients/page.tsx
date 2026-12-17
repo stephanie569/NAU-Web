@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MoodboardBack } from "@/components/MoodboardBack";
 import { MoodboardNav } from "@/components/MoodboardNav";
 import { ProductLinkField } from "@/components/ProductLinkField";
-import { ProjectFolder } from "@/components/ProjectFolder";
+import { ProjectFolder, type FolderProject } from "@/components/ProjectFolder";
 
 export const metadata: Metadata = {
   title: "Project – nau studio",
@@ -36,6 +36,17 @@ const productProjects = [
   },
 ];
 
+const historyProjects: FolderProject[] = [
+  {
+    slug: "explorers",
+    name: "Explorers",
+    excerpt: "Explorers You Should Know — Series about the ocean history and the greatest explorers.",
+    image: "/images/moodboard/projects/explorers-cover.png",
+    alt: "Diver and submersible silhouetted against the bright ocean surface.",
+    imageFit: "cover",
+  },
+];
+
 export default function MoodboardClientsPage() {
   return (
     <section className="flex min-h-svh bg-[#1c1c1c] text-[#1c1c1c]">
@@ -49,7 +60,7 @@ export default function MoodboardClientsPage() {
           <ProductLinkField />
           <div className="mt-8 flex flex-col gap-5">
             <ProjectFolder title="Product" projects={productProjects} />
-            <ProjectFolder title="History" projects={[]} />
+            <ProjectFolder title="History" projects={historyProjects} />
           </div>
         </div>
       </div>

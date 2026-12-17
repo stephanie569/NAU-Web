@@ -10,6 +10,7 @@ export type FolderProject = {
   excerpt: string;
   image: string;
   alt: string;
+  imageFit?: "contain" | "cover";
 };
 
 type ProjectFolderProps = {
@@ -58,7 +59,11 @@ export function ProjectFolder({ title, projects, defaultOpen = false }: ProjectF
                     src={project.image}
                     alt={project.alt}
                     fill
-                    className="object-contain object-center p-2"
+                    className={
+                      project.imageFit === "cover"
+                        ? "object-cover object-center"
+                        : "object-contain object-center p-2"
+                    }
                     sizes="140px"
                   />
                 </span>

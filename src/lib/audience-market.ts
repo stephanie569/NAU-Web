@@ -294,6 +294,80 @@ const GREGORY: SheetPersona[] = [
   },
 ];
 
+/** Template cast for Explorers — names/photos are minted per project seed. */
+const EXPLORERS: SheetPersona[] = [
+  {
+    id: "explorers-a",
+    name: "Template A",
+    age: 25,
+    city: "City",
+    role: "History Shorts binge-watcher",
+    line: "Opens one sharp question on Shorts, then wants the longer cut that actually answers it.",
+    pain: "History Shorts she likes stop at the famous five names. Ocean stories rarely get the same hook-and-payoff treatment.",
+    solves: "A Short that asks one question (would you get in that ball?), then a series episode that names Beebe and what changed.",
+    habits: [
+      "Likes and saves History Shorts — that niche leads Shorts engagement in 2026 channel data.",
+      "Uses Shorts as a funnel into longer videos when the hook is incomplete on purpose.",
+      "Drops planned “cringe” hooks; stays for a genuine question asked in the first seconds.",
+    ],
+    traits: ["High engagement", "Short-to-long funnel", "Hook-sensitive"],
+    reasons: [
+      "In 2026 History Shorts show the strongest likes-per-view among tracked niches, and Shorts clearly feed longer history watch time.",
+    ],
+    tags: ["Education", "History Shorts", "Already watching"],
+    geography: "European cities, English captions. Watches on commute and at night.",
+    watches: "YouTube Shorts and TikTok history. One question, then the deeper cut.",
+    references: [REF.igHike, REF.ytPackDaily, REF.ttRain],
+  },
+  {
+    id: "explorers-b",
+    name: "Template B",
+    age: 27,
+    city: "City",
+    role: "Ocean-literacy educator",
+    line: "Needs accurate ocean stories students will actually finish — not fear-only clips or museum copy.",
+    pain: "Ocean content on TikTok often individualises the crisis or scares first. She needs wonder plus facts she can defend in class.",
+    solves: "Episodes that teach ocean history through one explorer’s obsession — dialogue tone, not a deficit lecture.",
+    habits: [
+      "Pulls clips under a few minutes for discussion starters.",
+      "Rejects fear-only framing; prefers hopeful, specific discovery stories.",
+      "Checks whether the science holds before she assigns it.",
+    ],
+    traits: ["Accuracy first", "Teaching-led", "Allergic to myth and scare edits"],
+    reasons: [
+      "Young adults already learn ocean information from social more than from news; educators still lack classroom-ready explorer stories that travel on Shorts.",
+    ],
+    tags: ["Education", "Ocean literacy", "Already watching"],
+    geography: "Coastal and school towns — English and local language captions.",
+    watches: "YouTube and Instagram. Field science and ocean history without drama for drama’s sake.",
+    references: [REF.igClimb, REF.ytPackClimb, REF.igHike],
+  },
+  {
+    id: "explorers-c",
+    name: "Template C",
+    age: 24,
+    city: "City",
+    role: "Self-taught ocean-curious adult",
+    line: "Learns the ocean from the feed — wants explorers who opened the deep, not only plastic-crisis explainers.",
+    pain: "Her For You page gives her marine plastic and crisis clips. Origin stories of deep-sea science almost never show up next to them.",
+    solves: "A series that sits beside eco-content but leads with discovery: Bathysphere, bioluminescence, who went first.",
+    habits: [
+      "Gets most ocean info from social and entertainment, not news (18–34 pattern).",
+      "Stays for subjective joy of science more than a data dump.",
+      "Leaves when the clip feels like homework or a closed museum list.",
+    ],
+    traits: ["Self-taught", "Social-first ocean literacy", "Bored by the usual canon"],
+    reasons: [
+      "2026 feed logic rewards objective fast science on TikTok and origin-story hooks — but the neglected gap is historical ocean explorers outside the poster names.",
+    ],
+    tags: ["Neglected", "Education", "Ocean", "Self-taught"],
+    neglected: true,
+    geography: "Big cities — phone-first, English. Commute and late-night scrolls.",
+    watches: "TikTok, Instagram, YouTube Shorts. Strange true ocean stories, not a syllabus.",
+    references: [REF.ttRain, REF.igHike, REF.ytPackDaily],
+  },
+];
+
 export type SeriesBrief = {
   name: string;
   problem: string;
@@ -319,6 +393,12 @@ const BRIEFS: Record<string, SeriesBrief> = {
       "People who carry one bag for work and a day outside, and who search for a backpack. The shops that stock this 22 litre pack file it under trekking, so the everyday group walks past it.",
     idea: "The only bag: a wet ride to work, then a Saturday ridge.",
   },
+  explorers: {
+    name: "Explorers You Should Know",
+    problem:
+      "In 2026, History Shorts earn the strongest engagement and young adults learn ocean facts from social first — but ocean history still loses the feed to crisis clips and the same five explorer names.",
+    idea: "Editorial series, no product. One explorer per episode, Shorts-native hook, incomplete on purpose so the episode pays off. Start with Beebe in the Bathysphere.",
+  },
 };
 
 export function seriesBriefFor(
@@ -338,6 +418,7 @@ const BY_SLUG: Record<string, SheetPersona[]> = {
   "gonggar-sports": GONGGAR,
   "american-vintage": VINTAGE,
   gregory: GREGORY,
+  explorers: EXPLORERS,
 };
 
 const KNOWN_URLS: Array<[RegExp, SheetPersona[]]> = [
@@ -348,15 +429,17 @@ const KNOWN_URLS: Array<[RegExp, SheetPersona[]]> = [
 ];
 
 export function audiencesForSlug(slug: string) {
-  return BY_SLUG[slug] ?? null;
+  const people = BY_SLUG[slug];
+  if (!people) return null;
+  // Every project board gets a fresh name + portrait set, seeded by slug.
+  return mintPersonaCast(people, `project:${slug}`);
 }
 
 export function audiencesForProduct(raw: ProductRead): SheetPersona[] {
   const blob = `${raw.url ?? ""} ${raw.name} ${raw.brand ?? ""} ${raw.description ?? ""}`;
   const seed = blob.trim() || raw.name || "product";
   const known = KNOWN_URLS.find(([test]) => test.test(blob));
-  // Known catalogue URLs keep the fixed cast. Every new product analysis
-  // gets a fresh name and photo for each persona.
+  // Catalogue matches and new analyses both mint a unique cast for this product.
   if (known) return mintPersonaCast(known[1], seed);
   return mintPersonaCast(readMarket(raw), seed);
 }

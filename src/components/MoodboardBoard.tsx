@@ -23,7 +23,7 @@ import {
   baseAsset,
   type BaseGroup,
 } from "@/lib/moodboard-elements";
-import { nanoSeries, type MoodboardProject } from "@/lib/moodboard-projects";
+import { explorersSeries, nanoSeries, type MoodboardProject } from "@/lib/moodboard-projects";
 import { audiencesForSlug, seriesBriefFor } from "@/lib/audience-market";
 import { averageQuote, money, seriesItems } from "@/lib/series-prices";
 import {
@@ -61,6 +61,7 @@ const EPISODES = Array.from({ length: 10 }, (_, index) => ({
 }));
 
 const NANO_SERIES = nanoSeries;
+const EXPLORERS_SERIES = explorersSeries;
 
 const EMPTY: BoardState = emptyBoard();
 
@@ -512,29 +513,30 @@ export function MoodboardBoard({ project }: { project: MoodboardProject }) {
   }
 
   function episodeBrief(zone: string): EpisodeBrief {
-    return (
-      (board.episodes ?? []).find((episode) => episode.zone === zone) ?? {
-        zone,
-        script: "",
-        shotlist: "",
-        imageIds: [],
-        idea: "",
-        reelId: "",
-        reelName: "",
-      }
-    );
+    const saved = (board.episodes ?? []).find((episode) => episode.zone === zone);
+    const seed = episodeSeed(project.slug, zone);
+    return {
+      zone,
+      script: saved?.script || seed?.script || "",
+      shotlist: saved?.shotlist || "",
+      imageIds: saved?.imageIds ?? [],
+      idea: saved?.idea || seed?.idea || "",
+      reelId: saved?.reelId || "",
+      reelName: saved?.reelName || "",
+    };
   }
 
   function writeEpisode(zone: string, patch: Partial<EpisodeBrief>) {
     setBoard((current) => {
       const episodes = current.episodes ?? [];
       const existing = episodes.find((episode) => episode.zone === zone);
+      const seed = episodeSeed(project.slug, zone);
       const next = {
         zone,
-        script: "",
+        script: seed?.script || "",
         shotlist: "",
         imageIds: [] as string[],
-        idea: "",
+        idea: seed?.idea || "",
         reelId: "",
         reelName: "",
         ...existing,
@@ -1008,10 +1010,17 @@ function SheetDashboard({
   const people = [...buyers.filter((person) => person.neglected), ...buyers.filter((person) => !person.neglected)];
   const lead = people[0];
   const brief = seriesBriefFor(projectSlug, lead);
+  const explorers = projectSlug === "explorers";
+  const seriesCover = explorers ? EXPLORERS_SERIES.cover : productImage;
   const rows = EPISODES.map((cell, index) => ({
     id: cell.id,
     number: String(index + 1).padStart(2, "0"),
-    label: nano ? NANO_SERIES.episodes[index] : cell.label,
+    label: nano
+      ? NANO_SERIES.episodes[index]
+      : explorers
+        ? EXPLORERS_SERIES.episodes[index]?.title ?? cell.label
+        : cell.label,
+    cover: explorers ? EXPLORERS_SERIES.episodes[index]?.cover : undefined,
   }));
 
   return (
@@ -1022,14 +1031,26 @@ function SheetDashboard({
             <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
               <div className="min-w-0">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-36 w-28 shrink-0 items-center justify-center rounded-[14px] bg-[#f7f7f7]">
-                    {productImage ? (
-                      <img src={productImage} alt={series?.alt || productName} className="h-full w-full object-contain p-2" />
+                  <div className="flex h-36 w-28 shrink-0 items-center justify-center overflow-hidden rounded-[14px] bg-[#f7f7f7]">
+                    {seriesCover ? (
+                      <img
+                        src={seriesCover}
+                        alt={explorers ? EXPLORERS_SERIES.coverAlt : series?.alt || productName}
+                        className={
+                          explorers
+                            ? "h-full w-full object-cover object-center"
+                            : "h-full w-full object-contain p-2"
+                        }
+                      />
                     ) : null}
                   </div>
                   <div className="min-w-0">
-                    <h2 className="text-[1.2rem] leading-tight font-semibold tracking-[-0.04em]">{productName}</h2>
-                    <p className="mt-1 text-[13px] font-medium text-[#1c1c1c]/50">{brand}</p>
+                    <h2 className="text-[1.2rem] leading-tight font-semibold tracking-[-0.04em]">
+                      {explorers ? EXPLORERS_SERIES.name : productName}
+                    </h2>
+                    <p className="mt-1 text-[13px] font-medium text-[#1c1c1c]/50">
+                      {explorers ? EXPLORERS_SERIES.line : brand}
+                    </p>
                   </div>
                 </div>
                 {productUrl ? (
@@ -1054,50 +1075,52 @@ function SheetDashboard({
             </div>
           </section>
 
-          <section className="rounded-[22px] bg-white p-4 shadow-[0_8px_30px_rgba(10,10,10,0.06)]">
-            <h2 className="text-[15px] font-semibold tracking-[-0.03em]">Price</h2>
-            {quotes.length ? (
-              <ul className="mt-3 divide-y divide-black/5">
-                {quotes.map((quote) => (
-                  <li key={quote.url}>
-                    <a
-                      href={quote.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-between gap-3 py-2.5"
-                    >
-                      <span className="min-w-0">
-                        <span className="flex items-center gap-1.5">
-                          <span className="truncate text-[14px] font-semibold tracking-[-0.03em]">{quote.shop}</span>
-                          <LinkArrow />
+          {explorers ? null : (
+            <section className="rounded-[22px] bg-white p-4 shadow-[0_8px_30px_rgba(10,10,10,0.06)]">
+              <h2 className="text-[15px] font-semibold tracking-[-0.03em]">Price</h2>
+              {quotes.length ? (
+                <ul className="mt-3 divide-y divide-black/5">
+                  {quotes.map((quote) => (
+                    <li key={quote.url}>
+                      <a
+                        href={quote.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-between gap-3 py-2.5"
+                      >
+                        <span className="min-w-0">
+                          <span className="flex items-center gap-1.5">
+                            <span className="truncate text-[14px] font-semibold tracking-[-0.03em]">{quote.shop}</span>
+                            <LinkArrow />
+                          </span>
+                          {quote.note ? (
+                            <span className="block text-[12px] font-medium text-[#1c1c1c]/45">{quote.note}</span>
+                          ) : null}
                         </span>
-                        {quote.note ? (
-                          <span className="block text-[12px] font-medium text-[#1c1c1c]/45">{quote.note}</span>
-                        ) : null}
-                      </span>
-                      <span className="shrink-0 text-[14px] font-semibold tabular-nums">{money(quote.price, quote.currency)}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-3 text-[13px] font-medium text-[#1c1c1c]/50">No shop prices for this piece yet.</p>
-            )}
-            {average ? (
-              <div className="mt-1 flex items-center justify-between gap-3 border-t border-black/10 pt-3">
-                <span className="text-[13px] font-semibold tracking-[-0.03em]">Average</span>
-                <span className="text-[1.15rem] font-semibold tracking-[-0.04em] tabular-nums">
-                  {money(average.price, average.currency)}
-                </span>
-              </div>
-            ) : null}
-            {series?.priceNote ? (
-              <p className="mt-3 text-[12px] leading-snug font-medium text-[#1c1c1c]/50">{series.priceNote}</p>
-            ) : null}
-          </section>
+                        <span className="shrink-0 text-[14px] font-semibold tabular-nums">{money(quote.price, quote.currency)}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-[13px] font-medium text-[#1c1c1c]/50">No shop prices for this piece yet.</p>
+              )}
+              {average ? (
+                <div className="mt-1 flex items-center justify-between gap-3 border-t border-black/10 pt-3">
+                  <span className="text-[13px] font-semibold tracking-[-0.03em]">Average</span>
+                  <span className="text-[1.15rem] font-semibold tracking-[-0.04em] tabular-nums">
+                    {money(average.price, average.currency)}
+                  </span>
+                </div>
+              ) : null}
+              {series?.priceNote ? (
+                <p className="mt-3 text-[12px] leading-snug font-medium text-[#1c1c1c]/50">{series.priceNote}</p>
+              ) : null}
+            </section>
+          )}
         </div>
 
-        <div className="relative min-h-[28rem] lg:min-h-0">
+        <div className={`relative ${explorers ? "min-h-[22rem]" : "min-h-[28rem]"} lg:min-h-0`}>
           <section className="absolute inset-0 flex flex-col overflow-hidden rounded-[22px] bg-white p-4 shadow-[0_8px_30px_rgba(10,10,10,0.06)]">
             <h2 className="shrink-0 text-[15px] font-semibold tracking-[-0.03em]">Audiences</h2>
             {people.length ? (
@@ -1107,7 +1130,9 @@ function SheetDashboard({
                 ))}
               </div>
             ) : (
-              <p className="mt-3 text-[13px] font-medium text-[#1c1c1c]/50">No buyer with an open problem yet.</p>
+              <p className="mt-3 text-[13px] font-medium text-[#1c1c1c]/50">
+                {explorers ? "No viewer with an open problem yet." : "No buyer with an open problem yet."}
+              </p>
             )}
           </section>
         </div>
@@ -1116,7 +1141,9 @@ function SheetDashboard({
       <SeriesGuides />
 
       <section className="mt-8">
-        <h2 className="text-[1.25rem] font-semibold tracking-[-0.04em]">{nano ? NANO_SERIES.name : "Series"}</h2>
+        <h2 className="text-[1.25rem] font-semibold tracking-[-0.04em]">
+          {nano ? NANO_SERIES.name : explorers ? EXPLORERS_SERIES.name : "Series"}
+        </h2>
         <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {rows.map((row) => (
             <li key={row.id}>
@@ -1125,9 +1152,17 @@ function SheetDashboard({
                 onClick={() => onOpen(row.id)}
                 className="block w-full overflow-hidden rounded-[16px] bg-white text-left shadow-[0_8px_30px_rgba(10,10,10,0.06)]"
               >
-                <span className="relative block aspect-[4/5] bg-[#f7f7f7]">
-                  {productImage ? (
-                    <img src={productImage} alt="" className="h-full w-full object-contain p-3" />
+                <span className="relative block aspect-[4/5] overflow-hidden bg-[#f7f7f7]">
+                  {row.cover || (!explorers && productImage) ? (
+                    <img
+                      src={row.cover || productImage}
+                      alt=""
+                      className={
+                        row.cover
+                          ? "h-full w-full object-cover object-center"
+                          : "h-full w-full object-contain p-3"
+                      }
+                    />
                   ) : null}
                 </span>
                 <span className="block px-3 py-2.5">
@@ -2225,7 +2260,17 @@ function episodeTitle(zone: string, slug: string) {
   const index = EPISODES.findIndex((cell) => cell.id === id);
   if (index === -1) return zoneLabel(zone);
   if (slug === "patagonia" && !zone.includes(":")) return NANO_SERIES.episodes[index];
+  if (slug === "explorers" && !zone.includes(":")) {
+    return EXPLORERS_SERIES.episodes[index]?.title ?? EPISODES[index].label;
+  }
   return EPISODES[index].label;
+}
+
+function episodeSeed(slug: string, zone: string) {
+  if (slug !== "explorers" || zone.includes(":")) return null;
+  const index = EPISODES.findIndex((cell) => cell.id === bareZone(zone));
+  if (index === -1) return null;
+  return EXPLORERS_SERIES.episodes[index] ?? null;
 }
 
 function selectedTextFont(board: BoardState, selectedId: string | null) {
