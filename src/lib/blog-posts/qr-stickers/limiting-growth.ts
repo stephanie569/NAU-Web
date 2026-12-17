@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Growth stalls at one bottleneck. Diagnose it before you pour more fuel on the wrong fire.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/blog/memes/sad.jpg",
+  image: "/images/qr-stickers/limiting-growth.jpg",
   metaDescription:
     "What limits product growth: good vs bad diagnosis, four bottleneck types, and a practical fix order.",
   content: [

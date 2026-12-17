@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Organic posting is not the same as paid ads. If the quote is silent on rights, assume you have not bought what you think.",
   date: "November 20, 2026",
   category: "Content",
-  image: "/images/blog/memes/nextlist.jpg",
+  image: "/images/blog/blog-83-ugc-usage-rights.jpg",
   metaDescription:
     "Are usage rights included in UGC pricing? Organic vs paid ads, whitelisting, duration, unauthorized-use data, and when platforms vs studios fit.",
   relatedSlugs: [

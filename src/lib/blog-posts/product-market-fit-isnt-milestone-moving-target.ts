@@ -7,7 +7,7 @@ const post: BlogPost = {
     "“We've got PMF” is often a pause button disguised as progress. Fit is a relationship you renegotiate.",
   date: "August 28, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/memes/nowwhat.jpg",
+  image: "/images/blog/blog-60-pmf-moving.jpg",
   metaDescription:
     "Product-market fit isn't a one-time milestone. Why “we've got PMF” can freeze learning, and how to keep fit as markets and products shift.",
   content: [

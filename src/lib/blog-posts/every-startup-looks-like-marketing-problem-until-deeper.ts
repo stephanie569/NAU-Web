@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Surface symptoms point to marketing. Digging usually reveals positioning gaps, weak activation, or a product story that never landed.",
   date: "July 15, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/memes/wut.jpg",
+  image: "/images/blog/blog-12-dig-deeper.jpg",
   metaDescription:
     "Why growth issues look like marketing problems, with a bad vs good diagnostic and practical steps before you spend more on channels.",
   content: [

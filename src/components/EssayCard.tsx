@@ -43,17 +43,18 @@ export function EssayCard({
           <DotsMenu />
         </div>
 
-        <div className="relative mx-1 aspect-[4/3] overflow-hidden rounded-[12px] bg-[#f5f5f5]">
+        <div className="relative mx-1 aspect-[5/4] overflow-hidden rounded-[12px] sm:aspect-[4/3]">
           <Image
             src={post.image}
             alt={post.title}
             fill
-            className="object-contain"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
             sizes={sizes}
           />
+          <div className="absolute inset-0 bg-[#0a0a0a]/10" />
           {showLatest && (
-            <div className="absolute top-2 left-2 z-[1] rounded-full bg-[#0a0a0a] px-2.5 py-1">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+            <div className="absolute inset-x-0 top-0 z-[1] flex items-center justify-center bg-[#0a0a0a] px-3 py-2">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
                 Latest
               </span>
             </div>

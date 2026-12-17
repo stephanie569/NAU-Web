@@ -7,7 +7,7 @@ const post: BlogPost = {
     "When a launch underperforms, blame the channel last. Check the problem, proof, and readiness first.",
   date: "August 31, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/memes/fail.jpg",
+  image: "/images/blog/blog-57-launch-fail.jpg",
   metaDescription:
     "Most product launches fail from unclear problems, weak proof, and premature scale, not marketing. A practical diagnostic before you blame the channel.",
   content: [

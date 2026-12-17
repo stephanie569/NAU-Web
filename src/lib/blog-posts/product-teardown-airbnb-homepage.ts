@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A respectful teardown of Airbnb’s homepage: what works for clarity and trust, what to tighten, and principles startups can reuse.",
   date: "July 4, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/memes/wut.jpg",
+  image: "/images/blog/blog-21-airbnb.jpg",
   metaDescription:
     "Product teardown of Airbnb’s homepage: clarity, trust, and conversion lessons startups can apply without copying marketplace complexity.",
   relatedSlugs: [

@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Most conversion lifts do not need a redesign. Sharper first-screen messaging, proof next to claims, and a shorter path to action unlock the next jump.",
   date: "July 3, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/memes/grammar.jpg",
+  image: "/images/blog/blog-22-double-conversion.jpg",
   metaDescription:
     "A practical website audit: three high-leverage changes (message, proof, and path) that can lift conversion without a full redesign.",
   content: [

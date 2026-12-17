@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A UGC series is not filmed in a weekend. The calendar is mostly research, samples and decisions — not camera time.",
   date: "November 17, 2026",
   category: "Content",
-  image: "/images/blog/memes/delay.jpg",
+  image: "/images/blog/blog-86-ugc-timeline.jpg",
   metaDescription:
     "How long does a UGC video series take to produce? 4–6 week full-cycle reference, phase timeline, when platforms are faster, and sources on why UGC is worth the wait.",
   relatedSlugs: [

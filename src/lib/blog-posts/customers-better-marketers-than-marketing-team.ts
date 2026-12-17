@@ -6,7 +6,7 @@ const post: BlogPost = {
   excerpt: "If you build something worth talking about.",
   date: "August 9, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/memes/joeen.jpg",
+  image: "/images/blog/blog-49-customer-marketers.jpg",
   metaDescription:
     "Your customers are better marketers than your team, if you build something worth talking about. Word-of-mouth design, referral loops, and customer stories.",
   content: [

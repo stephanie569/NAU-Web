@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Products ship features. Businesses create repeatable value exchange. How positioning, pricing, retention, and operational clarity turn screens into a company.",
   date: "July 5, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/memes/wrong.jpg",
+  image: "/images/blog/blog-20-product-business.jpg",
   metaDescription:
     "The difference between building a product and building a business: strategy, pricing, retention, and distribution that turn features into a company.",
   content: [

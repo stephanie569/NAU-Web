@@ -8,7 +8,7 @@ const post: BlogPost = {
     "Design campaigns people want to retell. Participation beats persuasion when word of mouth is the goal.",
   date: "August 6, 2026",
   category: "Content",
-  image: "/images/blog/memes/gimme.jpg",
+  image: "/images/blog/blog-37-share-stories.jpg",
   metaDescription:
     "People share stories they were part of, not ads. Design participation, word-of-mouth moments, and campaigns worth retelling.",
   content: [

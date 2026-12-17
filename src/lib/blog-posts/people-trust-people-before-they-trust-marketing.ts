@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Communities outperform audiences in the long run. Build peer proof before you scale brand voice.",
   date: "August 11, 2026",
   category: "Content",
-  image: "/images/blog/memes/joeen.jpg",
+  image: "/images/blog/blog-47-trust-people.jpg",
   metaDescription:
     "People trust people long before marketing. Why communities beat audiences, how peer proof works, and how founder-led credibility compounds.",
   relatedSlugs: [

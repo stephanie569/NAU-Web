@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Why some of the most effective campaigns begin where Wi-Fi is least relevant.",
   date: "August 7, 2026",
   category: "Content",
-  image: "/images/blog/memes/house.jpg",
+  image: "/images/blog/blog-36-offline-marketing.jpg",
   metaDescription:
     "Why the best marketing often starts offline: experiential campaigns, physical proof, and how real-world moments build trust that screens alone cannot buy.",
   content: [

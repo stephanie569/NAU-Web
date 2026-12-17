@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Features answer questions nobody asked when the real job stays unnamed. How to tell, and what to do next.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/blog/memes/wrong.jpg",
+  image: "/images/qr-stickers/solving-right-problem.jpg",
   metaDescription:
     "How to tell if you are solving the right problem, with good and bad frames and a practical jobs-to-be-done check.",
   content: [

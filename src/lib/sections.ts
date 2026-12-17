@@ -545,7 +545,7 @@ export const blogPreviewPosts = [
 export const blogFeaturedPost = {
   slug: "why-great-products-fail-before-product-market-fit",
   title: "Great products still fail before PMF. Here's why.",
-  image: "/images/blog/memes/fail.jpg",
+  image: "/images/blog/blog-31-great-products-fail.jpg",
 };
 
 export const contactSectionCopy = {

@@ -7,7 +7,7 @@ const post: BlogPost = {
     "What building and launching physical products taught me about clarity, systems and stories that sell.",
   date: "July 16, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/memes/doge.jpg",
+  image: "/images/blog/blog-11-ten-years.jpg",
   metaDescription:
     "Lessons from a decade of product work: clarity beats cleverness, systems beat spikes, and the best marketing starts as product strategy.",
   content: [

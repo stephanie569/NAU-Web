@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A balanced landing review: keep what builds belief, remove what kills conversion. Bad vs good patterns and a fix order.",
   date: "June 27, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/memes/unhappy.jpg",
+  image: "/images/blog/blog-27-landing-review.jpg",
   metaDescription:
     "Landing page review for startups: what helps conversions, what hurts them, bad vs good patterns, and a practical prioritised fix sequence.",
   content: [

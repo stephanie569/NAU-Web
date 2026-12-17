@@ -6,7 +6,7 @@ const post: BlogPost = {
   excerpt: "Reach is easy to rent. Belief is harder, and more durable.",
   date: "August 24, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/memes/bizness.jpg",
+  image: "/images/blog/blog-64-earn-attention.jpg",
   metaDescription:
     "The difference between getting attention and earning it: rented reach vs durable belief, and how to build systems that compound when the spend stops.",
   content: [

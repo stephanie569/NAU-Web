@@ -7,7 +7,7 @@ const post: BlogPost = {
     "How physical experiences make digital marketing significantly more believable.",
   date: "August 4, 2026",
   category: "Content",
-  image: "/images/blog/memes/house.jpg",
+  image: "/images/blog/blog-39-real-world.jpg",
   metaDescription:
     "Why digital marketing still needs the real world, how physical experiences transfer credibility online and make campaigns feel more believable.",
   content: [

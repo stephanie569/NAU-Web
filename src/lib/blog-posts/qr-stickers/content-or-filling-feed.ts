@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Cadence is not strategy. How to tell feed-filling from real content, and how to build a series that remembers itself.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/blog/memes/backlog.jpg",
+  image: "/images/qr-stickers/content-or-filling-feed.jpg",
   metaDescription:
     "Making content vs filling a feed: good vs bad planning, examples, and a series system that works.",
   content: [

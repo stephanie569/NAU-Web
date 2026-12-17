@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Three seconds is how long strangers give you before classifying you as irrelevant. Pass the test, or fix the sentence.",
   date: "August 22, 2026",
   category: "Content",
-  image: "/images/blog/memes/understand.jpg",
+  image: "/images/qr-stickers/understand-in-3-sec.jpg",
   metaDescription:
     "Can people understand your product in three seconds? Good vs bad homepage clarity, tests, and fixes.",
   content: [

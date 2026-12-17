@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Per-video quotes look cheap until you add rights, samples and the brief. Here's how to read the real price.",
   date: "November 22, 2026",
   category: "Content",
-  image: "/images/blog/memes/shopping.jpg",
+  image: "/images/blog/blog-81-ugc-video-cost.jpg",
   metaDescription:
     "How much does a UGC video cost? Per-video vs package pricing, freelancers vs platforms vs studios, what's included, and sources on why UGC converts.",
   relatedSlugs: [

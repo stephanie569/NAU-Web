@@ -7,7 +7,7 @@ const post: BlogPost = {
     "Broad ICPs, feature theatre, and scaling before activation rarely look dramatic. Over years they destroy conversion, retention, and clarity.",
   date: "June 25, 2026",
   category: "Research & Positioning",
-  image: "/images/blog/memes/fail.jpg",
+  image: "/images/blog/blog-29-cost-millions.jpg",
   metaDescription:
     "Three product decisions that quietly cost companies millions: serving everyone, shipping features instead of strategy, and scaling before activation.",
   content: [

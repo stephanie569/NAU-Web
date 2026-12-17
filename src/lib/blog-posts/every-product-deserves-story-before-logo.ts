@@ -7,7 +7,7 @@ const post: BlogPost = {
     "A mark cannot carry meaning you have not decided. Sequence narrative before identity so branding expresses something real.",
   date: "August 23, 2026",
   category: "Go-to-Market",
-  image: "/images/blog/memes/topic.jpg",
+  image: "/images/blog/blog-65-story-before-logo.jpg",
   metaDescription:
     "Why product story should come before logo design: bad vs good sequencing, examples, and a practical narrative brief.",
   content: [
