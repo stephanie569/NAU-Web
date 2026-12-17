@@ -98,3 +98,30 @@ export function safeProductNextPath(raw: string | null | undefined): string {
   }
   return path;
 }
+
+/**
+ * Browser-safe origin for redirects. Next may bind to 0.0.0.0, which
+ * browsers refuse — prefer the public Host / forwarded headers instead.
+ */
+export function requestOrigin(request: Request): string {
+  const url = new URL(request.url);
+  const forwardedHost = request.headers.get("x-forwarded-host");
+  const hostHeader = request.headers.get("host");
+  const rawHost = (forwardedHost ?? hostHeader ?? url.host).split(",")[0].trim();
+  const protoHeader = request.headers.get("x-forwarded-proto");
+  const proto = (protoHeader?.split(",")[0].trim() || url.protocol.replace(":", "") || "http").replace(
+    /:$/,
+    "",
+  );
+
+  let host = rawHost || url.host;
+  if (host.startsWith("0.0.0.0")) {
+    host = host.replace(/^0\.0\.0\.0/, "127.0.0.1");
+  }
+
+  return `${proto}://${host}`;
+}
+
+export function absoluteProductUrl(request: Request, path: string): URL {
+  return new URL(path, `${requestOrigin(request)}/`);
+}

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   PRODUCT_ACCESS_COOKIE,
   PRODUCT_ACCESS_MAX_AGE_SEC,
+  absoluteProductUrl,
   createAccessToken,
   getProductAccessPassword,
   getProductAccessSigningSecret,
@@ -12,7 +13,7 @@ import {
 export const dynamic = "force-dynamic";
 
 function unlockRedirect(request: Request, nextPath: string, error?: string) {
-  const url = new URL("/product/unlock", request.url);
+  const url = absoluteProductUrl(request, "/product/unlock");
   if (nextPath && nextPath !== "/product") {
     url.searchParams.set("next", nextPath);
   }
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
   }
 
   const token = await createAccessToken(secret);
-  const response = NextResponse.redirect(new URL(nextPath, request.url), 303);
+  const response = NextResponse.redirect(absoluteProductUrl(request, nextPath), 303);
   response.cookies.set(PRODUCT_ACCESS_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
