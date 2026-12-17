@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { MoodboardCard } from "@/components/MoodboardCard";
 import { MoodboardBack } from "@/components/MoodboardBack";
 import { MoodboardNav } from "@/components/MoodboardNav";
 import { ProductLinkField } from "@/components/ProductLinkField";
+import { ProjectFolder } from "@/components/ProjectFolder";
 
 export const metadata: Metadata = {
   title: "Project – nau studio",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   },
 };
 
-const clients = [
+const productProjects = [
   {
     slug: "gonggar-sports",
     name: "Gonggar",
@@ -47,21 +47,9 @@ export default function MoodboardClientsPage() {
         </header>
         <div className="px-5 pt-6 pb-8 md:px-7">
           <ProductLinkField />
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {clients.map((client) => (
-            <MoodboardCard
-              key={client.slug}
-              href={`/product/project/${client.slug}`}
-              name={client.name}
-              kicker="/Project"
-              image={client.image}
-              alt={client.alt}
-              bar="Project"
-              meta="Product"
-              excerpt={client.excerpt}
-              compact
-            />
-          ))}
+          <div className="mt-8 flex flex-col gap-5">
+            <ProjectFolder title="Product" projects={productProjects} />
+            <ProjectFolder title="History" projects={[]} />
           </div>
         </div>
       </div>
