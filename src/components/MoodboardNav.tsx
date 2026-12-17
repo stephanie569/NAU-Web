@@ -37,20 +37,6 @@ function ClientsIcon() {
   );
 }
 
-function LockIcon() {
-  return (
-    <svg viewBox="0 0 18 18" aria-hidden className="h-[18px] w-[18px]" fill="none">
-      <rect x="3.5" y="8" width="11" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M6 8V5.8a3 3 0 0 1 6 0V8"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 function WebsiteIcon() {
   return (
     <svg viewBox="0 0 18 18" aria-hidden className="h-[18px] w-[18px]" fill="none">
@@ -140,9 +126,7 @@ export function MoodboardNav() {
           );
         })}
       </nav>
-      <div
-        className={`mt-auto flex flex-col gap-1 pt-4 ${collapsed ? "items-center" : ""}`}
-      >
+      <div className={`mt-auto pt-4 ${collapsed ? "flex justify-center" : ""}`}>
         <Link
           href="/"
           aria-label="Open website"
@@ -154,19 +138,6 @@ export function MoodboardNav() {
           <WebsiteIcon />
           {collapsed ? null : "Website"}
         </Link>
-        <form action="/api/product/lock" method="post">
-          <button
-            type="submit"
-            aria-label="Lock product area"
-            title="Lock"
-            className={`flex items-center rounded-xl text-[14px] font-semibold tracking-[-0.03em] text-white/45 hover:bg-white/10 hover:text-white ${
-              collapsed ? "h-10 w-10 justify-center" : "w-full gap-2.5 px-3 py-2.5"
-            }`}
-          >
-            <LockIcon />
-            {collapsed ? null : "Lock"}
-          </button>
-        </form>
       </div>
     </aside>
   );
