@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NauLogoMark } from "@/components/NauLogoMark";
 
-const STORAGE_KEY = "nau-moodboard-nav-collapsed";
+/** Stale minimised state saved by earlier builds; cleared so the menu always opens. */
+const LEGACY_KEY = "nau-moodboard-nav-collapsed";
 
 function DashboardIcon() {
   return (
@@ -65,15 +66,11 @@ export function MoodboardNav() {
   const [collapsed, setCollapsed] = useState(false);
 
   useEffect(() => {
-    setCollapsed(localStorage.getItem(STORAGE_KEY) === "1");
+    localStorage.removeItem(LEGACY_KEY);
   }, []);
 
   function toggle() {
-    setCollapsed((current) => {
-      const next = !current;
-      localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
-      return next;
-    });
+    setCollapsed((current) => !current);
   }
 
   return (

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CustomProjectBoard } from "@/components/CustomProjectBoard";
 import { MoodboardBoard } from "@/components/MoodboardBoard";
+import { isCustomSlug } from "@/lib/project-library";
 import {
   getMoodboardProject,
   moodboardProjects,
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function MoodboardProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getMoodboardProject(slug);
-  if (!project) notFound();
-
-  return <MoodboardBoard project={project} />;
+  if (project) return <MoodboardBoard project={project} />;
+  if (isCustomSlug(slug)) return <CustomProjectBoard slug={slug} />;
+  notFound();
 }

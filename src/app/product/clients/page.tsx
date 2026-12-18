@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { MoodboardBack } from "@/components/MoodboardBack";
 import { MoodboardNav } from "@/components/MoodboardNav";
-import { ProjectFolder, type FolderProject } from "@/components/ProjectFolder";
+import type { FolderProject } from "@/components/ProjectFolder";
+import { ProjectLibrary } from "@/components/ProjectLibrary";
 
 export const metadata: Metadata = {
   title: "Project – nau studio",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   },
 };
 
-const productProjects = [
+const productProjects: FolderProject[] = [
   {
     slug: "gonggar-sports",
     name: "Gonggar",
@@ -56,10 +57,12 @@ export default function MoodboardClientsPage() {
           <h1 className="mt-4 text-[1.7rem] leading-none font-semibold tracking-[-0.04em]">Project</h1>
         </header>
         <div className="px-5 pt-6 pb-8 md:px-7">
-          <div className="flex flex-col gap-5">
-            <ProjectFolder title="Product" projects={productProjects} />
-            <ProjectFolder title="History" projects={historyProjects} />
-          </div>
+          <ProjectLibrary
+            defaults={[
+              { id: "product", name: "Product", projects: productProjects },
+              { id: "history", name: "History", projects: historyProjects },
+            ]}
+          />
         </div>
       </div>
     </section>
