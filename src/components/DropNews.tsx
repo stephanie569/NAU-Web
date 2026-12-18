@@ -31,24 +31,50 @@ function DropCard({ story }: { story: DropStory }) {
       href={story.href}
       target="_blank"
       rel="noreferrer"
-      className="flex h-full flex-col overflow-hidden rounded-[14px] bg-white shadow-[0_8px_30px_rgba(10,10,10,0.06)]"
+      className="group flex h-full flex-col overflow-hidden rounded-[14px] bg-white shadow-[0_8px_30px_rgba(10,10,10,0.06)]"
     >
-      <span className="relative min-h-0 flex-1">
-        <Image
-          src={story.image}
-          alt=""
-          fill
-          className="object-contain object-center p-3"
-          sizes="(max-width: 768px) 46vw, 22vw"
-        />
+      <span className="relative block h-[132px] shrink-0 overflow-hidden bg-[#ececec]">
+        {story.image ? (
+          <Image
+            src={story.image}
+            alt=""
+            fill
+            unoptimized
+            className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+            sizes="(max-width: 768px) 46vw, 22vw"
+          />
+        ) : (
+          <span
+            className={`flex h-full items-end p-3 leading-[1.05] font-semibold tracking-[-0.04em] ${
+              story.tile ? "bg-[#1c1c1c] text-[26px] text-white" : "text-[20px] text-[#1c1c1c]/25"
+            }`}
+          >
+            {story.tile ?? story.market}
+          </span>
+        )}
+        {story.signal ? (
+          <span
+            className={`absolute top-2.5 left-2.5 rounded-full px-2 py-0.5 text-[10px] font-medium ${
+              story.tile && !story.image ? "bg-white text-[#1c1c1c]" : "bg-[#1c1c1c] text-white"
+            }`}
+          >
+            {story.signal}
+          </span>
+        ) : null}
       </span>
-      <span className="block px-3 pt-1 pb-3">
-        <span className="block text-[10px] font-medium tracking-[0.04em] text-[#1c1c1c]/40">
+      <span className="flex min-h-0 flex-1 flex-col px-3 pt-2.5 pb-3">
+        <span className="block truncate text-[10px] font-semibold tracking-[0.12em] text-[#1c1c1c]/40 uppercase">
+          {story.market} · {story.region}
+        </span>
+        <span className="mt-1 block line-clamp-2 text-[13px] leading-snug font-semibold tracking-[-0.03em]">
+          {story.title}
+        </span>
+        <span className="mt-1 block line-clamp-2 text-[11.5px] leading-snug font-medium tracking-[-0.02em] text-[#1c1c1c]/55">
+          {story.pitch}
+        </span>
+        <span className="mt-auto block truncate pt-1.5 text-[10px] font-medium tracking-[0.04em] text-[#1c1c1c]/40">
           {story.source}
           {story.when ? ` · ${story.when}` : ""}
-        </span>
-        <span className="mt-0.5 block line-clamp-2 text-[12px] leading-snug font-medium tracking-[-0.03em]">
-          {story.title}
         </span>
       </span>
     </a>
@@ -121,7 +147,7 @@ export function DropNews({ stories }: { stories: DropStory[] }) {
     <div className="mt-8">
       <div className="flex items-center justify-between gap-4">
         <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-[#1c1c1c]/40 uppercase">
-          News from the world
+          Deal leads
           {fresh ? (
             <span className="rounded-full bg-[#1c1c1c] px-2 py-0.5 text-[10px] tracking-[0.08em] text-white">New</span>
           ) : null}
@@ -129,7 +155,7 @@ export function DropNews({ stories }: { stories: DropStory[] }) {
         <div className="flex items-center gap-1">
           <button
             type="button"
-            aria-label="Previous story"
+            aria-label="Previous lead"
             onClick={() => move(-1)}
             className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[18px] text-[#1c1c1c] shadow-[0_8px_30px_rgba(10,10,10,0.06)]"
           >
@@ -137,7 +163,7 @@ export function DropNews({ stories }: { stories: DropStory[] }) {
           </button>
           <button
             type="button"
-            aria-label="Next story"
+            aria-label="Next lead"
             onClick={() => move(1)}
             className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[18px] text-[#1c1c1c] shadow-[0_8px_30px_rgba(10,10,10,0.06)]"
           >
@@ -155,7 +181,7 @@ export function DropNews({ stories }: { stories: DropStory[] }) {
         }}
         onWheel={hold}
         onPointerDown={hold}
-        className="mt-3 flex h-[267px] gap-3 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-3 flex h-[300px] gap-3 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {row.map((story, index) => (
           <li key={`${story.href}-${index}`} className="h-full w-[calc((100%-2.25rem)/4)] shrink-0">

@@ -18,14 +18,6 @@ function DashboardIcon() {
   );
 }
 
-function HealthIcon() {
-  return (
-    <svg viewBox="0 0 18 18" aria-hidden className="h-[18px] w-[18px]" fill="none">
-      <path d="M2 9h3l1.6-3.2L9.2 12l1.5-3H16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function ClientsIcon() {
   return (
     <svg viewBox="0 0 18 18" aria-hidden className="h-[18px] w-[18px]" fill="none">
@@ -65,12 +57,6 @@ const pages = [
     icon: ClientsIcon,
     active: (pathname: string) =>
       pathname.startsWith("/product/clients") || pathname.startsWith("/product/project"),
-  },
-  {
-    href: "/product/health",
-    label: "Health",
-    icon: HealthIcon,
-    active: (pathname: string) => pathname.startsWith("/product/health"),
   },
 ];
 

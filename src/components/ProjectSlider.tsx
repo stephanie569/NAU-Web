@@ -35,7 +35,7 @@ export function ProjectSlider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="mt-12">
+    <div className="mt-8">
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-[15px] font-semibold tracking-[-0.03em]">Upcoming projects</h2>
         <div className="flex items-center gap-1">

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { DashboardWelcome } from "@/components/DashboardWelcome";
+import { DashboardWelcome, WeatherWidget } from "@/components/DashboardWelcome";
 import { DropNews } from "@/components/DropNews";
 import { MoodboardCard } from "@/components/MoodboardCard";
 import { MoodboardBack } from "@/components/MoodboardBack";
 import { MoodboardNav } from "@/components/MoodboardNav";
 import { ProjectSlider } from "@/components/ProjectSlider";
-import { ProductLinkField } from "@/components/ProductLinkField";
 import { latestDropStories } from "@/lib/drop-news";
 
 export const metadata: Metadata = {
@@ -63,10 +62,25 @@ export default async function MoodboardPage() {
             <div className="mt-4">
               <DashboardWelcome />
             </div>
+            <div className="mt-4 flex items-end gap-4">
+              <div className="flex min-w-0 flex-1 items-end gap-2">
+                <Diddi />
+                <div className="mr-[1.5cm] min-w-0 flex-1">
+                  <p className="mb-1.5 ml-3 text-[11px] font-semibold tracking-[0.12em] text-[#1c1c1c]/40 uppercase">Diddi</p>
+                  <div className="rounded-[22px] rounded-bl-[8px] bg-white px-4 py-3.5 shadow-[0_14px_36px_rgba(10,10,10,0.12)]">
+                    <p className="text-[14.5px] leading-snug font-medium tracking-[-0.02em]">
+                      Three series up next: Gonggar&rsquo;s shell for a wet commute and the crag, American Vintage&rsquo;s fleece under the coat, and Gregory&rsquo;s 22 litre bag for work.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="w-[23rem] shrink-0">
+                <WeatherWidget />
+              </div>
+            </div>
           </header>
 
           <div className="px-5 pt-6 pb-8 md:px-7">
-            <ProductLinkField />
             <DropNews stories={stories} />
             <ProjectSlider>
               {upcoming.map((project) => (
@@ -89,4 +103,8 @@ export default async function MoodboardPage() {
       </div>
     </section>
   );
+}
+
+function Diddi() {
+  return <img src="/images/diddi.png" alt="Diddi" className="-mb-1 h-48 w-auto shrink-0" />;
 }

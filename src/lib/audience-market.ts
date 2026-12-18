@@ -435,6 +435,90 @@ export function audiencesForSlug(slug: string) {
   return mintPersonaCast(people, `project:${slug}`);
 }
 
+/** Life sections for the products already on the board. Uses the research we have, in her current city. */
+export function audienceWeek(person: Pick<SheetPersona, "role" | "city" | "line" | "solves">) {
+  const city = person.city || "the city";
+  const known: Record<string, { work: string; friends: string; elseDoes: string; income: string }> = {
+    "Weekend climber": {
+      work: `An office job in ${city}. The jackets she owns are for that, and the weekend is when she needs one she can climb in.`,
+      friends: "The people she climbs with. They go when a trip is already on the calendar.",
+      elseDoes: "She climbs on the weekend, and she reads whether a jacket stays dry before she reads the colour.",
+      income: "",
+    },
+    "Mountain guide": {
+      work: `Guides out of ${city}. Summers on rock, and she wears the same jacket from the walk in to a long cold wait.`,
+      friends: "Other guides, and the clients who book her again.",
+      elseDoes: "She guides, and she mends a jacket until the membrane fails.",
+      income: "",
+    },
+    "Commuter who climbs on Saturdays": {
+      work: `Works in ${city}. Weekdays are the ride in. Saturday is the crag, when the forecast holds.`,
+      friends: "The people she already rides with, and who send her things they would actually wear.",
+      elseDoes: "Rides to work, then climbs on Saturday. She shops on her phone after work.",
+      income: "",
+    },
+    "Buys clothes by colour": {
+      work: `Lives and shops in ${city}. She buys clothes the way she buys the rest of her wardrobe.`,
+      friends: "People who notice colour. They are who she dresses for, not a kit review.",
+      elseDoes: "She wants a fleece that looks like the rest of her clothes, and she returns it if the fit is off.",
+      income: "",
+    },
+    "City rider": {
+      work: `Rides to work in ${city}. The same layer has to look right when she gets off the bike.`,
+      friends: "The people she rides with. They are the ones who see the layer off the bike.",
+      elseDoes: "One layer from a wet ride to work to a Saturday outside.",
+      income: "",
+    },
+    "Wears it as a warm layer": {
+      work: `Works in ${city}, and needs something warm under the coat she already owns.`,
+      friends: "She is not dressing for a lookbook. The people around her see the coat, not the layer under it.",
+      elseDoes: "From a cold street to a short day outside, worn under the shell she already has.",
+      income: "",
+    },
+    "Day hiker": {
+      work: `Gets out of ${city} for one day, not a trip of several days.`,
+      friends: "The people she walks with for a day. The bag has to disappear on her back.",
+      elseDoes: "A small bag for one day of climbing, then back.",
+      income: "",
+    },
+    "Guide on short days": {
+      work: `Guides short days out of ${city}. The big trip bag stays behind.`,
+      friends: "Other guides. They notice when a buckle or the back panel goes.",
+      elseDoes: "Carries what one day needs, and leaves the expedition pack at home.",
+      income: "",
+    },
+    "Commuter and trail cyclist": {
+      work: `One bag for work in ${city} and a Saturday outside.`,
+      friends: "The people who see the bag on the train. It has to look normal there.",
+      elseDoes: "A wet ride to work, then a day outside. She searches “backpack”, not “trekking”.",
+      income: "",
+    },
+    "History Shorts binge-watcher": {
+      work: `Watches from ${city}, on the commute and at night.`,
+      friends: "People who send her a Short that stops just short of the answer.",
+      elseDoes: "Opens one sharp question, then wants the longer cut that actually answers it.",
+      income: "",
+    },
+    "Ocean-literacy educator": {
+      work: `Teaches in ${city}. She needs a clip she can defend in class.`,
+      friends: "Students, and the other teachers she would actually assign a clip to.",
+      elseDoes: "Pulls clips under a few minutes, and checks whether the science holds.",
+      income: "",
+    },
+    "Self-taught ocean-curious adult": {
+      work: `Learns from the feed in ${city}, on the commute and late at night.`,
+      friends: "Nobody is assigning this. She stays when the story feels like a discovery, and leaves when it feels like homework.",
+      elseDoes: "She wants the people who opened the deep, not only the plastic-crisis clips.",
+      income: "",
+    },
+  };
+  const week = known[person.role];
+  if (!week) {
+    return { work: "", friends: "", elseDoes: person.line || "", income: "", dreams: person.solves || "" };
+  }
+  return { ...week, dreams: person.solves || "" };
+}
+
 export function audiencesForProduct(raw: ProductRead): SheetPersona[] {
   const blob = `${raw.url ?? ""} ${raw.name} ${raw.brand ?? ""} ${raw.description ?? ""}`;
   const seed = blob.trim() || raw.name || "product";

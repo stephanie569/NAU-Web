@@ -8,9 +8,9 @@ import "@fontsource/gochi-hand/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/playfair-display/latin-500.css";
 import "@fontsource/space-grotesk/latin-500.css";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { AudienceDialog, portraitFor } from "@/components/NanoPuffAudience";
+import { portraitFor } from "@/components/NanoPuffAudience";
 import { MoodboardBack } from "@/components/MoodboardBack";
 import { MinimiseIcon, ParkedTabs, useParkedTab } from "@/components/ParkedTabs";
 import { SeriesGuides } from "@/components/SeriesGuides";
@@ -24,7 +24,7 @@ import {
   type BaseGroup,
 } from "@/lib/moodboard-elements";
 import { explorersSeries, nanoSeries, type MoodboardProject } from "@/lib/moodboard-projects";
-import { audiencesForSlug, seriesBriefFor } from "@/lib/audience-market";
+import { audienceWeek, audiencesForSlug, seriesBriefFor } from "@/lib/audience-market";
 import { averageQuote, money, seriesItems } from "@/lib/series-prices";
 import {
   compressImage,
@@ -895,74 +895,812 @@ function LinkArrow() {
   );
 }
 
-function AudienceCard({
-  person,
-  onOpen,
-}: {
-  person: {
-    id?: string;
-    name: string;
-    age?: number;
-    city: string;
-    role: string;
-    pain?: string;
-    solves?: string;
-    neglected?: boolean;
-    portrait?: string;
+type OverviewReel = {
+  id: string;
+  url: string;
+  title: string;
+  image: string;
+};
+
+type OverviewAudience = {
+  id: string;
+  name: string;
+  age: string;
+  city: string;
+  role: string;
+  pain: string;
+  solves: string;
+  neglected: boolean;
+  portrait?: string;
+  geography: string;
+  line: string;
+  habits: string;
+  traits: string;
+  work: string;
+  friends: string;
+  elseDoes: string;
+  income: string;
+  dreams: string;
+  watches: string;
+  reels: OverviewReel[];
+};
+
+function blankAudienceProfile(): Pick<
+  OverviewAudience,
+  | "geography"
+  | "line"
+  | "habits"
+  | "traits"
+  | "work"
+  | "friends"
+  | "elseDoes"
+  | "income"
+  | "dreams"
+  | "watches"
+  | "reels"
+> {
+  return {
+    geography: "",
+    line: "",
+    habits: "",
+    traits: "",
+    work: "",
+    friends: "",
+    elseDoes: "",
+    income: "",
+    dreams: "",
+    watches: "",
+    reels: [],
   };
-  onOpen: () => void;
+}
+
+function profileFromPerson(person: {
+  id?: string;
+  city?: string;
+  role?: string;
+  line?: string;
+  solves?: string;
+  geography?: string;
+  habits?: string[];
+  traits?: string[];
+  watches?: string;
+  references?: { title: string; url: string; image: string }[];
+}): ReturnType<typeof blankAudienceProfile> {
+  const week = audienceWeek({
+    role: person.role || "",
+    city: person.city || "",
+    line: person.line || "",
+    solves: person.solves || "",
+  });
+  return {
+    geography: person.geography?.trim() || (person.city ? `Lives in ${person.city}.` : ""),
+    line: person.line || "",
+    habits: (person.habits ?? []).join("\n"),
+    traits: (person.traits ?? []).join("\n"),
+    work: week.work,
+    friends: week.friends,
+    elseDoes: week.elseDoes,
+    income: week.income,
+    dreams: week.dreams,
+    watches: person.watches || "",
+    reels: (person.references ?? []).map((reel, index) => ({
+      id: `${person.id || "reel"}-${index}`,
+      url: reel.url,
+      title: reel.title,
+      image: reel.image,
+    })),
+  };
+}
+
+function mergeSavedProfile(slug: string, audiences: OverviewAudience[]): OverviewAudience[] {
+  const catalog = audiencesForSlug(slug) ?? [];
+  return audiences.map((entry) => {
+    const source = catalog.find((person) => person.id === entry.id);
+    if (!source) return { ...blankAudienceProfile(), ...entry, reels: entry.reels ?? [] };
+    const filled = profileFromPerson(source);
+    const text = (key: keyof typeof filled) => {
+      const current = entry[key];
+      return typeof current === "string" && current.trim() ? current : filled[key];
+    };
+    return {
+      ...entry,
+      geography: text("geography") as string,
+      line: text("line") as string,
+      habits: text("habits") as string,
+      traits: text("traits") as string,
+      work: text("work") as string,
+      friends: text("friends") as string,
+      elseDoes: text("elseDoes") as string,
+      income: text("income") as string,
+      dreams: text("dreams") as string,
+      watches: text("watches") as string,
+      reels: entry.reels?.length ? entry.reels : filled.reels,
+    };
+  });
+}
+
+type OverviewPrice = {
+  id: string;
+  shop: string;
+  amount: string;
+  url: string;
+  note: string;
+};
+
+type OverviewSeries = {
+  id: string;
+  name: string;
+  target: string;
+  idea: string;
+};
+
+type OverviewDraft = {
+  productName: string;
+  brand: string;
+  series: OverviewSeries[];
+  similarName: string;
+  similarUrl: string;
+  prices: OverviewPrice[];
+  priceNote: string;
+  average: string;
+  audiences: OverviewAudience[];
+  /** Episode ids shown in the grid, in order. Missing means the default ten. */
+  episodeIds?: string[];
+};
+
+function seriesFromSaved(parsed: Partial<OverviewDraft> & { seriesName?: string; target?: string; idea?: string }) {
+  if (Array.isArray(parsed.series)) {
+    return parsed.series.flatMap((entry) => {
+      if (!entry || typeof entry.id !== "string" || typeof entry.name !== "string") return [];
+      return [
+        {
+          id: entry.id,
+          name: entry.name,
+          target: typeof entry.target === "string" ? entry.target : "",
+          idea: typeof entry.idea === "string" ? entry.idea : "",
+        },
+      ];
+    });
+  }
+  if (typeof parsed.seriesName === "string") {
+    return [
+      {
+        id: "series-1",
+        name: parsed.seriesName,
+        target: typeof parsed.target === "string" ? parsed.target : "",
+        idea: typeof parsed.idea === "string" ? parsed.idea : "",
+      },
+    ];
+  }
+  return [];
+}
+
+function overviewStorageKey(slug: string, sheetId: string) {
+  return `nau-moodboard-overview:${slug}:${sheetId}`;
+}
+
+function readOverview(slug: string, sheetId: string): OverviewDraft | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const saved = localStorage.getItem(overviewStorageKey(slug, sheetId));
+    if (!saved) return null;
+    const parsed = JSON.parse(saved) as Partial<OverviewDraft> & {
+      seriesName?: string;
+      target?: string;
+      idea?: string;
+    };
+    if (!parsed || typeof parsed !== "object") return null;
+    if (typeof parsed.productName !== "string") return null;
+    if (!Array.isArray(parsed.prices) || !Array.isArray(parsed.audiences)) return null;
+    const series = seriesFromSaved(parsed);
+    if (!Array.isArray(parsed.series) && typeof parsed.seriesName !== "string") return null;
+    return {
+      productName: parsed.productName,
+      brand: typeof parsed.brand === "string" ? parsed.brand : "",
+      series,
+      similarName:
+        typeof parsed.similarName === "string"
+          ? parsed.similarName
+          : slug === "explorers"
+            ? "Dan Snow"
+            : "",
+      similarUrl:
+        typeof parsed.similarUrl === "string"
+          ? parsed.similarUrl
+          : slug === "explorers"
+            ? "https://www.instagram.com/thehistoryguy/"
+            : "",
+      priceNote: typeof parsed.priceNote === "string" ? parsed.priceNote : "",
+      average: typeof parsed.average === "string" ? parsed.average : "",
+      episodeIds: Array.isArray(parsed.episodeIds)
+        ? parsed.episodeIds.filter((id): id is string => typeof id === "string" && /^episode-\d+$/.test(id))
+        : undefined,
+      prices: parsed.prices.flatMap((entry) => {
+        if (!entry || typeof entry.id !== "string" || typeof entry.shop !== "string" || typeof entry.amount !== "string") {
+          return [];
+        }
+        return [
+          {
+            id: entry.id,
+            shop: entry.shop,
+            amount: entry.amount,
+            url: typeof entry.url === "string" ? entry.url : "",
+            note: typeof entry.note === "string" ? entry.note : "",
+          },
+        ];
+      }),
+      audiences: mergeSavedProfile(slug, parsed.audiences.flatMap((entry) => {
+        if (!entry || typeof entry.id !== "string" || typeof entry.name !== "string") return [];
+        return [
+          {
+            id: entry.id,
+            name: entry.name,
+            age: typeof entry.age === "string" ? entry.age : "",
+            city: typeof entry.city === "string" ? entry.city : "",
+            role: typeof entry.role === "string" ? entry.role : "",
+            pain: typeof entry.pain === "string" ? entry.pain : "",
+            solves: typeof entry.solves === "string" ? entry.solves : "",
+            neglected: Boolean(entry.neglected),
+            portrait: typeof entry.portrait === "string" ? entry.portrait : undefined,
+            geography: typeof entry.geography === "string" ? entry.geography : "",
+            line: typeof entry.line === "string" ? entry.line : "",
+            habits: typeof entry.habits === "string" ? entry.habits : "",
+            traits: typeof entry.traits === "string" ? entry.traits : "",
+            work: typeof entry.work === "string" ? entry.work : "",
+            friends: typeof entry.friends === "string" ? entry.friends : "",
+            elseDoes: typeof entry.elseDoes === "string" ? entry.elseDoes : "",
+            income: typeof entry.income === "string" ? entry.income : "",
+            dreams: typeof entry.dreams === "string" ? entry.dreams : "",
+            watches: typeof entry.watches === "string" ? entry.watches : "",
+            reels: Array.isArray(entry.reels)
+              ? entry.reels.flatMap((reel) => {
+                  if (!reel || typeof reel.id !== "string" || typeof reel.url !== "string") return [];
+                  return [
+                    {
+                      id: reel.id,
+                      url: reel.url,
+                      title: typeof reel.title === "string" ? reel.title : "",
+                      image: typeof reel.image === "string" ? reel.image : "",
+                    },
+                  ];
+                })
+              : [],
+          },
+        ];
+      })),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeOverview(slug: string, sheetId: string, draft: OverviewDraft) {
+  try {
+    localStorage.setItem(overviewStorageKey(slug, sheetId), JSON.stringify(draft));
+  } catch {
+    /* the fields stay editable for this visit */
+  }
+}
+
+function OverviewField({
+  value,
+  onChange,
+  label,
+  className,
+  multiline,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  label: string;
+  className?: string;
+  multiline?: boolean;
 }) {
+  const areaRef = useRef<HTMLTextAreaElement>(null);
+  const shared =
+    "rounded-[8px] border border-transparent bg-transparent px-1.5 py-0.5 outline-none transition-colors placeholder:text-[#1c1c1c]/28 hover:border-black/10 focus:border-black/15 focus:bg-white";
+  useLayoutEffect(() => {
+    const node = areaRef.current;
+    if (!node) return;
+    let lastWidth = -1;
+    const fit = () => {
+      const width = node.clientWidth;
+      if (width === 0 || width === lastWidth) return;
+      lastWidth = width;
+      node.style.height = "0px";
+      const border = node.offsetHeight - node.clientHeight;
+      node.style.height = `${node.scrollHeight + border}px`;
+    };
+    fit();
+    const parent = node.parentElement;
+    if (!parent) return;
+    const observer = new ResizeObserver(fit);
+    observer.observe(parent);
+    return () => observer.disconnect();
+  }, [value]);
+  if (multiline) {
+    return (
+      <textarea
+        ref={areaRef}
+        aria-label={label}
+        value={value}
+        rows={1}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={label}
+        className={`${shared} w-full min-w-0 resize-none overflow-hidden leading-snug break-normal ${className ?? ""}`}
+      />
+    );
+  }
+  return (
+    <input
+      aria-label={label}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      placeholder={label}
+      className={`${shared} ${className ?? ""}`}
+    />
+  );
+}
+
+const FACE_SEEDS = [
+  "avery-lane",
+  "blair-cole",
+  "casey-nguyen",
+  "drew-okonkwo",
+  "ellis-berg",
+  "harper-silva",
+  "indie-markov",
+  "jordan-adebayo",
+  "kai-moreau",
+  "logan-petrova",
+  "morgan-cho",
+  "nico-alvarez",
+  "parker-schmidt",
+  "quinn-ibrahim",
+  "reese-dalton",
+  "sage-okada",
+];
+
+function faceUrl(seed: string) {
+  return `https://api.dicebear.com/9.x/notionists/png?seed=${encodeURIComponent(seed)}&size=256`;
+}
+
+function FaceMenu({
+  anchor,
+  selected,
+  onPick,
+  onClose,
+}: {
+  anchor: DOMRect;
+  selected?: string;
+  onPick: (portrait: string) => void;
+  onClose: () => void;
+}) {
+  const menuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    function onPointer(event: MouseEvent) {
+      if (menuRef.current?.contains(event.target as Node)) return;
+      onClose();
+    }
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onPointer);
+    };
+  }, [onClose]);
+  const width = 248;
+  const margin = 12;
+  const viewW = document.documentElement.clientWidth;
+  const viewH = document.documentElement.clientHeight;
+  let left = anchor.left;
+  if (left + width > viewW - margin) left = viewW - width - margin;
+  if (left < margin) left = margin;
+  const menuHeight = 228;
+  let top = anchor.bottom + 8;
+  if (top + menuHeight > viewH - margin) top = Math.max(margin, anchor.top - menuHeight - 8);
+  return createPortal(
+    <div
+      ref={menuRef}
+      role="menu"
+      aria-label="Avatar faces"
+      style={{ top, left, width }}
+      className="fixed z-50 rounded-[16px] bg-white p-2 shadow-[0_16px_40px_rgba(10,10,10,0.16)]"
+    >
+      <div className="grid grid-cols-4 gap-1.5">
+        {FACE_SEEDS.map((seed) => {
+          const portrait = faceUrl(seed);
+          const active = selected === portrait;
+          return (
+            <button
+              key={seed}
+              type="button"
+              role="menuitem"
+              aria-label={`Face ${seed.split("-")[0]}`}
+              aria-pressed={active}
+              onClick={() => onPick(portrait)}
+              className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-[#f3f3f3] ${
+                active ? "ring-2 ring-[#1c1c1c]" : "ring-1 ring-transparent hover:ring-black/15"
+              }`}
+            >
+              <img src={portrait} alt="" className="h-full w-full object-cover" />
+            </button>
+          );
+        })}
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function audienceMeta(person: OverviewAudience) {
+  return [person.age, person.city, person.role].filter(Boolean).join(" · ");
+}
+
+function parseAudienceMeta(value: string) {
+  const parts = value.split("·").map((part) => part.trim());
+  if (parts.length >= 3) {
+    return { age: parts[0], city: parts[1], role: parts.slice(2).join(" · ") };
+  }
+  if (parts.length === 2) return { age: parts[0], city: parts[1], role: "" };
+  return { age: "", city: "", role: value.trim() };
+}
+
+const AUDIENCE_PROFILE: {
+  key: "geography" | "line" | "habits" | "traits" | "work" | "friends" | "elseDoes" | "income" | "dreams";
+  label: string;
+}[] = [
+  { key: "geography", label: "Geography" },
+  { key: "line", label: "Line" },
+  { key: "habits", label: "Buying habits" },
+  { key: "traits", label: "Characteristics" },
+  { key: "work", label: "Where she works" },
+  { key: "friends", label: "Her friends" },
+  { key: "elseDoes", label: "What else she does" },
+  { key: "income", label: "What she earns" },
+  { key: "dreams", label: "What she wants" },
+];
+
+function ReelFrame({
+  reel,
+  onRemove,
+}: {
+  reel: OverviewReel;
+  onRemove: () => void;
+}) {
+  let host = reel.url;
+  try {
+    host = new URL(reel.url).hostname.replace(/^www\./, "");
+  } catch {
+    host = reel.url;
+  }
+  return (
+    <div className="relative w-[6.6rem] shrink-0">
+      <a
+        href={reel.url}
+        target="_blank"
+        rel="noreferrer"
+        className="relative block aspect-[9/16] overflow-hidden rounded-[14px] bg-[#111] text-white"
+      >
+        {reel.image ? <img src={reel.image} alt="" className="h-full w-full object-cover" /> : null}
+        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 pt-6 pb-2">
+          <span className="block text-[9px] font-semibold tracking-[0.08em] uppercase opacity-70">{host}</span>
+          <span className="mt-0.5 line-clamp-3 block text-[11px] leading-tight font-semibold">
+            {reel.title || "Reel"}
+          </span>
+        </span>
+      </a>
+      <button
+        type="button"
+        onClick={onRemove}
+        aria-label="Remove reel"
+        className="absolute top-1 right-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/70 text-[12px] leading-none text-white"
+      >
+        ×
+      </button>
+    </div>
+  );
+}
+
+function AudienceSidePanel({
+  person,
+  minimized,
+  onChange,
+  onMinimize,
+  onRestore,
+  onClose,
+}: {
+  person: OverviewAudience;
+  minimized: boolean;
+  onChange: (patch: Partial<OverviewAudience>) => void;
+  onMinimize: () => void;
+  onRestore: () => void;
+  onClose: () => void;
+}) {
+  const [reelUrl, setReelUrl] = useState("");
+  const [reelNote, setReelNote] = useState("");
   const photo = portraitFor(person.name, {
     portrait: person.portrait,
     id: person.id || person.name,
   });
+  useParkedTab(minimized ? `audience:${person.id}` : null, person.name || "Customer", onRestore, onClose);
+  useEffect(() => {
+    if (minimized) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [minimized, onClose]);
+
+  if (minimized || typeof document === "undefined") return null;
+
+  return createPortal(
+    <aside
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby={`audience-panel-${person.id}`}
+      className="fixed inset-y-0 right-0 z-[80] flex w-full max-w-[26rem] flex-col border-l border-black/5 bg-[#f5f5f5] text-[#1c1c1c] shadow-[-24px_0_60px_rgba(0,0,0,0.18)]"
+    >
+      <header className="flex items-center gap-3 px-5 pt-5 pb-3">
+        <span className="block h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white">
+          <img src={photo} alt="" className="h-full w-full object-cover object-center" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[11px] font-semibold tracking-[0.12em] text-[#1c1c1c]/40 uppercase">Audience</p>
+          <h2 id={`audience-panel-${person.id}`} className="truncate text-[18px] leading-tight font-semibold tracking-[-0.04em]">
+            {person.name || "Customer"}
+          </h2>
+        </div>
+        <button
+          type="button"
+          onClick={onMinimize}
+          aria-label="Minimise"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[#1c1c1c]/55 hover:bg-black/5"
+        >
+          <MinimiseIcon />
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[18px] text-[#1c1c1c]/55 hover:bg-black/5"
+        >
+          ×
+        </button>
+      </header>
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-6">
+        {(
+          [
+            { title: "About her", fields: AUDIENCE_PROFILE.filter((field) => field.key === "geography" || field.key === "line") },
+            { title: "How she buys", fields: AUDIENCE_PROFILE.filter((field) => field.key === "habits" || field.key === "traits") },
+            {
+              title: "Her week",
+              fields: AUDIENCE_PROFILE.filter((field) =>
+                field.key === "work" || field.key === "friends" || field.key === "elseDoes" || field.key === "income" || field.key === "dreams",
+              ),
+            },
+          ] as const
+        ).map((group) => (
+          <section key={group.title} className="mt-4 border-t border-black/5 pt-3 first:mt-0 first:border-t-0 first:pt-0">
+            <h3 className="text-[13px] font-semibold tracking-[-0.03em]">{group.title}</h3>
+            {group.fields.map((field) => (
+              <div key={field.key} className="mt-2.5">
+                <p className="text-[10px] font-semibold tracking-[0.12em] text-[#1c1c1c]/40 uppercase">{field.label}</p>
+                <OverviewField
+                  label={field.label}
+                  multiline
+                  value={person[field.key]}
+                  onChange={(next) => onChange({ [field.key]: next })}
+                  className="mt-0.5 w-full text-[14px] leading-snug font-medium"
+                />
+              </div>
+            ))}
+          </section>
+        ))}
+        <section className="mt-4 border-t border-black/5 pt-3">
+          <h3 className="text-[13px] font-semibold tracking-[-0.03em]">What she watches</h3>
+          <div className="mt-2.5">
+          <p className="text-[10px] font-semibold tracking-[0.12em] text-[#1c1c1c]/40 uppercase">Preferred social</p>
+          <OverviewField
+            label="Preferred social"
+            multiline
+            value={person.watches}
+            onChange={(watches) => onChange({ watches })}
+            className="mt-0.5 w-full text-[14px] leading-snug font-medium"
+          />
+        </div>
+        <form
+          className="mt-3 flex items-center gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const url = reelUrl.trim();
+            if (!url) return;
+            setReelNote("Reading the link…");
+            void fetch(`/api/moodboard/link-preview?url=${encodeURIComponent(url)}`)
+              .then(async (response) => {
+                const data = (await response.json()) as { url?: string; title?: string; image?: string; error?: string };
+                if (!response.ok || !data.url) {
+                  setReelNote(data.error || "Couldn’t preview that link.");
+                  return;
+                }
+                onChange({
+                  reels: [
+                    ...(person.reels ?? []),
+                    {
+                      id: crypto.randomUUID(),
+                      url: data.url,
+                      title: data.title || "",
+                      image: data.image || "",
+                    },
+                  ],
+                });
+                setReelUrl("");
+                setReelNote("");
+              })
+              .catch(() => setReelNote("Couldn’t preview that link."));
+          }}
+        >
+          <input
+            aria-label="Social link"
+            value={reelUrl}
+            onChange={(event) => setReelUrl(event.target.value)}
+            placeholder="Paste a link"
+            className="min-w-0 flex-1 rounded-[10px] border border-black/10 bg-white px-3 py-2 text-[13px] font-medium outline-none"
+          />
+          <button type="submit" className="shrink-0 text-[13px] font-semibold text-[#1c1c1c]/55 hover:text-[#1c1c1c]">
+            Add
+          </button>
+        </form>
+        {reelNote ? <p className="mt-1 text-[12px] font-medium text-[#1c1c1c]/45">{reelNote}</p> : null}
+        {person.reels?.length ? (
+          <div className="mt-3 flex flex-wrap gap-2 pb-1">
+            {person.reels.map((reel) => (
+              <ReelFrame
+                key={reel.id}
+                reel={reel}
+                onRemove={() => onChange({ reels: person.reels.filter((item) => item.id !== reel.id) })}
+              />
+            ))}
+          </div>
+        ) : null}
+        </section>
+      </div>
+    </aside>,
+    document.body,
+  );
+}
+
+function AudienceCard({
+  person,
+  faceOpen,
+  expanded,
+  onFaceOpen,
+  onExpand,
+  onChange,
+  onRemove,
+}: {
+  person: OverviewAudience;
+  faceOpen: boolean;
+  expanded: boolean;
+  onFaceOpen: (open: boolean) => void;
+  onExpand: () => void;
+  onChange: (patch: Partial<OverviewAudience>) => void;
+  onRemove: () => void;
+}) {
+  const faceButton = useRef<HTMLButtonElement>(null);
+  const [faceAnchor, setFaceAnchor] = useState<DOMRect | null>(null);
+  const photo = portraitFor(person.name, {
+    portrait: person.portrait,
+    id: person.id || person.name,
+  });
+  useEffect(() => {
+    if (!faceOpen) return;
+    function place() {
+      setFaceAnchor(faceButton.current?.getBoundingClientRect() ?? null);
+    }
+    place();
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", place);
+    return () => {
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", place);
+    };
+  }, [faceOpen]);
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className={`flex w-full shrink-0 flex-col rounded-[16px] bg-[#f6f6f6] p-3 text-left ${
+    <article
+      className={`group flex w-full shrink-0 flex-col rounded-[16px] bg-[#f6f6f6] p-3 text-left ${
         person.neglected ? "animate-customer-pulse" : ""
       }`}
     >
-      <span className="flex items-start gap-3">
-        <span className="relative shrink-0">
+      <div className="flex items-start gap-3">
+        <div className="relative shrink-0">
           {person.neglected ? (
             <span className="absolute -top-0.5 -right-0.5 z-10 flex h-3 w-3" aria-hidden>
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1c1c1c] opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex h-3 w-3 rounded-full bg-[#1c1c1c]" />
             </span>
           ) : null}
-          <span className="flex h-10 w-10 overflow-hidden rounded-full bg-white">
+          <button
+            ref={faceButton}
+            type="button"
+            onMouseDown={(event) => event.stopPropagation()}
+            onClick={() => onFaceOpen(!faceOpen)}
+            aria-label={person.name ? `Choose a face for ${person.name}` : "Choose a face"}
+            aria-expanded={faceOpen}
+            className="flex h-10 w-10 overflow-hidden rounded-full bg-white"
+          >
             <img src={photo} alt="" className="h-full w-full object-cover object-center" />
-          </span>
-        </span>
-        <span className="min-w-0">
-          <span className="block truncate text-[14px] font-semibold tracking-[-0.03em]">{person.name}</span>
-          <span className="mt-0.5 block text-[12px] font-medium text-[#1c1c1c]/50">
-            {person.age ? `${person.age} · ` : ""}
-            {person.city}
-            {person.role ? ` · ${person.role}` : ""}
-          </span>
-          {person.neglected ? (
-            <span className="mt-1.5 inline-flex items-center rounded-full bg-[#1c1c1c] px-2 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-white uppercase">
-              Your customer
-            </span>
+          </button>
+          {faceOpen && faceAnchor ? (
+            <FaceMenu
+              anchor={faceAnchor}
+              selected={person.portrait}
+              onPick={(portrait) => {
+                onChange({ portrait });
+                onFaceOpen(false);
+              }}
+              onClose={() => onFaceOpen(false)}
+            />
           ) : null}
-        </span>
-      </span>
-      {person.pain ? (
-        <span className="mt-2.5 block">
-          <span className="block text-[10px] font-semibold tracking-[0.12em] text-[#1c1c1c]/40 uppercase">Pain</span>
-          <span className="mt-0.5 block text-[12px] leading-snug font-medium text-[#1c1c1c]/80">{person.pain}</span>
-        </span>
-      ) : null}
-      {person.solves ? (
-        <span className="mt-2 block">
-          <span className="block text-[10px] font-semibold tracking-[0.12em] text-[#1c1c1c]/40 uppercase">The problem this solves</span>
-          <span className="mt-0.5 block text-[12px] leading-snug font-medium text-[#1c1c1c]/80">{person.solves}</span>
-        </span>
-      ) : null}
-    </button>
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start gap-2">
+            <OverviewField
+              label="Name"
+              value={person.name}
+              onChange={(name) => onChange({ name })}
+              className="min-w-0 flex-1 text-[14px] font-semibold tracking-[-0.03em]"
+            />
+            <button
+              type="button"
+              onClick={onRemove}
+              aria-label={person.name ? `Remove ${person.name}` : "Remove audience"}
+              className="mt-0.5 shrink-0 text-[14px] leading-none font-medium text-[#1c1c1c]/35 hover:text-[#1c1c1c]"
+            >
+              ×
+            </button>
+          </div>
+          <OverviewField
+            label="Age, city, and role"
+            multiline
+            value={audienceMeta(person)}
+            onChange={(meta) => onChange(parseAudienceMeta(meta))}
+            className="mt-0.5 w-full text-[12px] font-medium text-[#1c1c1c]/50"
+          />
+        </div>
+      </div>
+      <div className="mt-2.5">
+        <p className="text-[10px] font-semibold tracking-[0.12em] text-[#1c1c1c]/40 uppercase">Pain</p>
+        <OverviewField
+          label="Pain"
+          multiline
+          value={person.pain}
+          onChange={(pain) => onChange({ pain })}
+          className="mt-0.5 w-full text-[12px] leading-snug font-medium text-[#1c1c1c]/80"
+        />
+      </div>
+      <div className="mt-2">
+        <p className="text-[10px] font-semibold tracking-[0.12em] text-[#1c1c1c]/40 uppercase">The problem this solves</p>
+        <OverviewField
+          label="The problem this solves"
+          multiline
+          value={person.solves}
+          onChange={(solves) => onChange({ solves })}
+          className="mt-0.5 w-full text-[12px] leading-snug font-medium text-[#1c1c1c]/80"
+        />
+      </div>
+      <button
+        type="button"
+        onClick={onExpand}
+        aria-expanded={expanded}
+        className="mt-2 text-left text-[12px] font-semibold text-[#1c1c1c]/45 hover:text-[#1c1c1c]"
+      >
+        Expand
+      </button>
+    </article>
   );
 }
 
@@ -984,7 +1722,9 @@ function SheetDashboard({
   onOpen: (id: string) => void;
   pieces?: React.ReactNode;
 }) {
-  const [profile, setProfile] = useState<SheetPersona | null>(null);
+  const [faceFor, setFaceFor] = useState<string | null>(null);
+  const [profileId, setProfileId] = useState<string | null>(null);
+  const [profileMinimized, setProfileMinimized] = useState(false);
   const filled = sheet.product;
   const builtin = !filled && projectSlug === "patagonia" && sheet.id === "primary";
   const nano = builtin;
@@ -1005,6 +1745,10 @@ function SheetDashboard({
       ...person,
       watches: person.watches || match?.watches,
       references: person.references?.length ? person.references : match?.references,
+      geography: person.geography || match?.geography,
+      line: person.line || match?.line,
+      habits: person.habits?.length ? person.habits : match?.habits,
+      traits: person.traits?.length ? person.traits : match?.traits,
     };
   });
   const people = [...buyers.filter((person) => person.neglected), ...buyers.filter((person) => !person.neglected)];
@@ -1012,45 +1756,139 @@ function SheetDashboard({
   const brief = seriesBriefFor(projectSlug, lead);
   const explorers = projectSlug === "explorers";
   const seriesCover = explorers ? EXPLORERS_SERIES.cover : productImage;
-  const rows = EPISODES.map((cell, index) => ({
-    id: cell.id,
-    number: String(index + 1).padStart(2, "0"),
-    label: nano
-      ? NANO_SERIES.episodes[index]
-      : explorers
-        ? EXPLORERS_SERIES.episodes[index]?.title ?? cell.label
-        : cell.label,
-    cover: explorers ? EXPLORERS_SERIES.episodes[index]?.cover : undefined,
-  }));
+  const [overview, setOverview] = useState<OverviewDraft | null>(null);
+  const episodeIds = overview?.episodeIds ?? EPISODES.map((cell) => cell.id);
+  const rows = episodeIds.map((id, position) => {
+    const index = episodeNumber(id) - 1;
+    const label = `Episode ${index + 1}`;
+    return {
+      id,
+      number: String(position + 1).padStart(2, "0"),
+      label: nano
+        ? NANO_SERIES.episodes[index] ?? label
+        : explorers
+          ? EXPLORERS_SERIES.episodes[index]?.title ?? label
+          : label,
+      cover: explorers ? EXPLORERS_SERIES.episodes[index]?.cover : undefined,
+    };
+  });
+
+  const seedRef = useRef<OverviewDraft | null>(null);
+  seedRef.current = {
+    productName: explorers ? EXPLORERS_SERIES.name : productName,
+    brand: explorers ? EXPLORERS_SERIES.line : brand,
+    series: [
+      {
+        id: "series-1",
+        name: brief.name,
+        target: brief.problem,
+        idea: brief.idea,
+      },
+    ],
+    similarName: explorers ? "Dan Snow" : "",
+    similarUrl: explorers ? "https://www.instagram.com/thehistoryguy/" : "",
+    prices: quotes.map((quote) => ({
+      id: quote.url || quote.shop,
+      shop: quote.shop,
+      amount: money(quote.price, quote.currency),
+      url: quote.url,
+      note: quote.note ?? "",
+    })),
+    priceNote: series?.priceNote ?? "",
+    average: average ? money(average.price, average.currency) : "",
+    audiences: people.map((person) => ({
+      id: person.id || person.name,
+      name: person.name,
+      age: person.age ? String(person.age) : "",
+      city: person.city,
+      role: person.role,
+      pain: person.pain ?? "",
+      solves: person.solves ?? "",
+      neglected: Boolean(person.neglected),
+      portrait: person.portrait,
+      ...profileFromPerson(person),
+    })),
+  };
+  useEffect(() => {
+    setOverview(readOverview(projectSlug, sheet.id) ?? seedRef.current);
+  }, [projectSlug, sheet.id]);
+  const draft = overview ?? seedRef.current;
+  function commit(next: OverviewDraft) {
+    setOverview(next);
+    writeOverview(projectSlug, sheet.id, next);
+  }
+  function patchDraft(patch: Partial<OverviewDraft>) {
+    commit({ ...draft, ...patch });
+  }
+  function addEpisode() {
+    const next = Math.max(0, ...episodeIds.map(episodeNumber)) + 1;
+    patchDraft({ episodeIds: [...episodeIds, `episode-${next}`] });
+  }
+  function removeEpisode(id: string) {
+    patchDraft({ episodeIds: episodeIds.filter((entry) => entry !== id) });
+  }
+  const profile = draft.audiences.find((person) => person.id === profileId) ?? null;
 
   return (
     <div className="relative px-5 pt-3 pb-6 md:px-7">
       <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.72fr)]">
-        <div className="flex flex-col gap-4">
-          <section className="rounded-[22px] bg-white p-4 shadow-[0_8px_30px_rgba(10,10,10,0.06)]">
-            <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+        <div className="flex h-full flex-col gap-4">
+          <section className={`rounded-[22px] bg-white p-4 shadow-[0_8px_30px_rgba(10,10,10,0.06)] ${explorers ? "flex flex-1 flex-col" : ""}`}>
+            <div className={`grid gap-5 ${explorers ? "min-h-0 flex-1 items-stretch lg:grid-cols-[minmax(190px,0.7fr)_minmax(0,1.3fr)]" : "items-start lg:grid-cols-[minmax(280px,0.9fr)_minmax(0,1.1fr)]"}`}>
+              {explorers ? (
+                <div className="flex min-h-0 flex-col gap-3">
+                  <div className="relative min-h-[8.5rem] flex-1 overflow-hidden rounded-[14px] bg-[#f7f7f7]">
+                    {seriesCover ? (
+                      <img
+                        src={seriesCover}
+                        alt={EXPLORERS_SERIES.coverAlt}
+                        className="absolute inset-0 h-full w-full object-cover object-center"
+                      />
+                    ) : null}
+                  </div>
+                  <div>
+                    <OverviewField
+                      label="Product name"
+                      multiline
+                      value={draft.productName}
+                      onChange={(productName) => patchDraft({ productName })}
+                      className="w-full text-[1.2rem] leading-tight font-semibold tracking-[-0.04em]"
+                    />
+                    <OverviewField
+                      label="Brand"
+                      multiline
+                      value={draft.brand}
+                      onChange={(brandName) => patchDraft({ brand: brandName })}
+                      className="mt-1 w-full text-[13px] leading-snug font-medium text-[#1c1c1c]/50"
+                    />
+                  </div>
+                </div>
+              ) : (
               <div className="min-w-0">
                 <div className="flex items-center gap-4">
                   <div className="flex h-36 w-28 shrink-0 items-center justify-center overflow-hidden rounded-[14px] bg-[#f7f7f7]">
                     {seriesCover ? (
                       <img
                         src={seriesCover}
-                        alt={explorers ? EXPLORERS_SERIES.coverAlt : series?.alt || productName}
-                        className={
-                          explorers
-                            ? "h-full w-full object-cover object-center"
-                            : "h-full w-full object-contain p-2"
-                        }
+                        alt={series?.alt || productName}
+                        className="h-full w-full object-contain p-2"
                       />
                     ) : null}
                   </div>
-                  <div className="min-w-0">
-                    <h2 className="text-[1.2rem] leading-tight font-semibold tracking-[-0.04em]">
-                      {explorers ? EXPLORERS_SERIES.name : productName}
-                    </h2>
-                    <p className="mt-1 text-[13px] font-medium text-[#1c1c1c]/50">
-                      {explorers ? EXPLORERS_SERIES.line : brand}
-                    </p>
+                  <div className="min-w-0 flex-1">
+                    <OverviewField
+                      label="Product name"
+                      multiline
+                      value={draft.productName}
+                      onChange={(productName) => patchDraft({ productName })}
+                      className="w-full text-[1.2rem] leading-tight font-semibold tracking-[-0.04em]"
+                    />
+                    <OverviewField
+                      label="Brand"
+                      value={draft.brand}
+                      onChange={(brandName) => patchDraft({ brand: brandName })}
+                      className="mt-1 w-full text-[13px] font-medium text-[#1c1c1c]/50"
+                    />
                   </div>
                 </div>
                 {productUrl ? (
@@ -1064,89 +1902,335 @@ function SheetDashboard({
                   </a>
                 ) : null}
               </div>
+              )}
               <div className="min-w-0 lg:border-l lg:border-black/5 lg:pl-5">
-                <p className="text-[11px] font-semibold tracking-[0.14em] text-[#1c1c1c]/40 uppercase">Series</p>
-                <h3 className="mt-1 text-[1.35rem] leading-tight font-semibold tracking-[-0.04em]">{brief.name}</h3>
-                <p className="mt-3 text-[11px] font-semibold tracking-[0.14em] text-[#1c1c1c]/40 uppercase">Target</p>
-                <p className="mt-1 text-[13px] leading-snug font-medium text-[#1c1c1c]/75">{brief.problem}</p>
-                <p className="mt-3 text-[11px] font-semibold tracking-[0.14em] text-[#1c1c1c]/40 uppercase">Idea</p>
-                <p className="mt-1 text-[13px] leading-snug font-medium">{brief.idea}</p>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[11px] font-semibold tracking-[0.14em] text-[#1c1c1c]/40 uppercase">Series</p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      patchDraft({
+                        series: [
+                          ...draft.series,
+                          { id: crypto.randomUUID(), name: "", target: "", idea: "" },
+                        ],
+                      })
+                    }
+                    className="rounded-full bg-[#1c1c1c] px-3 py-1 text-[12px] font-semibold text-white hover:bg-[#1c1c1c]/80"
+                  >
+                    + Add series
+                  </button>
+                </div>
+                {draft.series.length ? (
+                  draft.series.map((entry, index) => (
+                    <div key={entry.id} className={index === 0 ? "" : "mt-4 border-t border-black/5 pt-4"}>
+                      <div className="mt-1 flex items-start gap-2">
+                        <OverviewField
+                          label="Series name"
+                          value={entry.name}
+                          onChange={(name) =>
+                            patchDraft({
+                              series: draft.series.map((item) =>
+                                item.id === entry.id ? { ...item, name } : item,
+                              ),
+                            })
+                          }
+                          className="min-w-0 flex-1 text-[1.35rem] leading-tight font-semibold tracking-[-0.04em]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            patchDraft({
+                              series: draft.series.filter((item) => item.id !== entry.id),
+                            })
+                          }
+                          aria-label={entry.name ? `Remove ${entry.name}` : "Remove series"}
+                          className="mt-2 shrink-0 text-[14px] leading-none font-medium text-[#1c1c1c]/35 hover:text-[#1c1c1c]"
+                        >
+                          ×
+                        </button>
+                      </div>
+                      <p className="mt-3 text-[11px] font-semibold tracking-[0.14em] text-[#1c1c1c]/40 uppercase">Target</p>
+                      <OverviewField
+                        label="Who this is for"
+                        multiline
+                        value={entry.target}
+                        onChange={(target) =>
+                          patchDraft({
+                            series: draft.series.map((item) =>
+                              item.id === entry.id ? { ...item, target } : item,
+                            ),
+                          })
+                        }
+                        className="mt-1 w-full text-[13px] font-medium text-[#1c1c1c]/75"
+                      />
+                      <p className="mt-3 text-[11px] font-semibold tracking-[0.14em] text-[#1c1c1c]/40 uppercase">Idea</p>
+                      <OverviewField
+                        label="The idea"
+                        multiline
+                        value={entry.idea}
+                        onChange={(idea) =>
+                          patchDraft({
+                            series: draft.series.map((item) =>
+                              item.id === entry.id ? { ...item, idea } : item,
+                            ),
+                          })
+                        }
+                        className="mt-1 w-full text-[13px] font-medium"
+                      />
+                    </div>
+                  ))
+                ) : (
+                  <p className="mt-3 text-[13px] font-medium text-[#1c1c1c]/50">Add a series.</p>
+                )}
               </div>
             </div>
+            {explorers ? (
+              <div className="mt-4 grid items-start gap-x-6 border-t border-black/5 pt-3 sm:grid-cols-[12rem_minmax(0,1fr)]">
+                <div>
+                  <p className="text-[11px] font-semibold tracking-[0.14em] text-[#1c1c1c]/40 uppercase">Similar creator</p>
+                  <OverviewField
+                    label="Creator"
+                    value={draft.similarName}
+                    onChange={(similarName) => patchDraft({ similarName })}
+                    className="mt-1 w-full text-[15px] font-semibold tracking-[-0.03em]"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[12px] leading-snug font-medium text-[#1c1c1c]/50">
+                    History Hit series on explorers, including Shackleton.
+                  </p>
+                  <div className="mt-1 flex items-center gap-2">
+                    <OverviewField
+                      label="Instagram"
+                      value={draft.similarUrl}
+                      onChange={(similarUrl) => patchDraft({ similarUrl })}
+                      className="min-w-0 flex-1 text-[13px] font-medium text-[#1c1c1c]/70"
+                    />
+                    {draft.similarUrl ? (
+                      <a href={draft.similarUrl} target="_blank" rel="noreferrer" aria-label="Open Instagram">
+                        <LinkArrow />
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+            ) : null}
           </section>
 
           {explorers ? null : (
             <section className="rounded-[22px] bg-white p-4 shadow-[0_8px_30px_rgba(10,10,10,0.06)]">
-              <h2 className="text-[15px] font-semibold tracking-[-0.03em]">Price</h2>
-              {quotes.length ? (
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-[15px] font-semibold tracking-[-0.03em]">Price</h2>
+                <button
+                  type="button"
+                  onClick={() =>
+                    patchDraft({
+                      prices: [
+                        ...draft.prices,
+                        { id: crypto.randomUUID(), shop: "", amount: "", url: "", note: "" },
+                      ],
+                    })
+                  }
+                  className="text-[12px] font-semibold text-[#1c1c1c]/45 hover:text-[#1c1c1c]"
+                >
+                  Add a shop
+                </button>
+              </div>
+              {draft.prices.length ? (
                 <ul className="mt-3 divide-y divide-black/5">
-                  {quotes.map((quote) => (
-                    <li key={quote.url}>
-                      <a
-                        href={quote.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center justify-between gap-3 py-2.5"
-                      >
-                        <span className="min-w-0">
-                          <span className="flex items-center gap-1.5">
-                            <span className="truncate text-[14px] font-semibold tracking-[-0.03em]">{quote.shop}</span>
-                            <LinkArrow />
-                          </span>
-                          {quote.note ? (
-                            <span className="block text-[12px] font-medium text-[#1c1c1c]/45">{quote.note}</span>
+                  {draft.prices.map((quote) => (
+                    <li key={quote.id} className="flex items-start justify-between gap-3 py-2.5">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <OverviewField
+                            label="Shop"
+                            value={quote.shop}
+                            onChange={(shop) =>
+                              patchDraft({
+                                prices: draft.prices.map((entry) =>
+                                  entry.id === quote.id ? { ...entry, shop } : entry,
+                                ),
+                              })
+                            }
+                            className="min-w-0 flex-1 text-[14px] font-semibold tracking-[-0.03em]"
+                          />
+                          {quote.url ? (
+                            <a href={quote.url} target="_blank" rel="noreferrer" aria-label={`Open ${quote.shop || "shop"}`}>
+                              <LinkArrow />
+                            </a>
                           ) : null}
-                        </span>
-                        <span className="shrink-0 text-[14px] font-semibold tabular-nums">{money(quote.price, quote.currency)}</span>
-                      </a>
+                        </div>
+                        {quote.note || !quote.url ? (
+                          <OverviewField
+                            label="Shop note"
+                            value={quote.note}
+                            onChange={(note) =>
+                              patchDraft({
+                                prices: draft.prices.map((entry) =>
+                                  entry.id === quote.id ? { ...entry, note } : entry,
+                                ),
+                              })
+                            }
+                            className="mt-0.5 w-full text-[12px] font-medium text-[#1c1c1c]/45"
+                          />
+                        ) : null}
+                      </div>
+                      <OverviewField
+                        label="Price"
+                        value={quote.amount}
+                        onChange={(amount) =>
+                          patchDraft({
+                            prices: draft.prices.map((entry) =>
+                              entry.id === quote.id ? { ...entry, amount } : entry,
+                            ),
+                          })
+                        }
+                        className="w-28 shrink-0 text-right text-[14px] font-semibold tabular-nums"
+                      />
+                      {quote.url ? null : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const prices = draft.prices.filter((entry) => entry.id !== quote.id);
+                            patchDraft({
+                              prices,
+                              average: prices.length > 1 ? draft.average : "",
+                            });
+                          }}
+                          aria-label={quote.shop ? `Remove ${quote.shop}` : "Remove shop"}
+                          className="mt-1 shrink-0 text-[14px] leading-none font-medium text-[#1c1c1c]/35 hover:text-[#1c1c1c]"
+                        >
+                          ×
+                        </button>
+                      )}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-3 text-[13px] font-medium text-[#1c1c1c]/50">No shop prices for this piece yet.</p>
+                <p className="mt-3 text-[13px] font-medium text-[#1c1c1c]/50">Add a shop and a price.</p>
               )}
-              {average ? (
+              {draft.average || draft.prices.length > 1 ? (
                 <div className="mt-1 flex items-center justify-between gap-3 border-t border-black/10 pt-3">
                   <span className="text-[13px] font-semibold tracking-[-0.03em]">Average</span>
-                  <span className="text-[1.15rem] font-semibold tracking-[-0.04em] tabular-nums">
-                    {money(average.price, average.currency)}
-                  </span>
+                  <OverviewField
+                    label="Average"
+                    value={draft.average}
+                    onChange={(next) => patchDraft({ average: next })}
+                    className="w-32 text-right text-[1.15rem] font-semibold tracking-[-0.04em] tabular-nums"
+                  />
                 </div>
               ) : null}
-              {series?.priceNote ? (
-                <p className="mt-3 text-[12px] leading-snug font-medium text-[#1c1c1c]/50">{series.priceNote}</p>
-              ) : null}
+              <OverviewField
+                label="Price note"
+                multiline
+                value={draft.priceNote}
+                onChange={(priceNote) => patchDraft({ priceNote })}
+                className="mt-3 w-full text-[12px] font-medium text-[#1c1c1c]/50"
+              />
             </section>
           )}
         </div>
 
-        <div className={`relative ${explorers ? "min-h-[22rem]" : "min-h-[28rem]"} lg:min-h-0`}>
+          <div className={explorers ? "relative min-h-[26rem]" : "relative min-h-[16rem] lg:min-h-0"}>
           <section className="absolute inset-0 flex flex-col overflow-hidden rounded-[22px] bg-white p-4 shadow-[0_8px_30px_rgba(10,10,10,0.06)]">
-            <h2 className="shrink-0 text-[15px] font-semibold tracking-[-0.03em]">Audiences</h2>
-            {people.length ? (
+            <div className="flex shrink-0 items-center justify-between gap-3">
+              <h2 className="text-[15px] font-semibold tracking-[-0.03em]">Audiences</h2>
+              <button
+                type="button"
+                onClick={() => {
+                  const id = crypto.randomUUID();
+                  patchDraft({
+                    audiences: [
+                      {
+                        id,
+                        name: "",
+                        age: "",
+                        city: "",
+                        role: "",
+                        pain: "",
+                        solves: "",
+                        neglected: true,
+                        ...blankAudienceProfile(),
+                      },
+                      ...draft.audiences,
+                    ],
+                  });
+                  setFaceFor(id);
+                }}
+                className="text-[12px] font-semibold text-[#1c1c1c]/45 hover:text-[#1c1c1c]"
+              >
+                Add customer
+              </button>
+            </div>
+            {draft.audiences.length ? (
               <div className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {people.map((person) => (
-                  <AudienceCard key={person.name} person={person} onOpen={() => setProfile(person)} />
+                {draft.audiences.map((person) => (
+                  <AudienceCard
+                    key={person.id}
+                    person={person}
+                    faceOpen={faceFor === person.id}
+                    expanded={profileId === person.id && !profileMinimized}
+                    onFaceOpen={(open) => setFaceFor(open ? person.id : null)}
+                    onExpand={() => {
+                      setProfileId(person.id);
+                      setProfileMinimized(false);
+                    }}
+                    onChange={(patch) =>
+                      patchDraft({
+                        audiences: draft.audiences.map((entry) =>
+                          entry.id === person.id ? { ...entry, ...patch } : entry,
+                        ),
+                      })
+                    }
+                    onRemove={() => {
+                      if (faceFor === person.id) setFaceFor(null);
+                      if (profileId === person.id) {
+                        setProfileId(null);
+                        setProfileMinimized(false);
+                      }
+                      patchDraft({
+                        audiences: draft.audiences.filter((entry) => entry.id !== person.id),
+                      });
+                    }}
+                  />
                 ))}
               </div>
             ) : (
-              <p className="mt-3 text-[13px] font-medium text-[#1c1c1c]/50">
-                {explorers ? "No viewer with an open problem yet." : "No buyer with an open problem yet."}
-              </p>
+              <p className="mt-3 text-[13px] font-medium text-[#1c1c1c]/50">Add a customer and fill in the card.</p>
             )}
           </section>
-        </div>
+          </div>
       </div>
 
       <SeriesGuides />
 
       <section className="mt-8">
-        <h2 className="text-[1.25rem] font-semibold tracking-[-0.04em]">
-          {nano ? NANO_SERIES.name : explorers ? EXPLORERS_SERIES.name : "Series"}
-        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-[1.25rem] font-semibold tracking-[-0.04em]">
+            {nano ? NANO_SERIES.name : explorers ? EXPLORERS_SERIES.name : "Series"}
+          </h2>
+          <button
+            type="button"
+            onClick={addEpisode}
+            className="rounded-full bg-[#1c1c1c] px-3 py-1 text-[12px] font-semibold text-white hover:bg-[#1c1c1c]/80"
+          >
+            + Add episode
+          </button>
+        </div>
         <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {rows.map((row) => (
-            <li key={row.id}>
+            <li key={row.id} className="group relative">
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm(`Delete ${row.label}?`)) removeEpisode(row.id);
+                }}
+                aria-label={`Delete ${row.label}`}
+                className="absolute top-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[15px] leading-none font-medium text-[#1c1c1c]/60 opacity-0 shadow-sm transition-opacity group-hover:opacity-100 hover:text-[#1c1c1c] focus-visible:opacity-100"
+              >
+                ×
+              </button>
               <button
                 type="button"
                 onClick={() => onOpen(row.id)}
@@ -1177,7 +2261,23 @@ function SheetDashboard({
         </ul>
       </section>
       {profile ? (
-        <AudienceDialog person={profile} scope={sheet.id} onClose={() => setProfile(null)} />
+        <AudienceSidePanel
+          person={profile}
+          minimized={profileMinimized}
+          onChange={(patch) =>
+            patchDraft({
+              audiences: draft.audiences.map((entry) =>
+                entry.id === profile.id ? { ...entry, ...patch } : entry,
+              ),
+            })
+          }
+          onMinimize={() => setProfileMinimized(true)}
+          onRestore={() => setProfileMinimized(false)}
+          onClose={() => {
+            setProfileId(null);
+            setProfileMinimized(false);
+          }}
+        />
       ) : null}
       {pieces}
     </div>
@@ -2252,25 +3352,32 @@ function zoneLabel(zone: string) {
   if (id === "canvas") return "the board";
   if (id === "product") return "Product Pick";
   if (id === "price") return "Price & Audience";
-  return EPISODES.find((cell) => cell.id === id)?.label ?? "the board";
+  const number = episodeNumber(id);
+  return number ? `Episode ${number}` : "the board";
+}
+
+function episodeNumber(id: string) {
+  const match = /^episode-(\d+)$/.exec(id);
+  return match ? Number(match[1]) : 0;
 }
 
 function episodeTitle(zone: string, slug: string) {
-  const id = bareZone(zone);
-  const index = EPISODES.findIndex((cell) => cell.id === id);
-  if (index === -1) return zoneLabel(zone);
-  if (slug === "patagonia" && !zone.includes(":")) return NANO_SERIES.episodes[index];
+  const number = episodeNumber(bareZone(zone));
+  if (!number) return zoneLabel(zone);
+  const index = number - 1;
+  const label = `Episode ${number}`;
+  if (slug === "patagonia" && !zone.includes(":")) return NANO_SERIES.episodes[index] ?? label;
   if (slug === "explorers" && !zone.includes(":")) {
-    return EXPLORERS_SERIES.episodes[index]?.title ?? EPISODES[index].label;
+    return EXPLORERS_SERIES.episodes[index]?.title ?? label;
   }
-  return EPISODES[index].label;
+  return label;
 }
 
 function episodeSeed(slug: string, zone: string) {
   if (slug !== "explorers" || zone.includes(":")) return null;
-  const index = EPISODES.findIndex((cell) => cell.id === bareZone(zone));
-  if (index === -1) return null;
-  return EXPLORERS_SERIES.episodes[index] ?? null;
+  const number = episodeNumber(bareZone(zone));
+  if (!number) return null;
+  return EXPLORERS_SERIES.episodes[number - 1] ?? null;
 }
 
 function selectedTextFont(board: BoardState, selectedId: string | null) {

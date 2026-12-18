@@ -68,7 +68,6 @@ function getSpeechRecognition(): (new () => SpeechRecognitionLike) | null {
 }
 
 export function ProductLinkField() {
-  const [value, setValue] = useState("");
   const [entries, setEntries] = useState<SavedEntry[]>([]);
   const [note, setNote] = useState("");
   const [ready, setReady] = useState(false);
@@ -107,7 +106,6 @@ export function ProductLinkField() {
         if (current.some((entry) => entry.kind === "link" && entry.text === url)) return current;
         return [...current, { id: crypto.randomUUID(), kind: "link", text: url }];
       });
-      setValue("");
       setNote("");
       return;
     }
@@ -118,18 +116,17 @@ export function ProductLinkField() {
         if (current.some((entry) => entry.kind === "prompt" && entry.text === prompt)) return current;
         return [...current, { id: crypto.randomUUID(), kind: "prompt", text: prompt }];
       });
-      setValue("");
       setNote("");
       return;
     }
 
-    setNote("Send a product URL, or a short series prompt.");
+    setNote("Drop a product URL, or say a short series prompt.");
   }
 
   function toggleTalk() {
     const Recognition = getSpeechRecognition();
     if (!Recognition) {
-      setNote("Talk isn’t available in this browser. Type instead.");
+      setNote("Talk isn’t available in this browser.");
       return;
     }
 
@@ -149,15 +146,11 @@ export function ProductLinkField() {
         .join(" ")
         .trim();
       if (!transcript) return;
-      setValue((current) => {
-        const next = current.trim() ? `${current.trim()} ${transcript}` : transcript;
-        return next;
-      });
-      setNote("");
+      addEntry(transcript);
     };
     recognition.onerror = () => {
       setListening(false);
-      setNote("Couldn’t hear that. Try again, or type it.");
+      setNote("Couldn’t hear that. Try again.");
     };
     recognition.onend = () => {
       setListening(false);
@@ -172,21 +165,14 @@ export function ProductLinkField() {
   return (
     <div className="w-full text-left">
       <p className="max-w-[30rem] text-[1.25rem] leading-snug font-medium tracking-[-0.03em] text-[#1c1c1c] sm:text-[1.4rem]">
-        Drop a product link, or write a series prompt.
+        Drop a product link, or say a series prompt.
         <br />
         Don’t panic. It’s only ten videos of you that the world will look at.
       </p>
 
       <form
         className="mt-5 w-full"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (listening) {
-            recognitionRef.current?.stop();
-            setListening(false);
-          }
-          addEntry(value);
-        }}
+        onSubmit={(event) => event.preventDefault()}
         onDragOver={(event) => event.preventDefault()}
         onDrop={(event) => {
           event.preventDefault();
@@ -230,34 +216,7 @@ export function ProductLinkField() {
             </div>
           ) : null}
 
-          <label className="flex min-h-0 flex-1 flex-col">
-            <span className="sr-only">Link or series idea</span>
-            <textarea
-              value={value}
-              rows={3}
-              onChange={(event) => {
-                setValue(event.target.value);
-                if (note && !listening) setNote("");
-              }}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && !event.shiftKey) {
-                  event.preventDefault();
-                  addEntry(value);
-                }
-              }}
-              onPaste={(event) => {
-                const text = event.clipboardData.getData("text");
-                if (!linkFromText(text)) return;
-                event.preventDefault();
-                addEntry(text);
-              }}
-              placeholder={listening ? "Listening…" : "Link or series idea…"}
-              aria-label="Link or series idea"
-              className="min-h-[4.5rem] w-full flex-1 resize-none bg-transparent text-[15px] leading-snug font-medium tracking-[-0.02em] text-[#1c1c1c] outline-none placeholder:text-[#1c1c1c]/35"
-            />
-          </label>
-
-          <div className="mt-1 flex items-center justify-end gap-1.5">
+          <div className={`flex items-center justify-end ${entries.length ? "mt-1" : "min-h-[4.5rem]"}`}>
             <button
               type="button"
               onClick={toggleTalk}
@@ -271,14 +230,6 @@ export function ProductLinkField() {
               }`}
             >
               <MicIcon listening={listening} />
-            </button>
-            <button
-              type="submit"
-              aria-label="Send"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1c1c1c] text-white disabled:opacity-30"
-              disabled={!value.trim()}
-            >
-              <SendIcon />
             </button>
           </div>
         </div>
@@ -301,19 +252,6 @@ function MicIcon({ listening }: { listening: boolean }) {
       />
       <path d="M9 13.2v2.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       {listening ? <circle cx="9" cy="16.2" r="0.9" fill="currentColor" /> : null}
-    </svg>
-  );
-}
-
-function SendIcon() {
-  return (
-    <svg viewBox="0 0 18 18" className="h-[15px] w-[15px]" aria-hidden fill="none">
-      <path
-        d="M3.2 9.2 14.5 3.4 9.8 14.6 8.2 10.1 3.2 9.2Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
     </svg>
   );
 }
