@@ -65,7 +65,7 @@ export function ProjectSlider({ children }: { children: ReactNode }) {
       >
         {Array.isArray(children)
           ? children.map((child, index) => (
-              <div key={index} data-slide className="w-full shrink-0 snap-start sm:w-[calc((100%-1.5rem)/3)]">
+              <div key={index} data-slide className="w-[82%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/3)]">
                 {child}
               </div>
             ))

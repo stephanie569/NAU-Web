@@ -184,7 +184,7 @@ export function DropNews({ stories }: { stories: DropStory[] }) {
         className="mt-3 flex h-[300px] gap-3 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {row.map((story, index) => (
-          <li key={`${story.href}-${index}`} className="h-full w-[calc((100%-2.25rem)/4)] shrink-0">
+          <li key={`${story.href}-${index}`} className="h-full w-[78%] shrink-0 sm:w-[calc((100%-0.75rem)/2)] md:w-[calc((100%-2.25rem)/4)]">
             <DropCard story={story} />
           </li>
         ))}

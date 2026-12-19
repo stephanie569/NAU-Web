@@ -74,8 +74,31 @@ export function MoodboardNav() {
   }
 
   return (
+    <>
+    <nav
+      aria-label="Menu"
+      className="fixed inset-x-0 bottom-0 z-50 flex items-stretch justify-around border-t border-white/10 bg-[#1c1c1c] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+    >
+      {[...pages, { href: "/", label: "Website", icon: WebsiteIcon, active: () => false }].map((page) => {
+        const current = page.active(pathname);
+        const Icon = page.icon;
+        return (
+          <Link
+            key={page.href}
+            href={page.href}
+            aria-current={current ? "page" : undefined}
+            className={`flex flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold tracking-[-0.02em] ${
+              current ? "bg-white text-[#1c1c1c]" : "text-white/60"
+            }`}
+          >
+            <Icon />
+            {page.label}
+          </Link>
+        );
+      })}
+    </nav>
     <aside
-      className={`flex shrink-0 flex-col py-5 transition-[width,padding] duration-200 ${
+      className={`hidden shrink-0 flex-col py-5 transition-[width,padding] duration-200 md:flex ${
         collapsed ? "w-[72px] items-center px-2" : "w-[200px] px-4"
       }`}
     >
@@ -123,5 +146,6 @@ export function MoodboardNav() {
         </Link>
       </div>
     </aside>
+    </>
   );
 }

@@ -56,7 +56,7 @@ export default function MoodboardClientsPage() {
           <MoodboardBack fallback="/product" />
           <h1 className="mt-4 text-[1.7rem] leading-none font-semibold tracking-[-0.04em]">Project</h1>
         </header>
-        <div className="px-5 pt-6 pb-8 md:px-7">
+        <div className="px-5 pt-6 pb-24 md:px-7 md:pb-8">
           <ProjectLibrary
             defaults={[
               { id: "product", name: "Product", projects: productProjects },

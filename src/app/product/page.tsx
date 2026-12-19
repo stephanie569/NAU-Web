@@ -62,10 +62,10 @@ export default async function MoodboardPage() {
             <div className="mt-4">
               <DashboardWelcome />
             </div>
-            <div className="mt-4 flex items-end gap-4">
+            <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end">
               <div className="flex min-w-0 flex-1 items-end gap-2">
                 <Diddi />
-                <div className="mr-[1.5cm] min-w-0 flex-1">
+                <div className="min-w-0 flex-1 md:mr-[1.5cm]">
                   <p className="mb-1.5 ml-3 text-[11px] font-semibold tracking-[0.12em] text-[#1c1c1c]/40 uppercase">Diddi</p>
                   <div className="rounded-[22px] rounded-bl-[8px] bg-white px-4 py-3.5 shadow-[0_14px_36px_rgba(10,10,10,0.12)]">
                     <p className="text-[14.5px] leading-snug font-medium tracking-[-0.02em]">
@@ -74,13 +74,13 @@ export default async function MoodboardPage() {
                   </div>
                 </div>
               </div>
-              <div className="w-[23rem] shrink-0">
+              <div className="w-full shrink-0 md:w-[23rem]">
                 <WeatherWidget />
               </div>
             </div>
           </header>
 
-          <div className="px-5 pt-6 pb-8 md:px-7">
+          <div className="px-5 pt-6 pb-24 md:px-7 md:pb-8">
             <DropNews stories={stories} />
             <ProjectSlider>
               {upcoming.map((project) => (
@@ -106,5 +106,5 @@ export default async function MoodboardPage() {
 }
 
 function Diddi() {
-  return <img src="/images/diddi.png" alt="Diddi" className="-mb-1 h-48 w-auto shrink-0" />;
+  return <img src="/images/diddi.png" alt="Diddi" className="-mb-1 h-28 w-auto shrink-0 md:h-48" />;
 }

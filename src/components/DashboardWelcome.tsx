@@ -247,8 +247,8 @@ export function DashboardWelcome() {
   const month = now ? now.toLocaleDateString("en-GB", { month: "long" }) : "";
 
   return (
-    <div className="flex items-start justify-between gap-4">
-      <h1 className="min-w-0 font-['Chewy'] text-[2.75rem] leading-none font-normal tracking-[-0.01em] text-[#F1AFB7] uppercase sm:text-[3.4rem]">
+    <div className="flex flex-col items-start gap-3 md:flex-row md:justify-between md:gap-4">
+      <h1 className="min-w-0 font-['Chewy'] text-[2.2rem] leading-none font-normal tracking-[-0.01em] text-[#F1AFB7] uppercase sm:text-[3.4rem]">
         {now ? `${greeting(now.getHours())}, Stefani` : "Welcome, Stefani"}
       </h1>
       <div
